@@ -644,28 +644,6 @@
     return /(制作設備|調理設備|作業台)/.test(cat);
   }
 
-  function getSheetIcon(sheet) {
-    const st = sheet.sheetType || 'item';
-    if (st === 'creature') return '🦖 ';
-    if (st === 'cosmetic') return '✨ ';
-    return '📦 ';
-  }
-
-  function getModOptionIcon(sheet) {
-    const st = sheet.sheetType || 'item';
-    if (st === 'creature') return '🦖';
-    if (st === 'cosmetic') return '✨';
-    const n = (sheet.name || '').toLowerCase();
-    if (n.includes('arknav')) return '🧭';
-    if (n.includes('map')) return '🗺️';
-    if (n.includes('spyglass')) return '🔭';
-    if (n.includes('death recovery')) return '🪦';
-    if (n.includes('scorched')) return '🏜️';
-    if (n.includes("wall'n'floor") || n.includes('decor')) return '🧱';
-    if (n.includes('muchstuffpack')) return '🪑';
-    return '📦';
-  }
-
   function openModDropdown() {
     if (!els.modDropdownMenu || !els.modSelectBtn) return;
     els.modDropdownMenu.classList.remove('hidden');
@@ -697,19 +675,16 @@
     const totalItems = sheets.reduce((sum, s) => sum + s.items.length, 0);
     const matched = targetVal === 'ALL' ? null : sheets.find((s) => s.id === targetVal);
 
-    const iconEl = els.modSelectBtn.querySelector('.mod-select-btn-icon');
     const textEl = els.modSelectBtn.querySelector('.mod-select-btn-text');
     const countEl = els.modSelectBtn.querySelector('.mod-select-btn-count');
 
     if (matched) {
       const grpType = matched.sheetType || 'item';
       els.modSelectBtn.dataset.group = grpType;
-      if (iconEl) iconEl.textContent = getModOptionIcon(matched);
       if (textEl) textEl.textContent = matched.name;
       if (countEl) countEl.textContent = `${matched.items.length}件`;
     } else {
       els.modSelectBtn.dataset.group = 'all';
-      if (iconEl) iconEl.textContent = '🔍';
       if (textEl) textEl.textContent = 'すべてのMOD';
       if (countEl) countEl.textContent = `全 ${totalItems} 件`;
     }
@@ -779,7 +754,7 @@
 
     const groupOrder = ['item', 'creature', 'cosmetic'];
 
-    let nativeHtml = `<option value="ALL">🔍 すべてのMOD（全 ${totalItems} 件）</option>`;
+    let nativeHtml = `<option value="ALL">すべてのMOD（全 ${totalItems} 件）</option>`;
     for (const key of groupOrder) {
       const grp = groups[key];
       if (grp.list.length === 0) continue;
@@ -801,7 +776,6 @@
           data-mod-value="ALL"
         >
           <span class="mod-option-main">
-            <span class="mod-option-icon" aria-hidden="true">🔍</span>
             <span class="mod-option-name">すべてのMOD</span>
           </span>
           <span class="mod-option-count">全 ${totalItems} 件</span>
@@ -821,7 +795,6 @@
             </div>
             <div class="mod-dropdown-items">`;
         for (const sheet of grp.list) {
-          const itemIcon = getModOptionIcon(sheet);
           menuHtml += `
               <button
                 type="button"
@@ -831,7 +804,6 @@
                 data-mod-value="${escapeHtml(sheet.id)}"
               >
                 <span class="mod-option-main">
-                  <span class="mod-option-icon" aria-hidden="true">${itemIcon}</span>
                   <span class="mod-option-name">${escapeHtml(sheet.name)}</span>
                 </span>
                 <span class="mod-option-count">${sheet.items.length}件</span>
