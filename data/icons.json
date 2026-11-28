@@ -1570,5 +1570,58 @@
   "ArkMapAscended": {
     "primalitem_ama_map": "icons/ArkMapAscended/PrimalItem_AMA_Map.png",
     "_default": "icons/ArkMapAscended/PrimalItem_AMA_Map.png"
+  },
+  "Giraffe_Suit": {
+    "primalitemskin_costume_kirin": "icons/Giraffe_Suit/PrimalItemSkin_Costume_Kirin.png",
+    "_default": "icons/Giraffe_Suit/PrimalItemSkin_Costume_Kirin.png"
+  },
+  "Otter_Suit": {
+    "primalitemskin_characterskin_otter_suit": "icons/Otter_Suit/PrimalItemSkin_CharacterSkin_Otter_Suit.png",
+    "primalitemskin_characterskin_otter_suit2": "icons/Otter_Suit/PrimalItemSkin_CharacterSkin_Otter_Suit2.png",
+    "_default": "icons/Otter_Suit/PrimalItemSkin_CharacterSkin_Otter_Suit.png"
+  },
+  "PomePomeranian_Suit": {
+    "primalitemskin_costume_pome_white": "icons/PomePomeranian_Suit/PrimalItemSkin_Costume_pome_white.png",
+    "primalitemskin_characterskin_chibipome": "icons/PomePomeranian_Suit/PrimalItemSkin_CharacterSkin_ChibiPome.png",
+    "primalitemskin_costume_pome_black": "icons/PomePomeranian_Suit/PrimalItemSkin_Costume_pome_black.png",
+    "primalitemskin_costume_pome_black_glass": "icons/PomePomeranian_Suit/PrimalItemSkin_Costume_pome_black_Glass.png",
+    "_default": "icons/PomePomeranian_Suit/PrimalItemSkin_Costume_pome_white.png"
+  },
+  "Maewing_Suit": {
+    "primalitemskin_characterskin_maewing_suit_black": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_Black.png",
+    "primalitemskin_characterskin_maewing_suit_blue": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_Blue.png",
+    "primalitemskin_characterskin_maewing_suit_brown": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_Brown.png",
+    "primalitemskin_characterskin_maewing_suit_cottonblue": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_CottonBlue.png",
+    "primalitemskin_characterskin_maewing_suit_cottongreen": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_CottonGreen.png",
+    "primalitemskin_characterskin_maewing_suit_cottonpink": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_CottonPink.png",
+    "primalitemskin_characterskin_maewing_suit_darkblue": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_DarkBlue.png",
+    "primalitemskin_characterskin_maewing_suit_darkbrown": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_DarkBrown.png",
+    "primalitemskin_characterskin_maewing_suit_darkgreen": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_DarkGreen.png",
+    "primalitemskin_characterskin_maewing_suit_darkpurple": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_DarkPurple.png",
+    "primalitemskin_characterskin_maewing_suit_darkred": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_DarkRed.png",
+    "primalitemskin_characterskin_maewing_suit_darkyellow": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_DarkYellow.png",
+    "primalitemskin_characterskin_maewing_suit": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit.png",
+    "primalitemskin_characterskin_maewing_suit_green": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_Green.png",
+    "primalitemskin_characterskin_maewing_suit_pink": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_Pink.png",
+    "primalitemskin_characterskin_maewing_suit_white": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_White.png",
+    "primalitemskin_characterskin_maewing_suit_yellow": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_Yellow.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_black": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_Black.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_blue": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_Blue.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_brown": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_Brown.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_cottonblue": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_CottonBlue.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_cottongreen": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_CottonGreen.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_cottonpink": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_CottonPink.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_darkblue": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_DarkBlue.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_darkbrown": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_DarkBrown.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_darkgreen": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_DarkGreen.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_darkpurple": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_DarkPurple.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_darkred": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_DarkRed.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_darkyellow": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_DarkYellow.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_green": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_Green.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_pink": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_Pink.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_white": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_White.png",
+    "primalitemskin_characterskin_maewing_suit_no_fur_yellow": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_Yellow.png",
+    "_default": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit.png"
   }
 }
