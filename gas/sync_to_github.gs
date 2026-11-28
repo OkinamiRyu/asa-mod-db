@@ -26,6 +26,7 @@ const CONFIG = {
     'Shiba Inu Companion',
     'The New Legion QoL',
     'KillCam',
+    'MuchStuffPack',
   ],
   // 公開DBサイトに含めない管理者専用・非公開アセット（小文字照合）
   HIDDEN_PUBLIC_ASSETS: [
