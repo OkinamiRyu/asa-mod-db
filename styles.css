@@ -2760,6 +2760,40 @@ mark.search-hit {
   max-width: 100%;
 }
 
+.tips-guide-steps {
+  margin-top: 12px;
+}
+
+.tips-guide-steps > li + li {
+  margin-top: 16px;
+}
+
+.tips-guide-step-text {
+  margin: 0;
+}
+
+.tips-guide-note {
+  margin: 10px 0 0;
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.tips-guide-img {
+  display: block;
+  width: 100%;
+  max-width: min(100%, 480px);
+  height: auto;
+  margin: 10px 0 4px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface-subtle);
+}
+
+.tips-guide-img--dialog {
+  max-width: min(100%, 340px);
+}
+
 /* Console Command Cards (#tips-commands) */
 .tips-cmd-grid {
   display: grid;

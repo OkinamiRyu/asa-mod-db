@@ -19,7 +19,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261129-2" />
+  <link rel="stylesheet" href="styles.css?v=20261129-3" />
 </head>
 <body>
   <header class="site-header">
@@ -288,26 +288,33 @@
             <div class="tips-item-box tips-item-wide">
               <h4 class="tips-item-title">🔊 裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</h4>
               <p class="tips-item-text">初期設定だと別ウィンドウをクリックした際にゲーム音が消えます。以下の手順で常に音が鳴るようにできます。</p>
-              <ol class="tips-steps">
-                <li>ASA を完全に終了する</li>
-                <li>以下のパスにある <code>Engine.ini</code> をメモ帳等で開く（※Steamのインストール先により先頭フォルダは異なる場合があります）</li>
-                <li>ファイルの末尾に下記コードを追記して保存する</li>
-              </ol>
-              <div class="tips-code-block">
-                <div class="tips-code-header">
-                  <span>ファイルパス</span>
-                  <button type="button" class="copy-btn" data-tips-copy="Steam\steamapps\common\ARK Survival Ascended\ShooterGame\Saved\Config\Windows\Engine.ini">パスをコピー</button>
-                </div>
-                <pre class="tips-code-pre"><code>Steam\steamapps\common\ARK Survival Ascended\ShooterGame\Saved\Config\Windows\Engine.ini</code></pre>
-              </div>
-              <div class="tips-code-block">
-                <div class="tips-code-header">
-                  <span>末尾に追記する内容</span>
-                  <button type="button" class="copy-btn" data-tips-copy="[Audio]&#10;UnfocusedVolumeMultiplier=1.0">コードをコピー</button>
-                </div>
-                <pre class="tips-code-pre"><code>[Audio]
+              <p class="tips-item-tip" role="note">
+                ※必ず <strong>ARKを終了した状態</strong> で行ってください（起動中だと終了時に上書きされて戻ることがあります）。
+              </p>
+              <ol class="tips-steps tips-guide-steps">
+                <li>
+                  <p class="tips-guide-step-text">Steamのライブラリで『ARK: Survival Ascended』を右クリック → <strong>「管理」→「ローカルファイルを閲覧」</strong> をクリックします。</p>
+                  <img src="icons/guide_steam_local_files.png" alt="SteamライブラリでARKを右クリックし、管理からローカルファイルを閲覧を開く手順" class="tips-guide-img" loading="lazy" />
+                </li>
+                <li>
+                  <p class="tips-guide-step-text">開いたフォルダから <code>ShooterGame\Saved\Config\Windows</code> と進み、<code>Engine.ini</code>（拡張子非表示の場合は <code>Engine</code>） をダブルクリックし、開きます。</p>
+                  <img src="icons/guide_engine_ini_folder.png" alt="Windowsフォルダ内のEngine.ini（拡張子非表示の場合はEngine）を示す画面" class="tips-guide-img" loading="lazy" />
+                  <p class="tips-guide-note">※ <strong>「アプリを選択して .ini ファイルを開く」</strong> が表示された場合、<strong>「メモ帳」</strong> を選択し、<strong>「常に使う」</strong> または <strong>「一度だけ」</strong> のいずれかをクリックします。</p>
+                  <img src="icons/guide_ini_open_with_notepad.png" alt="アプリを選択して .ini ファイルを開く画面でメモ帳を選択する手順" class="tips-guide-img tips-guide-img--dialog" loading="lazy" />
+                </li>
+                <li>
+                  <p class="tips-guide-step-text">メモ帳の一番下までスクロールし、以下の2行を貼り付けて上書き保存（<kbd>Ctrl</kbd> + <kbd>S</kbd>）します。</p>
+                  <div class="tips-code-block">
+                    <div class="tips-code-header">
+                      <span>末尾に追記する内容</span>
+                      <button type="button" class="copy-btn" data-tips-copy="[Audio]&#10;UnfocusedVolumeMultiplier=1.0">コードをコピー</button>
+                    </div>
+                    <pre class="tips-code-pre"><code>[Audio]
 UnfocusedVolumeMultiplier=1.0</code></pre>
-              </div>
+                  </div>
+                  <img src="icons/guide_engine_ini_audio_snippet.png" alt="メモ帳で開いたEngine.iniの末尾に[Audio]とUnfocusedVolumeMultiplier=1.0を追記した例" class="tips-guide-img" loading="lazy" />
+                </li>
+              </ol>
             </div>
 
             <!-- ビデオ・グラフィック負荷対策 -->
