@@ -19,7 +19,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261129-3" />
+  <link rel="stylesheet" href="styles.css?v=20261129-4" />
 </head>
 <body>
   <header class="site-header">
@@ -316,129 +316,203 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                 </li>
               </ol>
             </div>
+          </div>
 
+          <div class="tips-acc-list">
             <!-- ビデオ・グラフィック負荷対策 -->
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">⚡ ビデオ・グラフィック負荷対策</h4>
-              <ul class="tips-list">
-                <li>
-                  <strong>ウィンドウモード（<code>Window Mode</code>）→ 疑似フルスクリーン（<code>Windowed Fullscreen</code>）</strong>：OBS配信中や別モニターをクリックした際のクラッシュ・画面暗転を防ぎます。
-                </li>
-                <li>
-                  <strong>Max Frame Rate を 60 以下に制限（最重要）</strong>：無制限だとPCに過剰負荷がかかるため、基本 <strong>60</strong> ／ バランス <strong>40</strong> ／ 軽量 <strong>30</strong> を目安に設定しましょう。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=9s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:09</a>
-                </li>
-                <li>
-                  <strong>草木・水面インタラクション4項目の推奨値</strong>
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=38s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:38</a>
-                  <ul class="tips-sub-list">
-                    <li><code>Enable Foliage &amp; Fluid Interaction</code>：<strong>オン</strong></li>
-                    <li><code>Foliage Interaction Distance Multiplier</code>：<strong>0.02</strong></li>
-                    <li><code>Foliage Interaction Distance Limit</code>：<strong>0.5</strong></li>
-                    <li><code>Foliage Interaction Quantity Limit</code>：<strong>0.5</strong></li>
-                  </ul>
-                </li>
-                <li>
-                  <strong>コスパ重視の品質プリセット目安</strong>：見た目ほぼ最高・重さ中程度の例（<code>Textures</code> <strong>最高</strong> ／ <code>Advanced Graphics</code>・<code>View Distance</code>・<code>Foliage Quality</code> <strong>高</strong> ／ その他 <strong>ノーマル</strong>）。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=42s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:42</a>
-                </li>
-              </ul>
-            </div>
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">⚡ ビデオ・グラフィック負荷対策</span>
+                <span class="tips-acc-meta">4項目</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 開き方（場所）</strong></p>
+                    <p class="tips-step-desc">ゲーム内のポーズメニュー（<kbd>Esc</kbd> 等）→ <strong>「設定」→「ビデオ（<code>VIDEO</code>）」タブ</strong> を開きます。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 変更内容（操作・数値）</strong></p>
+                    <ul class="tips-list">
+                      <li>
+                        <strong>ウィンドウモード（<code>Window Mode</code>）</strong>：<strong>疑似フルスクリーン（<code>Windowed Fullscreen</code>）</strong> に変更
+                      </li>
+                      <li>
+                        <strong>Max Frame Rate（最重要）</strong>：基本 <strong>60</strong> ／ バランス <strong>40</strong> ／ 軽量 <strong>30</strong> を目安に設定
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=9s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:09</a>
+                      </li>
+                      <li>
+                        <strong>草木・水面インタラクション4項目</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=38s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:38</a>
+                        <ul class="tips-sub-list">
+                          <li><code>Enable Foliage &amp; Fluid Interaction</code>：<strong>オン</strong></li>
+                          <li><code>Foliage Interaction Distance Multiplier</code>：<strong>0.02</strong></li>
+                          <li><code>Foliage Interaction Distance Limit</code>：<strong>0.5</strong></li>
+                          <li><code>Foliage Interaction Quantity Limit</code>：<strong>0.5</strong></li>
+                        </ul>
+                      </li>
+                      <li>
+                        <strong>コスパ重視の品質プリセット目安</strong>：<code>Textures</code> <strong>最高</strong> ／ <code>Advanced Graphics</code>・<code>View Distance</code>・<code>Foliage Quality</code> <strong>高</strong> ／ その他 <strong>ノーマル</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=42s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:42</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 理由・つまずき防止のポイント</strong></p>
+                    <p class="tips-step-desc">疑似フルスクリーンにしておくと、OBS配信中や別モニターをクリックした際のクラッシュ・画面暗転を防げます。Max Frame Rate が無制限のままだとPCに過剰な負荷がかかるため、まず 60 以下に制限してから品質を調整すると安定します。変更後は画面下の「保存」を押してください。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
 
-            <!-- 全機種共通：画面酔い・まぶしさ・カメラ設定 -->
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">👀 画面酔い・まぶしさ対策＆カメラ設定</h4>
-              <ul class="tips-list">
-                <li>
-                  <strong>ビデオ（<code>VIDEO</code>）</strong>：モーションブラー（<code>Motion Blur</code>）<strong>OFF</strong> ／ ライトブルーム（<code>Light Bloom</code>）・ライトシャフト（<code>Light Shafts</code>）<strong>OFF</strong>
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=25s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:25</a>
-                </li>
-                <li>
-                  <strong>UI</strong>：近接カメラアニメーション（<code>Melee Camera Animation</code>）<strong>OFF（重要）</strong>（ピッケル・斧採取時の手ブレ軽減）
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=98s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:38</a>
-                </li>
-                <li>
-                  <strong>カメラ（<code>CAMERA</code>）</strong>：行動時のカメラ振動を有効化（<code>Camera View Bob</code>）<strong>OFF（重要）</strong>
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=147s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:27</a>
-                </li>
-                <li>
-                  <strong>カメラの振動幅（<code>Camera Shake Scale</code>）</strong>：<strong>0〜20（動画推奨 15／酔いやすい方は 0）</strong>
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=190s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:10</a>
-                </li>
-                <li>
-                  <strong>TPVカメラの側方オフセット</strong>：三人称でキャラを左右にずらし正面を見やすくする
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=133s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:13</a>
-                </li>
-                <li>
-                  <strong>恐竜カメラモード</strong>：<strong>OFF</strong>（騎乗時のカメラ追従遅れを解消）
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=154s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:34</a>
-                </li>
-                <li>
-                  <strong>カメラの視野角</strong>：<strong>90前後を推奨</strong>（初期値50は狭すぎる、100は端が歪む場合あり）
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=165s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:45</a>
-                </li>
-              </ul>
-            </div>
+            <!-- 画面酔い・まぶしさ・カメラ設定 -->
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">👀 画面酔い・まぶしさ対策＆カメラ設定</span>
+                <span class="tips-acc-meta">7項目</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 開き方（場所）</strong></p>
+                    <p class="tips-step-desc">ポーズメニュー → <strong>「設定」</strong> から、<strong>「ビデオ（<code>VIDEO</code>）」「UI」「カメラ（<code>CAMERA</code>）」</strong> の各タブを順番に開きます。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 変更内容（操作・数値）</strong></p>
+                    <ul class="tips-list">
+                      <li>
+                        <strong>ビデオ（<code>VIDEO</code>）</strong>：モーションブラー（<code>Motion Blur</code>）<strong>OFF</strong> ／ ライトブルーム（<code>Light Bloom</code>）・ライトシャフト（<code>Light Shafts</code>）<strong>OFF</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=25s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:25</a>
+                      </li>
+                      <li>
+                        <strong>UI</strong>：近接カメラアニメーション（<code>Melee Camera Animation</code>）<strong>OFF（重要）</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=98s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:38</a>
+                      </li>
+                      <li>
+                        <strong>カメラ（<code>CAMERA</code>）</strong>：行動時のカメラ振動を有効化（<code>Camera View Bob</code>）<strong>OFF（重要）</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=147s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:27</a>
+                      </li>
+                      <li>
+                        <strong>カメラの振動幅（<code>Camera Shake Scale</code>）</strong>：<strong>0〜20（動画推奨 15／酔いやすい方は 0）</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=190s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:10</a>
+                      </li>
+                      <li>
+                        <strong>TPVカメラの側方オフセット</strong>：お好みで調整（三人称でキャラを左右にずらし正面を見やすくする）
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=133s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:13</a>
+                      </li>
+                      <li>
+                        <strong>恐竜カメラモード</strong>：<strong>OFF</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=154s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:34</a>
+                      </li>
+                      <li>
+                        <strong>カメラの視野角</strong>：<strong>90前後を推奨</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=165s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:45</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 理由・つまずき防止のポイント</strong></p>
+                    <p class="tips-step-desc">ブルーム・シャフトを切ると金属や水面のまぶしさが大きく軽減されます。近接カメラアニメーションとカメラ振動を切ると採取時・歩行時の手ブレが消え、恐竜カメラモードOFFで騎乗中のカメラ追従遅れも解消します。視野角は初期値50だと狭く酔いやすいため90前後が目安です（100は画面端が歪む場合があります）。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
 
-            <!-- 全機種共通：UI・詳細設定 -->
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">📊 UI・詳細タブの必須設定</h4>
-              <ul class="tips-list">
-                <li>
-                  <strong>UI：拡張HUD情報切替（<code>Toggle Extended HUD Info</code>）→ オン</strong>：日時・気温・数値詳細が常時表示されるほか、表示中はクロスヘアも常時表示され<strong>画面酔い対策にも有効</strong>。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=111s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:51</a>
-                </li>
-                <li>
-                  <strong>UI：アイテム通知設定 → デフォルト</strong>（採取時にアイコンのみで見づらいのを防ぐ）
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=62s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:02</a>
-                </li>
-                <li>
-                  <strong>UI：マルチユーステキストを常に表示 → オン</strong>（長押しメニューに項目名を表示）
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=73s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:13</a>
-                </li>
-                <li>
-                  <strong>UI：ツールチップ遅延なし → オン</strong>（アイテム説明の表示高速化）
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=93s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:33</a>
-                </li>
-                <li>
-                  <strong>UI：サーバー情報の非表示 → 配信者向け任意</strong>
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=87s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:27</a>
-                  ／ <strong>UIアイテムスロットの大きさ → お好み</strong>
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=56s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:56</a>
-                </li>
-                <li>
-                  <strong>詳細：コンソールアクセス（<code>Console Access</code>）→ オン（必須）</strong>：ポーズ画面左下にコンソールコマンド入力欄を表示。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=202s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:22</a>
-                </li>
-                <li>
-                  <strong>詳細：閉じた際に探検家の記録音声を停止 → オン</strong>
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=219s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:39</a>
-                </li>
-              </ul>
-            </div>
+            <!-- UI・詳細タブの必須設定 -->
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">📊 UI・詳細タブの必須設定</span>
+                <span class="tips-acc-meta">7項目</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 開き方（場所）</strong></p>
+                    <p class="tips-step-desc">ポーズメニュー → <strong>「設定」</strong> から、<strong>「UI」タブ</strong> と <strong>「詳細」タブ</strong> を開きます。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 変更内容（操作・数値）</strong></p>
+                    <ul class="tips-list">
+                      <li>
+                        <strong>UI：拡張HUD情報切替（<code>Toggle Extended HUD Info</code>）</strong>：<strong>オン</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=111s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:51</a>
+                      </li>
+                      <li>
+                        <strong>UI：アイテム通知設定</strong>：<strong>デフォルト</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=62s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:02</a>
+                      </li>
+                      <li>
+                        <strong>UI：マルチユーステキストを常に表示</strong>：<strong>オン</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=73s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:13</a>
+                      </li>
+                      <li>
+                        <strong>UI：ツールチップ遅延なし</strong>：<strong>オン</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=93s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:33</a>
+                      </li>
+                      <li>
+                        <strong>UI：サーバー情報の非表示</strong>：配信者向け任意
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=87s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:27</a>
+                        ／ <strong>UIアイテムスロットの大きさ</strong>：お好み
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=56s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:56</a>
+                      </li>
+                      <li>
+                        <strong>詳細：コンソールアクセス（<code>Console Access</code>）</strong>：<strong>オン（必須）</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=202s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:22</a>
+                      </li>
+                      <li>
+                        <strong>詳細：閉じた際に探検家の記録音声を停止</strong>：<strong>オン</strong>
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=219s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:39</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 理由・つまずき防止のポイント</strong></p>
+                    <p class="tips-step-desc">拡張HUDをオンにすると日時・気温・数値詳細とクロスヘアが常時表示され、画面酔い対策にもなります。マルチユーステキストONで長押しメニューに項目名が出るようになり操作ミスが減ります。コンソールアクセスをONにしておかないと、次の②で紹介する軽量化コマンド入力欄が表示されません。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
 
             <!-- キーバインド変更・誤爆防止 -->
-            <div class="tips-item-box" data-device-only="pc">
-              <h4 class="tips-item-title">⌨️ キーバインド変更・誤爆防止</h4>
-              <ul class="tips-list">
-                <li>
-                  <strong>「命令：積極的に攻撃（全員）」「命令：追従（全員）」は必ず割り当て解除（最重要・大事故防止）</strong>：別キーを被せるか、<kbd>PrintScreen</kbd> キーを押すと割り当てを消せます。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=254s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 04:14</a>
-                </li>
-                <li>
-                  <strong>アイテムをドロップ</strong>：使用頻度が高いため押しやすいキーへ変更推奨（動画例：<kbd>Z</kbd>）。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=235s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:55</a>
-                </li>
-                <li>
-                  <strong>インベントリを表示</strong>：初期の <kbd>I</kbd> は遠いため <kbd>Tab</kbd> など押しやすいキーへ変更推奨。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=241s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 04:01</a>
-                </li>
-                <li>
-                  <strong>補足Tips</strong>：インベントリ画面で <kbd>Q</kbd> キーを押すとアイコン上のアイテム名表示を切り替え可能。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=378s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 06:18</a>
-                </li>
-              </ul>
-            </div>
+            <details class="tips-acc-item" data-device-only="pc">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">⌨️ キーバインド変更・誤爆防止</span>
+                <span class="tips-acc-meta">キーマウ向け</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 開き方（場所）</strong></p>
+                    <p class="tips-step-desc">ポーズメニュー → <strong>「設定」→「キーボード（<code>KEYBOARD</code>）」タブ</strong> を開きます。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 変更内容（操作・数値）</strong></p>
+                    <ul class="tips-list">
+                      <li>
+                        <strong>「命令：積極的に攻撃（全員）」「命令：追従（全員）」を割り当て解除（最重要）</strong>：変更欄をクリックし、別キーを被せるか <kbd>PrintScreen</kbd> キーを押して解除
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=254s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 04:14</a>
+                      </li>
+                      <li>
+                        <strong>アイテムをドロップ</strong>：押しやすいキーへ変更推奨（動画例：<kbd>Z</kbd>）
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=235s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:55</a>
+                      </li>
+                      <li>
+                        <strong>インベントリを表示</strong>：初期の <kbd>I</kbd> は遠いため <kbd>Tab</kbd> など押しやすいキーへ変更推奨
+                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=241s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 04:01</a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 理由・つまずき防止のポイント</strong></p>
+                    <p class="tips-step-desc">全員追従・全員攻撃の誤爆は拠点の恐竜配置が総崩れになる定番事故のため、最初に解除しておくと安心です。<strong>大型アップデート後にキー設定が初期値へ戻ることがある</strong>ため、アプデ後は再確認をおすすめします。また、インベントリ画面で <kbd>Q</kbd> キーを押すとアイコン上のアイテム名表示を切り替えられます。<a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=378s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 06:18</a></p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
           </div>
         </article>
 
@@ -448,62 +522,95 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             <h3 class="tips-section-title">② ☁️ 軽量化・視界改善コンソールコマンド</h3>
             <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=283s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 使い方 04:43</a>
           </div>
-          <div class="tips-item-box" style="margin-bottom: 12px;">
-            <h4 class="tips-item-title">💡 コンソールコマンドの使い方と注意点</h4>
-            <ul class="tips-list">
-              <li>事前に<strong>「設定 → 詳細 → コンソールアクセス（<code>Console Access</code>）」をオン</strong>にしておくと、ポーズ画面左下に「コンソールコマンド」ボタンが表示されます。</li>
-              <li>ゲーム再起動のたびにリセットされますが、<strong>入力履歴が残る</strong>ため2回目以降は履歴から簡単に呼び出せます。</li>
-            </ul>
-          </div>
 
-          <div class="tips-cmd-grid">
-            <div class="tips-cmd-card">
-              <div class="tips-cmd-head">
-                <span class="tips-cmd-priority tips-cmd-priority-high">最優先（まずこれだけ）</span>
-                <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=307s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:07</a>
+          <div class="tips-acc-list">
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">💡 コンソールコマンドの使い方と注意点</span>
+                <span class="tips-acc-meta">手順3ステップ</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 事前準備（初回のみ）</strong></p>
+                    <p class="tips-step-desc"><strong>「設定 → 詳細 → コンソールアクセス（<code>Console Access</code>）」をオン</strong> にして保存します。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. コマンドの入力手順</strong></p>
+                    <p class="tips-step-desc">プレイ中にポーズ画面を開き、左下に出る <strong>「コンソールコマンド」</strong> ボタンをクリックして、下のコマンドを貼り付けて実行します。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. つまずき防止のポイント</strong></p>
+                    <p class="tips-step-desc">ゲームを再起動するたびにリセットされますが、<strong>入力履歴が残る</strong>ため2回目以降は履歴からすぐ呼び出せます。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
               </div>
-              <div class="tips-cmd-row">
+            </details>
+
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary tips-acc-cmd-summary">
+                <span class="tips-cmd-priority tips-cmd-priority-high">最優先</span>
                 <code class="tips-cmd-code">r.VolumetricCloud 0</code>
-                <button type="button" class="copy-btn" data-tips-copy="r.VolumetricCloud 0">コピー</button>
+                <span class="tips-acc-cmd-label">雲を消去（最重要）</span>
+                <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.VolumetricCloud 0">コピー</button>
+              </summary>
+              <div class="tips-acc-body">
+                <p class="tips-item-text">
+                  <strong>効果</strong>：空の雲を消去し、描画負荷を大幅に軽減しながら空や遠景の視界をくっきり見やすくします。まず最初に入れる定番コマンドです。
+                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=307s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:07</a>
+                </p>
+                <!-- TODO: 画像追加位置 -->
               </div>
-              <p class="tips-cmd-desc"><strong>最重要・雲を消去</strong>：描画負荷を大幅に軽減し、空や遠景の視界がくっきり見やすくなります。</p>
-            </div>
+            </details>
 
-            <div class="tips-cmd-card">
-              <div class="tips-cmd-head">
-                <span class="tips-cmd-priority tips-cmd-priority-high">最優先（まずこれだけ）</span>
-                <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=329s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:29</a>
-              </div>
-              <div class="tips-cmd-row">
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary tips-acc-cmd-summary">
+                <span class="tips-cmd-priority tips-cmd-priority-high">最優先</span>
                 <code class="tips-cmd-code">r.fog 0</code>
-                <button type="button" class="copy-btn" data-tips-copy="r.fog 0">コピー</button>
+                <span class="tips-acc-cmd-label">霧を消去</span>
+                <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.fog 0">コピー</button>
+              </summary>
+              <div class="tips-acc-body">
+                <p class="tips-item-text">
+                  <strong>効果</strong>：地上や海中の霧による視界不良を解消します。洞窟の雰囲気を楽しみたいときは <code>r.fog 1</code> を入力すると元に戻せます。
+                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=329s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:29</a>
+                </p>
+                <!-- TODO: 画像追加位置 -->
               </div>
-              <p class="tips-cmd-desc"><strong>霧を消去</strong>：霧による視界不良を解消します。洞窟の雰囲気を楽しみたい時は <code>r.fog 1</code> で元に戻せます。</p>
-            </div>
+            </details>
 
-            <div class="tips-cmd-card">
-              <div class="tips-cmd-head">
-                <span class="tips-cmd-priority tips-cmd-priority-high">最優先（まずこれだけ）</span>
-                <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=339s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:39</a>
-              </div>
-              <div class="tips-cmd-row">
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary tips-acc-cmd-summary">
+                <span class="tips-cmd-priority tips-cmd-priority-high">最優先</span>
                 <code class="tips-cmd-code">gamma 2.8</code>
-                <button type="button" class="copy-btn" data-tips-copy="gamma 2.8">コピー</button>
+                <span class="tips-acc-cmd-label">夜・暗所を明るくする</span>
+                <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="gamma 2.8">コピー</button>
+              </summary>
+              <div class="tips-acc-body">
+                <p class="tips-item-text">
+                  <strong>効果</strong>：夜や洞窟などの暗所を見やすくします。初期値は <code>2.2</code>。定番の <code>3</code> は昼間に白飛びしやすいため、まずは <strong><code>2.8</code></strong> がおすすめです。
+                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=339s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:39</a>
+                </p>
+                <!-- TODO: 画像追加位置 -->
               </div>
-              <p class="tips-cmd-desc"><strong>夜・暗所を明るくする</strong>：初期値は <code>2.2</code>。定番の <code>3</code> は昼間に白飛びしやすいため <strong><code>2.8</code> がおすすめ</strong>です。</p>
-            </div>
+            </details>
 
-            <div class="tips-cmd-card">
-              <div class="tips-cmd-head">
-                <span class="tips-cmd-priority tips-cmd-priority-opt">お好み・スペック次第</span>
-                <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=353s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:53</a>
-              </div>
-              <div class="tips-cmd-row">
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary tips-acc-cmd-summary">
+                <span class="tips-cmd-priority tips-cmd-priority-opt">お好み</span>
                 <code class="tips-cmd-code">r.Nanite.MaxPixelsPerEdge 3</code>
-                <button type="button" class="copy-btn" data-tips-copy="r.Nanite.MaxPixelsPerEdge 3">コピー</button>
+                <span class="tips-acc-cmd-label">草木の描画簡素化</span>
+                <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.Nanite.MaxPixelsPerEdge 3">コピー</button>
+              </summary>
+              <div class="tips-acc-body">
+                <p class="tips-item-text">
+                  <strong>効果（低〜中スペック向け）</strong>：草木の描画を簡素化し、FPSが約10〜20%向上します（見た目は低下します。デフォルトに戻す場合は <code>1</code>）。
+                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=353s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:53</a>
+                </p>
+                <!-- TODO: 画像追加位置 -->
               </div>
-              <p class="tips-cmd-desc"><strong>草木の描画簡素化（低〜中スペック向け）</strong>：FPSが約10〜20%向上しますがグラフィックは低下します（デフォルトは <code>1</code>）。</p>
-            </div>
+            </details>
           </div>
         </article>
 
@@ -512,42 +619,86 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
           <div class="tips-section-head">
             <h3 class="tips-section-title">③ マップ・ウェイポイント・ピン機能</h3>
           </div>
-          <div class="tips-cards-grid">
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">🗺️ マップの2段階表示（重要）</h4>
-              <ul class="tips-list">
-                <li data-device-only="pc">
-                  <strong>⌨️ キーマウ</strong>：<kbd>M</kbd> <strong>1回押し</strong>＝手持ちマップ（歩きながら確認可） ／ <kbd>M</kbd> <strong>2回押し</strong>（または <kbd>I</kbd> のインベントリ内マップタブ）＝詳細マップ
-                </li>
-                <li data-device-only="pad">
-                  <strong>🎮 コントローラー</strong>：<span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> <strong>1回押し</strong>＝手持ちマップ ／ <strong>2回押し</strong>＝詳細マップ（または <span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span> のインベントリ内マップタブ）
-                </li>
-                <li>
-                  <strong>生物の生息エリア確認</strong>：詳細マップ右上の <strong><code>MAP ASCENDED</code></strong> タブ（Ark Map Ascended）からもレア度別のスポーン地帯を確認できます（詳細は⑦を参照）。
-                </li>
-              </ul>
-            </div>
+          <div class="tips-acc-list">
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🗺️ マップの2段階表示（重要）</span>
+                <span class="tips-acc-meta">手持ち／詳細</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 手持ちマップ（歩きながら確認）</strong></p>
+                    <p class="tips-step-desc">
+                      <span data-device-only="pc"><strong>⌨️ キーマウ</strong>：<kbd>M</kbd> を <strong>1回押し</strong></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><strong>🎮 コントローラー</strong>：<span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> を <strong>1回押し</strong></span>
+                    </p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 詳細マップ（ピン設置・ズーム）</strong></p>
+                    <p class="tips-step-desc">
+                      <span data-device-only="pc"><strong>⌨️ キーマウ</strong>：<kbd>M</kbd> を <strong>2回押し</strong>（または <kbd>I</kbd> のインベントリ内マップタブ）</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><strong>🎮 コントローラー</strong>：<span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> を <strong>2回押し</strong>（または <span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span> のインベントリ内マップタブ）</span>
+                    </p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 生物の生息エリアも確認できる</strong></p>
+                    <p class="tips-step-desc">詳細マップ右上の <strong><code>MAP ASCENDED</code></strong> タブ（Ark Map Ascended）に切り替えると、レア度別のスポーン地帯を確認できます（詳細は⑦を参照）。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
 
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">📍 ウェイポイント設置＆仲間へのピン共有</h4>
-              <ul class="tips-list">
-                <li>
-                  <strong>ウェイポイント（常設目印）</strong>：詳細マップ上で
-                  <span data-device-only="pc"><strong>ダブルクリック</strong></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad">カーソルを合わせて <span class="ps-btn ps-cross">×</span> / <span class="xb-btn xb-a">A</span> <strong>2回押し</strong></span>
-                  すると距離付き目印を設置できます。
-                </li>
-                <li>
-                  <strong>仲間へのピン（一時マーカー）</strong>：視線の先に刺す場合は
-                  <span data-device-only="pc"><kbd>ホイールクリック</kbd>（長押しで種類選択）</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-shoulder">L1</span> / <span class="xb-btn xb-shoulder">LB</span> 長押し + <span class="ps-btn ps-shoulder">R2</span> / <span class="xb-btn xb-shoulder">RT</span>（または <span class="ps-btn ps-shoulder">L1</span> / <span class="xb-btn xb-shoulder">LB</span> + <span class="ps-btn ps-shoulder">R1</span> / <span class="xb-btn xb-shoulder">RB</span>）</span>
-                  でトライブに共有できます。
-                </li>
-              </ul>
-            </div>
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">📍 ウェイポイント設置＆仲間へのピン共有</span>
+                <span class="tips-acc-meta">目印・共有</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. ウェイポイント（常設目印）を置く</strong></p>
+                    <p class="tips-step-desc">
+                      詳細マップを開き、目印を置きたい場所で
+                      <span data-device-only="pc"><strong>ダブルクリック</strong></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad">カーソルを合わせて <span class="ps-btn ps-cross">×</span> / <span class="xb-btn xb-a">A</span> を <strong>2回押し</strong></span>
+                      すると、距離付きの目印を設置できます。
+                    </p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 仲間へ一時ピンを共有する</strong></p>
+                    <p class="tips-step-desc">
+                      視線の先に一時マーカーを刺す場合は、
+                      <span data-device-only="pc"><kbd>ホイールクリック</kbd>（長押しで種類選択）</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-shoulder">L1</span> / <span class="xb-btn xb-shoulder">LB</span> 長押し + <span class="ps-btn ps-shoulder">R2</span> / <span class="xb-btn xb-shoulder">RT</span>（または <span class="ps-btn ps-shoulder">L1</span> / <span class="xb-btn xb-shoulder">LB</span> + <span class="ps-btn ps-shoulder">R1</span> / <span class="xb-btn xb-shoulder">RB</span>）</span>
+                      でトライブメンバーに共有できます。
+                    </p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
 
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">💀 死体位置（デスマーカー）の自動表示</h4>
-              <p class="tips-item-text">死亡すると、詳細マップの「ウェイポイント」欄と現地に<strong>緑色の光柱＋死体アイコン</strong>が自動で表示されます（※消えている場合は設定 → UI の死亡地点の自動マーカー表示（<code>Automatically Create POI On Death</code>）がONか確認）。当サーバーでは荷物バッグの消滅は約60分で、拠点に個人用の墓石（Death Recovery Mod）を置いてあれば一括回収も可能です（詳細は⑦を参照）。</p>
-            </div>
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">💀 死体位置（デスマーカー）の自動表示と回収</span>
+                <span class="tips-acc-meta">60分ルール</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 確認方法</strong></p>
+                    <p class="tips-step-desc">死亡すると、詳細マップの「ウェイポイント」欄と現地に <strong>緑色の光柱＋死体アイコン</strong> が自動で表示されます。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 表示されないときの確認場所</strong></p>
+                    <p class="tips-step-desc">ポーズメニュー → <strong>「設定 → UI」</strong> の <strong>死亡地点の自動マーカー表示（<code>Automatically Create POI On Death</code>）</strong> がONになっているか確認してください。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 荷物回収のポイント</strong></p>
+                    <p class="tips-step-desc">当サーバーでは荷物バッグの消滅は約60分です。拠点に個人用の墓石（Death Recovery Mod）を置いてあれば一括回収も可能です（詳細は⑦を参照）。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
           </div>
           <p class="tips-table-note">※ASAのデフォルト操作の一例です（設定や画面状態により異なる場合があります）。</p>
         </article>
@@ -557,47 +708,75 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
           <div class="tips-section-head">
             <h3 class="tips-section-title">④ 建築の便利操作・設置後メニュー</h3>
           </div>
-          <div class="tips-table-wrap">
-            <table class="tips-table">
-              <thead>
-                <tr>
-                  <th>操作・できること</th>
-                  <th class="col-pc">⌨️ キーマウ</th>
-                  <th class="col-pad">🎮 コントローラー</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>スナップ位置の切替</strong>（配置前）</td>
-                  <td class="col-pc"><kbd>Q</kbd></td>
-                  <td class="col-pad"><span class="ps-btn ps-shoulder">R1</span> / <span class="xb-btn xb-shoulder">RB</span></td>
-                </tr>
-                <tr>
-                  <td><strong>表裏・向きの反転</strong>（配置前）</td>
-                  <td class="col-pc"><kbd>E</kbd></td>
-                  <td class="col-pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span></td>
-                </tr>
-                <tr>
-                  <td><strong>建材の形状バリエーション切替</strong>（壁 ↔ ドア枠 ↔ 窓枠など）</td>
-                  <td class="col-pc"><kbd>R</kbd></td>
-                  <td class="col-pad"><span class="ps-btn ps-square">□</span> / <span class="xb-btn xb-x">X</span></td>
-                </tr>
-                <tr>
-                  <td><strong>設置後のメニュー</strong>（回収・解体・ロック）</td>
-                  <td class="col-pc"><kbd>E</kbd> 長押し</td>
-                  <td class="col-pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> 長押し</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="tips-acc-list">
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🔨 配置前の切替操作＆設置後メニュー一覧</span>
+                <span class="tips-acc-meta">操作表</span>
+              </summary>
+              <div class="tips-acc-body">
+                <div class="tips-table-wrap">
+                  <table class="tips-table">
+                    <thead>
+                      <tr>
+                        <th>操作・できること</th>
+                        <th class="col-pc">⌨️ キーマウ</th>
+                        <th class="col-pad">🎮 コントローラー</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>スナップ位置の切替</strong>（配置前）</td>
+                        <td class="col-pc"><kbd>Q</kbd></td>
+                        <td class="col-pad"><span class="ps-btn ps-shoulder">R1</span> / <span class="xb-btn xb-shoulder">RB</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>表裏・向きの反転</strong>（配置前）</td>
+                        <td class="col-pc"><kbd>E</kbd></td>
+                        <td class="col-pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>建材の形状バリエーション切替</strong>（壁 ↔ ドア枠 ↔ 窓枠など）</td>
+                        <td class="col-pc"><kbd>R</kbd></td>
+                        <td class="col-pad"><span class="ps-btn ps-square">□</span> / <span class="xb-btn xb-x">X</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>設置後のメニュー</strong>（回収・解体・ロック）</td>
+                        <td class="col-pc"><kbd>E</kbd> 長押し</td>
+                        <td class="col-pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> 長押し</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
+
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">📦 回収（Pick Up）・解体（Demolish）・ロックの違い</span>
+                <span class="tips-acc-meta">誤操作防止</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 設置後のメニューを開く</strong></p>
+                    <p class="tips-step-desc">建材や収納箱に近づき、<span data-device-only="pc"><kbd>E</kbd> 長押し</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> 長押し</span> でメニューを開きます。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 項目ごとの違い</strong></p>
+                    <ul class="tips-list">
+                      <li><strong>回収（<code>Pick Up</code>）</strong>：ダメージを受けていなければ、建材を壊さずそのままインベントリに戻せます（※サーバー設定により制限時間がある場合あり）。</li>
+                      <li><strong>解体（<code>Demolish</code>）</strong>：建材を壊して素材の一部だけを回収します（誤操作に注意）。</li>
+                      <li><strong>設定・ロック</strong>：収納箱やドアの鍵設定・アクセス設定も行えます。</li>
+                    </ul>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
           </div>
           <p class="tips-table-note">※ASAのデフォルト操作の一例です（設定や画面状態により異なる場合があります）。</p>
-          <div class="tips-note-strip">
-            <ul>
-              <li><strong>回収（<code>Pick Up</code>）</strong>：ASAの標準設定では時間制限なしで（ダメージを受けていなければ）いつでも回収してインベントリに戻せます（※サーバー設定により制限時間がある場合あり）。</li>
-              <li><strong>解体（<code>Demolish</code>）</strong>：建材を壊して素材の一部を回収します（誤操作に注意）。</li>
-              <li><strong>設定・ロック</strong>：収納やドアの鍵設定・アクセス設定も設置後のメニューから行えます。</li>
-            </ul>
-          </div>
         </article>
 
         <!-- セクション⑤：サバイバル・インベントリ・ペット操作 -->
@@ -605,103 +784,125 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
           <div class="tips-section-head">
             <h3 class="tips-section-title">⑤ サバイバル・インベントリ・ペット操作一覧</h3>
           </div>
-          <div class="tips-table-wrap">
-            <table class="tips-table">
-              <thead>
-                <tr>
-                  <th>操作・用途</th>
-                  <th class="col-pc">⌨️ キーマウ</th>
-                  <th class="col-pad">🎮 コントローラー</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>しゃがみ ／ 騎乗中の特殊行動</strong></td>
-                  <td class="col-pc"><kbd>C</kbd>（徒歩：しゃがみ ／ 騎乗中：第3スキル・特殊行動）</td>
-                  <td class="col-pad"><span class="ps-btn ps-shoulder">R3</span> / <span class="xb-btn xb-shoulder">RS</span>（押し込み）</td>
-                </tr>
-                <tr>
-                  <td><strong>伏せ ／ 飛行生物の空中減速</strong></td>
-                  <td class="col-pc"><kbd>X</kbd>（徒歩：伏せ ／ 飛行騎乗中：空中ブレーキ）</td>
-                  <td class="col-pad"><span class="ps-btn ps-shoulder">R3</span> / <span class="xb-btn xb-shoulder">RS</span> 長押し</td>
-                </tr>
-                <tr>
-                  <td><strong>落ちているアイテム・卵をまとめて拾う</strong></td>
-                  <td class="col-pc">対象に向けて <kbd>F</kbd>（1個だけ拾うのは <kbd>E</kbd>）</td>
-                  <td class="col-pad">対象に向けて <span class="ps-btn ps-square">□</span> / <span class="xb-btn xb-x">X</span>（1個は <span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span>）</td>
-                </tr>
-                <tr>
-                  <td><strong>詳細ステータス表示</strong>（日時・気温・数値詳細）</td>
-                  <td class="col-pc"><kbd>H</kbd>（長押し ／ 拡張HUD情報の常時表示（<code>Toggle Extended HUD Info</code>）で常時ON可）</td>
-                  <td class="col-pad"><span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> 長押し</td>
-                </tr>
-                <tr>
-                  <td><strong>設備・恐竜のインベントリを開く</strong></td>
-                  <td class="col-pc"><kbd>F</kbd>（対象に向ける ／ 騎乗中も <kbd>F</kbd>）</td>
-                  <td class="col-pad"><span class="ps-btn ps-square">□</span> / <span class="xb-btn xb-x">X</span>（肩乗せペットは長押し）</td>
-                </tr>
-                <tr>
-                  <td><strong>アイテムをスタックごと移動</strong></td>
-                  <td class="col-pc"><kbd>T</kbd></td>
-                  <td class="col-pad"><span class="ps-btn ps-cross">×</span> / <span class="xb-btn xb-a">A</span> を押しながら <span class="ps-btn ps-shoulder">R2</span> / <span class="xb-btn xb-shoulder">RT</span>（全移動：<span class="ps-btn ps-shoulder">L1</span> / <span class="xb-btn xb-shoulder">LB</span>）</td>
-                </tr>
-                <tr>
-                  <td><strong>アイテムを1個だけ移動</strong></td>
-                  <td class="col-pc"><kbd>Ctrl</kbd> + <kbd>T</kbd>（またはダブルクリック）</td>
-                  <td class="col-pad"><span class="ps-btn ps-cross">×</span> / <span class="xb-btn xb-a">A</span> <strong>2回押し</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>アイテムを分割する</strong>（半分 ／ 1個）</td>
-                  <td class="col-pc">半分：<kbd>Shift</kbd> + ドラッグ（移動は <kbd>Shift</kbd> + <kbd>T</kbd>） ／ 1個：<kbd>Ctrl</kbd> + ドラッグ</td>
-                  <td class="col-pad">半分：<span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> ／ 1個：<span class="ps-btn ps-square">□</span> / <span class="xb-btn xb-x">X</span></td>
-                </tr>
-                <tr>
-                  <td><strong>アイテムをその場に捨てる</strong>（インベントリ内）</td>
-                  <td class="col-pc"><kbd>O</kbd>（オー：スタック単位 ※1個捨てる時は先に分割）</td>
-                  <td class="col-pad"><span class="ps-btn ps-shoulder">L2</span> / <span class="xb-btn xb-shoulder">LT</span></td>
-                </tr>
-                <tr>
-                  <td><strong>自分のインベントリ・製作画面を開く</strong></td>
-                  <td class="col-pc">インベントリ <kbd>I</kbd> ／ 製作タブ直開き <kbd>V</kbd></td>
-                  <td class="col-pad"><span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span>（<span class="ps-btn ps-shoulder">R1</span> / <span class="xb-btn xb-shoulder">RB</span>・<span class="ps-btn ps-shoulder">L1</span> / <span class="xb-btn xb-shoulder">LB</span> でタブ切替）</td>
-                </tr>
-                <tr>
-                  <td><strong>自由視点・周囲確認・一人称／三人称切替</strong></td>
-                  <td class="col-pc"><kbd>K</kbd>（自由視点） ／ <kbd>右Alt</kbd>（走りながら周囲確認） ／ <kbd>ホイール上下</kbd>（FPS・TPSズーム）</td>
-                  <td class="col-pad"><span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> 長押しメニューから切替</td>
-                </tr>
-                <tr>
-                  <td><strong>肩乗せペットを降ろす</strong></td>
-                  <td class="col-pc">徒歩：<kbd>F</kbd> <strong>2回押し</strong> ／ 騎乗中：<kbd>R</kbd> <strong>2回押し</strong>（※キー設定で単体キー割当も可）</td>
-                  <td class="col-pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> <strong>2回押し</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>UI（HUD）全非表示</strong>（スクショ撮影用）</td>
-                  <td class="col-pc"><kbd>BackSpace</kbd></td>
-                  <td class="col-pad"><span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> 長押しメニューから「HUD切替」</td>
-                </tr>
-              </tbody>
-            </table>
+          <div class="tips-acc-list">
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🎮 基本操作・インベントリ移動・視点切替一覧</span>
+                <span class="tips-acc-meta">13項目</span>
+              </summary>
+              <div class="tips-acc-body">
+                <div class="tips-table-wrap">
+                  <table class="tips-table">
+                    <thead>
+                      <tr>
+                        <th>操作・用途</th>
+                        <th class="col-pc">⌨️ キーマウ</th>
+                        <th class="col-pad">🎮 コントローラー</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>しゃがみ ／ 騎乗中の特殊行動</strong></td>
+                        <td class="col-pc"><kbd>C</kbd>（徒歩：しゃがみ ／ 騎乗中：第3スキル・特殊行動）</td>
+                        <td class="col-pad"><span class="ps-btn ps-shoulder">R3</span> / <span class="xb-btn xb-shoulder">RS</span>（押し込み）</td>
+                      </tr>
+                      <tr>
+                        <td><strong>伏せ ／ 飛行生物の空中減速</strong></td>
+                        <td class="col-pc"><kbd>X</kbd>（徒歩：伏せ ／ 飛行騎乗中：空中ブレーキ）</td>
+                        <td class="col-pad"><span class="ps-btn ps-shoulder">R3</span> / <span class="xb-btn xb-shoulder">RS</span> 長押し</td>
+                      </tr>
+                      <tr>
+                        <td><strong>落ちているアイテム・卵をまとめて拾う</strong></td>
+                        <td class="col-pc">対象に向けて <kbd>F</kbd>（1個だけ拾うのは <kbd>E</kbd>）</td>
+                        <td class="col-pad">対象に向けて <span class="ps-btn ps-square">□</span> / <span class="xb-btn xb-x">X</span>（1個は <span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span>）</td>
+                      </tr>
+                      <tr>
+                        <td><strong>詳細ステータス表示</strong>（日時・気温・数値詳細）</td>
+                        <td class="col-pc"><kbd>H</kbd>（長押し ／ 拡張HUD情報の常時表示（<code>Toggle Extended HUD Info</code>）で常時ON可）</td>
+                        <td class="col-pad"><span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> 長押し</td>
+                      </tr>
+                      <tr>
+                        <td><strong>設備・恐竜のインベントリを開く</strong></td>
+                        <td class="col-pc"><kbd>F</kbd>（対象に向ける ／ 騎乗中も <kbd>F</kbd>）</td>
+                        <td class="col-pad"><span class="ps-btn ps-square">□</span> / <span class="xb-btn xb-x">X</span>（肩乗せペットは長押し）</td>
+                      </tr>
+                      <tr>
+                        <td><strong>アイテムをスタックごと移動</strong></td>
+                        <td class="col-pc"><kbd>T</kbd></td>
+                        <td class="col-pad"><span class="ps-btn ps-cross">×</span> / <span class="xb-btn xb-a">A</span> を押しながら <span class="ps-btn ps-shoulder">R2</span> / <span class="xb-btn xb-shoulder">RT</span>（全移動：<span class="ps-btn ps-shoulder">L1</span> / <span class="xb-btn xb-shoulder">LB</span>）</td>
+                      </tr>
+                      <tr>
+                        <td><strong>アイテムを1個だけ移動</strong></td>
+                        <td class="col-pc"><kbd>Ctrl</kbd> + <kbd>T</kbd>（またはダブルクリック）</td>
+                        <td class="col-pad"><span class="ps-btn ps-cross">×</span> / <span class="xb-btn xb-a">A</span> <strong>2回押し</strong></td>
+                      </tr>
+                      <tr>
+                        <td><strong>アイテムを分割する</strong>（半分 ／ 1個）</td>
+                        <td class="col-pc">半分：<kbd>Shift</kbd> + ドラッグ（移動は <kbd>Shift</kbd> + <kbd>T</kbd>） ／ 1個：<kbd>Ctrl</kbd> + ドラッグ</td>
+                        <td class="col-pad">半分：<span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> ／ 1個：<span class="ps-btn ps-square">□</span> / <span class="xb-btn xb-x">X</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>アイテムをその場に捨てる</strong>（インベントリ内）</td>
+                        <td class="col-pc"><kbd>O</kbd>（オー：スタック単位 ※1個捨てる時は先に分割）</td>
+                        <td class="col-pad"><span class="ps-btn ps-shoulder">L2</span> / <span class="xb-btn xb-shoulder">LT</span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>自分のインベントリ・製作画面を開く</strong></td>
+                        <td class="col-pc">インベントリ <kbd>I</kbd> ／ 製作タブ直開き <kbd>V</kbd></td>
+                        <td class="col-pad"><span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span>（<span class="ps-btn ps-shoulder">R1</span> / <span class="xb-btn xb-shoulder">RB</span>・<span class="ps-btn ps-shoulder">L1</span> / <span class="xb-btn xb-shoulder">LB</span> でタブ切替）</td>
+                      </tr>
+                      <tr>
+                        <td><strong>自由視点・周囲確認・一人称／三人称切替</strong></td>
+                        <td class="col-pc"><kbd>K</kbd>（自由視点） ／ <kbd>右Alt</kbd>（走りながら周囲確認） ／ <kbd>ホイール上下</kbd>（FPS・TPSズーム）</td>
+                        <td class="col-pad"><span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> 長押しメニューから切替</td>
+                      </tr>
+                      <tr>
+                        <td><strong>肩乗せペットを降ろす</strong></td>
+                        <td class="col-pc">徒歩：<kbd>F</kbd> <strong>2回押し</strong> ／ 騎乗中：<kbd>R</kbd> <strong>2回押し</strong>（※キー設定で単体キー割当も可）</td>
+                        <td class="col-pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> <strong>2回押し</strong></td>
+                      </tr>
+                      <tr>
+                        <td><strong>UI（HUD）全非表示</strong>（スクショ撮影用）</td>
+                        <td class="col-pc"><kbd>BackSpace</kbd></td>
+                        <td class="col-pad"><span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> 長押しメニューから「HUD切替」</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
+
+            <details class="tips-acc-item tips-acc-warning">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">⚠️ 口笛（ホイッスル）の誤爆とアップデート後のリセット対策</span>
+                <span class="tips-acc-meta">緊急停止</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 誤爆しやすい操作</strong></p>
+                    <p class="tips-step-desc">
+                      <span data-device-only="pc">デフォルトでは <kbd>J</kbd>（命令：追従（全員））や <kbd>,</kbd>（コンマ：ここへ移動（全員））</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad">コントローラーでは <span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span> 長押し →「すべて追従」</span>
+                      を使うと、<strong>壁を貫通して周囲のペット全員が一斉に動いてしまいます。</strong>
+                    </p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 誤爆したときの緊急停止（全員停止）</strong></p>
+                    <p class="tips-step-desc">
+                      すぐに <span data-device-only="pc"><kbd>U</kbd>（命令：停止（全員））または <kbd>T</kbd> 長押し →「すべて停止」</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span> 長押し →「すべて停止」</span> を押して止めます。
+                    </p>
+                  </li>
+                  <li data-device-only="pc">
+                    <p class="tips-step-head"><strong>3. 事前の予防とアプデ後の注意</strong></p>
+                    <p class="tips-step-desc">「メニュー → 設定 → キーボード（<code>KEYBOARD</code>）」から「命令：追従（全員）」「命令：積極的に攻撃（全員）」を <kbd>PrintScreen</kbd> キー等で <strong>割り当て解除</strong> しておくと安心です。<strong>※大型アップデート後にキー設定が初期値へ戻ることがある</strong> ため、アプデ後は再確認をおすすめします。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
           </div>
           <p class="tips-table-note">※ASAのデフォルト操作の一例です（設定や画面状態により異なる場合があります）。</p>
-
-          <div class="tips-warning-box" role="note" aria-label="誤爆注意">
-            <h4 class="tips-warning-title">⚠️ 口笛（ホイッスル）の誤爆とアップデート後のリセットに注意！</h4>
-            <ul class="tips-list">
-              <li>
-                <strong>「追従（全員）」などの口笛（ホイッスル）誤爆</strong>：
-                <span data-device-only="pc">デフォルトでは <kbd>J</kbd>（命令：追従（全員））や <kbd>,</kbd>（コンマ：ここへ移動（全員））</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad">コントローラーでは <span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span> 長押し →「すべて追従」</span>
-                を使うと、<strong>壁を貫通して周囲のペット全員が一斉に動いてしまいます。</strong>
-              </li>
-              <li>
-                <strong>誤爆したときの緊急停止（全員停止）</strong>：
-                <span data-device-only="pc"><kbd>U</kbd>（命令：停止（全員））または <kbd>T</kbd> 長押し →「すべて停止」</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span> 長押し →「すべて停止」</span>
-              </li>
-              <li data-device-only="pc">
-                <strong>キー割り当て解除＆アプデ後のリセット注意</strong>：「メニュー → 設定 → キーボード（<code>KEYBOARD</code>）」から「命令：追従（全員）」「命令：積極的に攻撃（全員）」を <kbd>PrintScreen</kbd> キー等で<strong>割り当て解除</strong>しておくと安心です。<strong>※大型アップデート後にキー設定が初期値へ戻ることがある</strong>ため、アプデ後は再確認をおすすめします。
-              </li>
-            </ul>
-          </div>
         </article>
 
         <!-- セクション⑥：恐竜への指示・行動設定・放浪モード -->
@@ -710,99 +911,134 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             <h3 class="tips-section-title">⑥ 🦖 恐竜への指示・行動設定・放浪モード</h3>
           </div>
 
-          <div class="tips-cards-grid">
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">🎯 1匹だけ・視線の先に指示する（安全・基本）</h4>
-              <ul class="tips-list">
-                <li>
-                  恐竜に近づいて
-                  <span data-device-only="pc"><kbd>E</kbd> <strong>長押し</strong></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> <strong>長押し</strong></span>
-                  で個体のメニューを開く。
-                </li>
-                <li data-device-only="pc">
-                  <strong>照準を合わせた1匹だけ呼ぶ／止める</strong>：<kbd>T</kbd>（追従・単体） ／ <kbd>Y</kbd>（静止・単体）
-                </li>
-                <li data-device-only="pad">
-                  <strong>視線の先へ移動／攻撃指示</strong>：<span class="ps-btn ps-shoulder">L1</span> / <span class="xb-btn xb-shoulder">LB</span> 長押し + <span class="ps-btn ps-dpad">↓</span>
-                </li>
-              </ul>
-            </div>
+          <div class="tips-acc-list">
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🎯 1匹だけ・視線の先に指示する（安全・基本）</span>
+                <span class="tips-acc-meta">単体操作</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 個体のメニューを開く</strong></p>
+                    <p class="tips-step-desc">恐竜に近づいて <span data-device-only="pc"><kbd>E</kbd> <strong>長押し</strong></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> <strong>長押し</strong></span> で行動・設定メニューを開きます。</p>
+                  </li>
+                  <li data-device-only="pc">
+                    <p class="tips-step-head"><strong>2. 照準を合わせた1匹だけ呼ぶ／止める（キーマウ）</strong></p>
+                    <p class="tips-step-desc">恐竜に照準を合わせて <kbd>T</kbd>（追従・単体） ／ <kbd>Y</kbd>（静止・単体）を押します。</p>
+                  </li>
+                  <li data-device-only="pad">
+                    <p class="tips-step-head"><strong>2. 視線の先へ移動／攻撃指示（コントローラー）</strong></p>
+                    <p class="tips-step-desc"><span class="ps-btn ps-shoulder">L1</span> / <span class="xb-btn xb-shoulder">LB</span> 長押し + <span class="ps-btn ps-dpad">↓</span> で視線の先へ指示できます。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
 
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">📢 周囲すべてに指示する（口笛（ホイッスル）・誤爆注意）</h4>
-              <p class="tips-item-text">
-                口笛（ホイッスル）メニュー（<span data-device-only="pc"><kbd>T</kbd> 長押し ※単体キー <kbd>'</kbd> は日本語JIS配列だと反応しない環境があるため <kbd>T</kbd> 長押しが確実</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span> 長押し → <strong>Rスティック</strong>で選択＋<span class="ps-btn ps-shoulder">R2</span> / <span class="xb-btn xb-shoulder">RT</span> で決定</span>）は、<strong>壁を貫通して周囲の恐竜全員</strong>に届きます。
-              </p>
-              <p class="tips-item-tip">💡 <strong>拠点の配置を守るコツ</strong>：動かしたくない拠点待機ペットは、個体のメニュー「行動（<code>Behavior</code>）」→<strong>「グループ口笛を無視（<code>Ignore Group Whistles</code>）」をON</strong>にしておくと誤爆を防げます。</p>
-            </div>
-          </div>
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">📢 周囲すべてに指示する（口笛（ホイッスル）・誤爆対策）</span>
+                <span class="tips-acc-meta">拠点保護</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 口笛（ホイッスル）メニューを開く</strong></p>
+                    <p class="tips-step-desc">
+                      <span data-device-only="pc"><kbd>T</kbd> 長押し（※単体キー <kbd>'</kbd> は日本語JIS配列だと反応しない環境があるため <kbd>T</kbd> 長押しが確実）</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span> 長押し → <strong>Rスティック</strong>で選択＋<span class="ps-btn ps-shoulder">R2</span> / <span class="xb-btn xb-shoulder">RT</span> で決定</span>
+                    </p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 拠点の配置を守る設定（誤爆防止）</strong></p>
+                    <p class="tips-step-desc">口笛は <strong>壁を貫通して周囲の恐竜全員</strong> に届きます。動かしたくない拠点待機ペットは、個体のメニュー「行動（<code>Behavior</code>）」→ <strong>「グループ口笛を無視（<code>Ignore Group Whistles</code>）」をON</strong> にしておくと安心です。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
 
-          <h4 class="tips-sub-heading">⚔️ 攻撃モード（行動スタンス）5種の違い</h4>
-          <div class="tips-table-wrap">
-            <table class="tips-table tips-stance-table">
-              <thead>
-                <tr>
-                  <th>攻撃モード</th>
-                  <th>おすすめの場面</th>
-                  <th>動きの特徴・注意点</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>中立（<code>Neutral</code>）</strong></td>
-                  <td><span class="stance-badge stance-good">おすすめ：拠点防衛</span></td>
-                  <td>自分や仲間が攻撃されたときだけ反撃する。拠点の留守番に最適。</td>
-                </tr>
-                <tr>
-                  <td><strong>自分のターゲットを攻撃（<code>Attack My Target</code>）</strong></td>
-                  <td><span class="stance-badge stance-good">おすすめ：探索・連れ歩き</span></td>
-                  <td>プレイヤーが殴った敵、またはプレイヤーを攻撃してきた敵を攻撃する。</td>
-                </tr>
-                <tr>
-                  <td><strong>無抵抗（<code>Passive</code>）</strong></td>
-                  <td><span class="stance-badge stance-info">テイム中・安全地帯用</span></td>
-                  <td>攻撃されても一切反撃しない。テイム中の誤爆防止に便利だが、外に放置すると一方的に倒されるため注意。</td>
-                </tr>
-                <tr>
-                  <td><strong>攻撃的（<code>Aggressive</code>）</strong></td>
-                  <td><span class="stance-badge stance-warn">⚠️ 基本OFF推奨</span></td>
-                  <td>視界に入った野生生物すべてに襲いかかり、遠くまで追いかけて迷子になりやすい。</td>
-                </tr>
-                <tr>
-                  <td><strong>逃走（<code>Passive Flee</code>）</strong></td>
-                  <td><span class="stance-badge stance-muted">非戦闘ペット向け</span></td>
-                  <td>攻撃されると反撃せず逃げ出す（迷子になりやすいので注意）。</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">⚔️ 攻撃モード（行動スタンス）5種の違いと使い分け</span>
+                <span class="tips-acc-meta">5種比較表</span>
+              </summary>
+              <div class="tips-acc-body">
+                <div class="tips-table-wrap">
+                  <table class="tips-table tips-stance-table">
+                    <thead>
+                      <tr>
+                        <th>攻撃モード</th>
+                        <th>おすすめの場面</th>
+                        <th>動きの特徴・注意点</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>中立（<code>Neutral</code>）</strong></td>
+                        <td><span class="stance-badge stance-good">おすすめ：拠点防衛</span></td>
+                        <td>自分や仲間が攻撃されたときだけ反撃する。拠点の留守番に最適。</td>
+                      </tr>
+                      <tr>
+                        <td><strong>自分のターゲットを攻撃（<code>Attack My Target</code>）</strong></td>
+                        <td><span class="stance-badge stance-good">おすすめ：探索・連れ歩き</span></td>
+                        <td>プレイヤーが殴った敵、またはプレイヤーを攻撃してきた敵を攻撃する。</td>
+                      </tr>
+                      <tr>
+                        <td><strong>無抵抗（<code>Passive</code>）</strong></td>
+                        <td><span class="stance-badge stance-info">テイム中・安全地帯用</span></td>
+                        <td>攻撃されても一切反撃しない。テイム中の誤爆防止に便利だが、外に放置すると一方的に倒されるため注意。</td>
+                      </tr>
+                      <tr>
+                        <td><strong>攻撃的（<code>Aggressive</code>）</strong></td>
+                        <td><span class="stance-badge stance-warn">⚠️ 基本OFF推奨</span></td>
+                        <td>視界に入った野生生物すべてに襲いかかり、遠くまで追いかけて迷子になりやすい。</td>
+                      </tr>
+                      <tr>
+                        <td><strong>逃走（<code>Passive Flee</code>）</strong></td>
+                        <td><span class="stance-badge stance-muted">非戦闘ペット向け</span></td>
+                        <td>攻撃されると反撃せず逃げ出す（迷子になりやすいので注意）。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
 
-          <h4 class="tips-sub-heading">🚶 放浪モード（<code>Wandering</code>）と交配の違い</h4>
-          <div class="tips-item-box">
-            <ul class="tips-list">
-              <li><strong>放浪モードとは</strong>：個体のメニュー「行動（<code>Behavior</code>）」→「放浪を有効にする（<code>Enable Wandering</code>）」で恐竜が自動で歩き回ります。ドエディクルス・フンコロガシなど一部生物の<strong>自動採取・自動生産</strong>に使います。</li>
-              <li><strong>⚠️ 脱走注意</strong>：柵や壁で囲わずに放浪させると、そのままどこかへ歩いて行って迷子になります。</li>
-              <li><strong>💡 交配（ブリーディング）は放浪不要</strong>：ASAでは放浪ではなく「行動（<code>Behavior</code>）」→<strong>「交配を有効にする（<code>Enable Mating</code>）」</strong>を使えば、その場に止めたまま安全に卵を産ませられます。</li>
-            </ul>
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🚶 放浪モード（Wandering）と交配の違い・脱走対策3選</span>
+                <span class="tips-acc-meta">迷子防止</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ul class="tips-list">
+                  <li><strong>放浪モードとは</strong>：個体のメニュー「行動（<code>Behavior</code>）」→「放浪を有効にする（<code>Enable Wandering</code>）」で恐竜が自動で歩き回ります。ドエディクルス・フンコロガシなど一部生物の <strong>自動採取・自動生産</strong> に使います。</li>
+                  <li><strong>⚠️ 脱走注意</strong>：柵や壁で囲わずに放浪させると、そのままどこかへ歩いて行って迷子になります。</li>
+                  <li><strong>💡 交配（ブリーディング）は放浪不要</strong>：ASAでは放浪ではなく「行動（<code>Behavior</code>）」→ <strong>「交配を有効にする（<code>Enable Mating</code>）」</strong> を使えば、その場に止めたまま安全に卵を産ませられます。</li>
+                </ul>
 
-            <div class="tips-measure-box">
-              <h5 class="tips-measure-title">🛡️ 放浪モードで脱走させないための3つの対策</h5>
-              <ol class="tips-measure-list">
-                <li>
-                  <strong>恐竜用リーシュ（<code>Dino Leash</code>）を置く（自動採取におすすめ）</strong><br />
-                  設置して範囲（小・中・大）を設定すると赤い境界線が表示され、放浪中の恐竜がその範囲外に出られなくなります。ドエディクルスやカストロイデスなど、歩き回って素材を自動採取させたい生物に最適です（※サーバー・マップ設定によりエングラム解放が必要な場合あり）。
-                </li>
-                <li>
-                  <strong>柵・壁・木製の檻（<code>Wooden Cage</code>）で囲う（序盤から使える基本対策）</strong><br />
-                  拠点の柵や壁で囲っておけば安全です。フンコロガシなどの小型生物は「木製の檻」に入れておくと省スペースで絶対に脱走しません。
-                </li>
-                <li>
-                  <strong>石などを詰めて「重量オーバー」にする（歩かなくてよい生物向け）</strong><br />
-                  インベントリに重いアイテムを詰めて動けない状態にしてから放浪ONにすると、その場に固定したまま特殊効果（フンコロガシの肥料生成など）だけを発動できます。<br />
-                  <span class="tips-measure-note">※素材を自動採取させる生物は歩く必要があるため、①または②を使ってください。</span>
-                </li>
-              </ol>
-            </div>
+                <div class="tips-measure-box">
+                  <h5 class="tips-measure-title">🛡️ 放浪モードで脱走させないための3つの対策</h5>
+                  <ol class="tips-measure-list">
+                    <li>
+                      <strong>恐竜用リーシュ（<code>Dino Leash</code>）を置く（自動採取におすすめ）</strong><br />
+                      設置して範囲（小・中・大）を設定すると赤い境界線が表示され、放浪中の恐竜がその範囲外に出られなくなります。ドエディクルスやカストロイデスなど、歩き回って素材を自動採取させたい生物に最適です（※サーバー・マップ設定によりエングラム解放が必要な場合あり）。
+                    </li>
+                    <li>
+                      <strong>柵・壁・木製の檻（<code>Wooden Cage</code>）で囲う（序盤から使える基本対策）</strong><br />
+                      拠点の柵や壁で囲っておけば安全です。フンコロガシなどの小型生物は「木製の檻」に入れておくと省スペースで絶対に脱走しません。
+                    </li>
+                    <li>
+                      <strong>石などを詰めて「重量オーバー」にする（歩かなくてよい生物向け）</strong><br />
+                      インベントリに重いアイテムを詰めて動けない状態にしてから放浪ONにすると、その場に固定したまま特殊効果（フンコロガシの肥料生成など）だけを発動できます。<br />
+                      <span class="tips-measure-note">※素材を自動採取させる生物は歩く必要があるため、①または②を使ってください。</span>
+                    </li>
+                  </ol>
+                </div>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
           </div>
           <p class="tips-table-note">※ASAのデフォルト操作の一例です（設定や画面状態により異なる場合があります）。</p>
         </article>
@@ -812,148 +1048,220 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
           <div class="tips-section-head">
             <h3 class="tips-section-title">⑦ 🐾 迷ったらこれ！導入MODの便利ショートカット＆目的別おすすめ早見表</h3>
           </div>
-          <div class="tips-cards-grid">
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">🧭 ArkNav（ミニマップ・ナビHUD）</h4>
-              <ul class="tips-list">
-                <li><strong>ログインした時点でミニマップ・コンパスHUDが自動表示されます</strong>（キーマウはアイテム作成不要）。</li>
-                <li data-device-only="pc"><kbd>Alt</kbd> + <kbd>N</kbd> でミニマップ・コンパスHUDの表示切替 ／ <kbd>Alt</kbd> + <kbd>M</kbd> で大マップ＆設定メニューを開く</li>
-                <li data-device-only="pad">インベントリで <strong>わら×1</strong> から <button type="button" class="tips-search-link" data-search-jump="ArkNav Configurator">ArkNav Configurator</button> を作成・装備し、<span class="ps-btn ps-shoulder">R2</span> / <span class="xb-btn xb-shoulder">RT</span>（攻撃）または <span class="ps-btn ps-shoulder">L2</span> / <span class="xb-btn xb-shoulder">LT</span>（照準）でHUD切替と設定メニューを開けます。</li>
-              </ul>
-            </div>
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">🔭 Super Spyglass Plus（高性能望遠鏡）</h4>
-              <p class="tips-item-text"><button type="button" class="tips-search-link" data-search-jump="Super Spyglass Plus">Super Spyglass Plus</button> は野生恐竜のステータスやテイムに必要な餌・進行度を詳しく確認できる便利MOD。<strong>通常装備</strong>／<strong>頭防具スキン</strong>／<strong>切替式</strong>の3通りから好みのスタイルで使えます。</p>
-              <p class="tips-item-text" style="margin-top: 6px;"><strong>設定メニュー</strong>：<span data-device-only="pc"><kbd>Alt</kbd> + <kbd>Home</kbd></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-square">□</span> / <span class="xb-btn xb-x">X</span> 長押し等</span></p>
-            </div>
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">🪦 Death Recovery Mod（荷物回収の墓石）</h4>
-              <ul class="tips-list">
-                <li><strong>準備</strong>：<button type="button" class="tips-search-link" data-search-jump="A Personal Grave">個人用の墓石（A Personal Grave）</button>を作り、<strong>死ぬ前にベッド・収納箱の近くへ設置</strong>（本人専用／バニラ墓石と間違えないよう注意）。</li>
-                <li><strong>操作</strong>：回収は <span data-device-only="pc"><kbd>E</kbd></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span></span>（炎が約5秒上がれば成功）。長押しで <strong>拾い上げ</strong> や <strong>重複スキン削除（<code>Duplicate Skin removal</code>）</strong> を開ける。</li>
-                <li><strong>当鯖ルール</strong>：<strong>1人1個（常設）</strong> ／ <strong>拾い上げ可</strong>（CT中・劣化時は修理後のみ）／ <strong>CT60分・バッグ消滅も約60分</strong>（個人ごと・再設置してもCT継続）／ <strong>アーティファクト回収不可</strong>。</li>
-                <li><strong>注意</strong>：時間経過で劣化するため時々修理。マップ外落下や消滅時間（約60分）切れで消えた荷物は回収不可。</li>
-              </ul>
-            </div>
-            <div class="tips-item-box">
-              <h4 class="tips-item-title">🗺️ Ark Map Ascended（生物スポーンマップ）</h4>
-              <ul class="tips-list">
-                <li><strong>開き方</strong>：詳細マップ（<span data-device-only="pc"><kbd>M</kbd> 2回押し ／ <kbd>I</kbd></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> 2回押し ／ <span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span></span>）を開き、右上の <strong><code>MAP ASCENDED</code></strong> タブへ切替（※通常はアイテム作成不要／初回はファストトラベルまたはリスポーンが必要な場合あり）。</li>
-                <li><strong>機能</strong>：右側リストから生物を選ぶと洞窟内を含めたスポーン地帯をレア度別に色分け表示し、そのままウェイポイントを置けます（専用アイテム <button type="button" class="tips-search-link" data-search-jump="拡張マップ">拡張マップ（AMA Map）</button> を作成して直接開くことも可）。</li>
-                <li><strong>注意</strong>：現在湧いている個体の位置を直接探知する Dino Finder ではなく、生息エリア確認用ツールです。</li>
-              </ul>
-            </div>
-          </div>
+          <div class="tips-acc-list">
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🧭 ArkNav（ミニマップ・ナビHUD）</span>
+                <span class="tips-acc-meta">ミニマップ</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 初期表示</strong></p>
+                    <p class="tips-step-desc"><strong>ログインした時点でミニマップ・コンパスHUDが自動表示されます</strong>（キーマウはアイテム作成不要）。</p>
+                  </li>
+                  <li data-device-only="pc">
+                    <p class="tips-step-head"><strong>2. 表示切替・設定メニュー（キーマウ）</strong></p>
+                    <p class="tips-step-desc"><kbd>Alt</kbd> + <kbd>N</kbd> でミニマップ・コンパスHUDの表示切替 ／ <kbd>Alt</kbd> + <kbd>M</kbd> で大マップ＆設定メニューを開きます。</p>
+                  </li>
+                  <li data-device-only="pad">
+                    <p class="tips-step-head"><strong>2. 表示切替・設定メニュー（コントローラー）</strong></p>
+                    <p class="tips-step-desc">インベントリで <strong>わら×1</strong> から <button type="button" class="tips-search-link" data-search-jump="ArkNav Configurator">ArkNav Configurator</button> を作成・装備し、<span class="ps-btn ps-shoulder">R2</span> / <span class="xb-btn xb-shoulder">RT</span>（攻撃）または <span class="ps-btn ps-shoulder">L2</span> / <span class="xb-btn xb-shoulder">LT</span>（照準）でHUD切替と設定メニューを開けます。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
 
-          <h4 class="tips-sub-heading" id="tips-mod-creatures">🐾 目的から逆引き！初心者におすすめの追加MOD生物＆便利アイテム早見表</h4>
-          <p class="tips-item-text" style="margin-bottom: 10px;">
-            「追加MODの生物やアイテムが多すぎて、どれからテイム・作成すればいいか分からない！」という方向けの目的別おすすめガイドです（詳しいテイム方法やレシピは <button type="button" class="faq-inline-link" data-jump-tab="ALL">🔍 アイテム検索</button> または下記の各名前クリックからすぐ検索できます）。
-          </p>
-          <div class="tips-table-wrap">
-            <table class="tips-table">
-              <thead>
-                <tr>
-                  <th>やりたいこと・目的</th>
-                  <th>おすすめのMOD生物・アイテム（収録MOD）</th>
-                  <th>初心者向けポイント・テイムのコツ</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>❄️ 寒さ・暑さ・放射能対策</strong><br />（雪山や砂漠、洞窟へ行く）</td>
-                  <td>
-                    ・<button type="button" class="tips-search-link" data-search-jump="カワウソ">各種カワウソ亜種</button>（<code>Z-Variants Otter</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="レッサーパンダ">レッサーパンダ</button>（<code>Redpanda</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="ペット・アイス">ペット・アイス</button>／<button type="button" class="tips-search-link" data-search-jump="ペット・ファイア">ファイア</button>／<button type="button" class="tips-search-link" data-search-jump="ペット・TEK">TEKワイバーン</button>（<code>Wyvern Pets</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="ペンギン">ペンギン</button>（<code>ArklasAnimals</code>）
-                  </td>
-                  <td>
-                    ・<strong>カワウソ</strong>（死んだ魚を手渡し）と<strong>レッサーパンダ</strong>（Lv15の<code>Primal Slop</code>手渡し＋なでる／伏せる）は肩乗せで防寒・防暑が大幅アップ！<br />
-                    ・<strong>ペットワイバーン</strong>はボーラ＋麻酔矢の昏睡テイム（ミルク不要・生肉等でOK）で、肩に乗せるだけで体力最大+300＆アイスは耐寒、ファイアは耐暑、TEKは放射能無効！
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>🫧 水中の酸素供給・序盤の海探索</strong><br />（スキューバ解放前に潜りたい）</td>
-                  <td>
-                    ・<button type="button" class="tips-search-link" data-search-jump="バブルフィッシュ">バブルフィッシュ</button>（<code>Oceania Content</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="アノマロカリス">アノマロカリス</button>（<code>The Sunken World</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="石のナイフ">石のナイフ</button>＆<button type="button" class="tips-search-link" data-search-jump="シースケール">シースケール防具</button>（<code>The Sunken World</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="サンゴ">サンゴ建材</button>＆<button type="button" class="tips-search-link" data-search-jump="スリーピングポッド">スリーピングポッド</button>（<code>Oceania Content</code>）
-                  </td>
-                  <td>
-                    ・<strong>バブルフィッシュ</strong>は<strong>餌や麻酔が一切不要！</strong>水中で近づいて <span data-device-only="pc"><kbd>E</kbd></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span></span> 長押しの <code>Grab Bubblefish</code> で拾うだけで即テイム＆肩乗せになり、<strong>酸素供給＋水中スタミナ回復＋視界クリア</strong>の3大効果がつきます！<br />
-                    ・海藻採取には<strong>石のナイフ（Lv6解放）</strong>が必須。<strong>サンゴ建材</strong>は周囲に酸素を供給し、水中で眠らせた恐竜の横に置くと溺死防止にも使えます。
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>🎒 重量アップ・荷物自動整理・アーティファクト複数運搬</strong></td>
-                  <td>
-                    ・<button type="button" class="tips-search-link" data-search-jump="ドードーワイバーン">ペット・ドードーワイバーン</button>（<code>Wyvern Pets</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="レッサーパンダ">レッサーパンダ</button>（<code>Redpanda</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="カワウソ">各種カワウソ亜種</button>（<code>Z-Variants Otter</code>）
-                  </td>
-                  <td>
-                    ・<strong>ペット・ドードーワイバーン</strong>は肩に乗せるだけでプレイヤーの最大重量が最大+250アップ！<br />
-                    ・<strong>レッサーパンダ</strong>は背中乗せ中にアイテム自動整理機能があり、<strong>カワウソ</strong>は人間が1個しか持てない洞窟アーティファクトを何個でも持てます。
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>🛡️ 泥棒害獣の撃退・毒＆電撃無効</strong><br />（ペゴ・カモメ・クラゲ対策）</td>
-                  <td>
-                    ・<button type="button" class="tips-search-link" data-search-jump="Ichthyornis">おとなしいイクチオルニス</button>（<code>Randis Ichthyornis Mod</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="ネコ">ネコ</button>（<code>ArklasAnimals</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="ホッキョクギツネ">グレーター・ホッキョクギツネ</button>／<button type="button" class="tips-search-link" data-search-jump="アカギツネ">アカギツネ</button>（<code>Foxes</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="ポイズンワイバーン">ペット・ポイズンワイバーン</button>（<code>Wyvern Pets</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="オクロノサウルス">オクロノサウルス</button>（<code>Oceania</code>）／<button type="button" class="tips-search-link" data-search-jump="対電撃抗毒素">対電撃抗毒素</button>（<code>TSW</code>）
-                  </td>
-                  <td>
-                    ・当鯖では <strong>Randis Ichthyornis Mod</strong> により、野生のイクチオルニス（カモメ）は<strong>攻撃しない限り襲ってこない中立</strong>になり、武器ドロップ＆ヘルメット剥がしも無効化されています（※攻撃して怒らせた場合の盗みは注意）。<br />
-                    ・<strong>ネコ</strong>は大トロを手渡しするだけでテイムでき（機嫌システムなし）、肩に乗せるとペゴマスタクスや敵対したカモメを威嚇して追い払います。<br />
-                    ・<strong>グレーターキツネ</strong>（4種の肉をランダム要求手渡し・サドルなし騎乗可）も <span data-device-only="pc">右クリック</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-shoulder">L2</span> / <span class="xb-btn xb-shoulder">LT</span></span> の吠えるで小型害獣を撃退！<br />
-                    ・<strong>ポイズンワイバーン</strong>は肩乗せで毒・昏睡攻撃を常時無効化します。
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>⛏️ 資源採掘・移動作業台・高速肉焼き・2倍速製錬炉・破砕機</strong></td>
-                  <td>
-                    ・<button type="button" class="tips-search-link" data-search-jump="ロティサリー">ロティサリー</button>（<code>The Sunken World</code>：Lv14）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="スフィルナ">スフィルナ</button>／<button type="button" class="tips-search-link" data-search-jump="エデストゥス">エデストゥス</button>（<code>The Sunken World</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="ジュゴン">ジュゴン</button>／<button type="button" class="tips-search-link" data-search-jump="メディケロン">メディケロン</button>／<button type="button" class="tips-search-link" data-search-jump="オクロノサウルス">オクロノサウルス</button>（<code>Oceania</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="グレーター">グレーターキツネ</button>（<code>Foxes</code>）
-                  </td>
-                  <td>
-                    ・<strong>ロティサリー（Lv14）</strong>はたき火の6倍の速度で肉や魚を焼ける序盤の神設備！<br />
-                    ・<strong>ジュゴン（Lv16サドル）</strong>と<strong>スフィルナ（Lv20サドル・海底金属採掘＆探知）</strong>はサドル装着で<strong>移動式の作業台（Smithy）</strong>になります。<br />
-                    ・<strong>エデストゥス</strong>（昏睡中にテルミット・ガソリン・発火粉を入れてテイム ※肉は不可）はインベントリ内で<strong>製錬炉の2倍の速度で金属インゴットを精錬</strong>でき、<strong>オクロノサウルス（Lv85サドル）</strong>はサドル内で不要装備を素材に分解できる<strong>移動式破砕機</strong>になります。
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>🍼 赤ちゃん育成・経験値バフ・大トロ＆麻酔矢の自動確保</strong></td>
-                  <td>
-                    ・<button type="button" class="tips-search-link" data-search-jump="マテルピスキス">マテルピスキス</button>／<button type="button" class="tips-search-link" data-search-jump="マンボウ">マンボウ</button>／<button type="button" class="tips-search-link" data-search-jump="ディアデマ">ディアデマ［巨大ウニ］</button>（<code>The Sunken World</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="レッサーパンダ">レッサーパンダ</button>（<code>Redpanda</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="ホッキョクギツネ">ホッキョクギツネ</button>（<code>Foxes</code>）
-                  </td>
-                  <td>
-                    ・<strong>マテルピスキス</strong>は水生生物の赤ちゃんに自動給餌＆刷り込みケアを行う「水中版メイウィング」、<strong>レッサーパンダ</strong>はお座り睡眠オーラで周囲の赤ちゃんの成長を促進します。<br />
-                    ・<strong>マンボウ</strong>（キブル・バイオトキシンのみで手渡しテイム）は生きたまま大トロを削ぎ取れ、<strong>巨大ウニ</strong>（ケルプ1個で即手渡しテイム）はハープーン用のトゲ矢とXP+20%料理「ウニ軍艦」用のウニの卵を自動生産します。
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>🦅 空・陸・海の主力戦闘＆移動拠点マウント</strong></td>
-                  <td>
-                    ・<button type="button" class="tips-search-link" data-search-jump="ヘノドゥス">ヘノドゥス</button>（<code>The Sunken World</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="モノロフォサウルス">モノロフォサウルス</button>（<code>Monolophosaurus</code>）<br />
-                    ・<button type="button" class="tips-search-link" data-search-jump="ハツェゴプテリクス">ハツェゴプテリクス</button>（<code>Hatzegopteryx Kukulkan</code>）
-                  </td>
-                  <td>
-                    ・<strong>ヘノドゥス</strong>は石のナイフで採った「ケルプ」の手渡しで簡単にテイムでき、サドルなしで甲羅の上に建築できる<strong>リードシクティスに襲われない安全な水上ハウスボート</strong>になります！<br />
-                    ・<strong>モノロフォサウルス</strong>（ギリー着用＋しゃがみでキブルや羊肉を手渡し）はサドル＋トサカ刃＋シールドの3重武装と対虫バフで洞窟攻略に最適。<br />
-                    ・<strong>ハツェゴプテリクス</strong>（1体倒して得たトロフィーを地面に捨てて決闘＋騎乗QTE）は移動拠点サドルやジェットパック制空サドルに対応する空の最強主力マウントです（※変種のみ餌がキチン専用）。
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🔭 Super Spyglass Plus（高性能望遠鏡）</span>
+                <span class="tips-acc-meta">ステータス確認</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. できること・使い方</strong></p>
+                    <p class="tips-step-desc"><button type="button" class="tips-search-link" data-search-jump="Super Spyglass Plus">Super Spyglass Plus</button> は野生恐竜のステータスやテイムに必要な餌・進行度を詳しく確認できる便利MODです。<strong>通常装備</strong>／<strong>頭防具スキン</strong>／<strong>切替式</strong> の3通りから好みのスタイルで使えます。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 設定メニューの開き方</strong></p>
+                    <p class="tips-step-desc"><span data-device-only="pc"><kbd>Alt</kbd> + <kbd>Home</kbd></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-square">□</span> / <span class="xb-btn xb-x">X</span> 長押し等</span></p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
+
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🪦 Death Recovery Mod（荷物回収の墓石）</span>
+                <span class="tips-acc-meta">当鯖ルールあり</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 事前準備（死ぬ前に設置）</strong></p>
+                    <p class="tips-step-desc"><button type="button" class="tips-search-link" data-search-jump="A Personal Grave">個人用の墓石（A Personal Grave）</button> を作り、<strong>死ぬ前にベッド・収納箱の近くへ設置</strong> しておきます（本人専用／バニラ墓石と間違えないよう注意）。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 死亡後の回収操作</strong></p>
+                    <p class="tips-step-desc">復活後に墓石へ向かって <span data-device-only="pc"><kbd>E</kbd></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span></span> を押すと一括回収できます（炎が約5秒上がれば成功）。長押しで <strong>拾い上げ</strong> や <strong>重複スキン削除（<code>Duplicate Skin removal</code>）</strong> も開けます。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 当鯖ルール・注意点</strong></p>
+                    <ul class="tips-list">
+                      <li><strong>当鯖ルール</strong>：<strong>1人1個（常設）</strong> ／ <strong>拾い上げ可</strong>（CT中・劣化時は修理後のみ）／ <strong>CT60分・バッグ消滅も約60分</strong>（個人ごと・再設置してもCT継続）／ <strong>アーティファクト回収不可</strong>。</li>
+                      <li><strong>注意</strong>：時間経過で劣化するため時々修理してください。マップ外落下や消滅時間（約60分）切れで消えた荷物は回収不可です。</li>
+                    </ul>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
+
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🗺️ Ark Map Ascended（生物スポーンマップ）</span>
+                <span class="tips-acc-meta">生息エリア検索</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 開き方</strong></p>
+                    <p class="tips-step-desc">詳細マップ（<span data-device-only="pc"><kbd>M</kbd> 2回押し ／ <kbd>I</kbd></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-pad">タッチパッド</span> / <span class="xb-btn xb-pad">ビュー</span> 2回押し ／ <span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span></span>）を開き、右上の <strong><code>MAP ASCENDED</code></strong> タブへ切り替えます（※通常はアイテム作成不要／初回はファストトラベルまたはリスポーンが必要な場合あり）。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. 使い方</strong></p>
+                    <p class="tips-step-desc">右側リストから生物を選ぶと、洞窟内を含めたスポーン地帯がレア度別に色分け表示され、そのままウェイポイントを置けます（専用アイテム <button type="button" class="tips-search-link" data-search-jump="拡張マップ">拡張マップ（AMA Map）</button> を作成して直接開くことも可）。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 注意点</strong></p>
+                    <p class="tips-step-desc">現在湧いている個体の位置を直接探知するツールではなく、生息エリア確認用ツールです。</p>
+                  </li>
+                </ol>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
+
+            <details class="tips-acc-item" id="tips-mod-creatures">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🐾 目的から逆引き！初心者におすすめの追加MOD生物＆便利アイテム早見表</span>
+                <span class="tips-acc-meta">1クリック検索対応</span>
+              </summary>
+              <div class="tips-acc-body">
+                <p class="tips-item-text" style="margin-bottom: 10px;">
+                  「追加MODの生物やアイテムが多すぎて、どれからテイム・作成すればいいか分からない！」という方向けの目的別おすすめガイドです（詳しいテイム方法やレシピは <button type="button" class="faq-inline-link" data-jump-tab="ALL">🔍 アイテム検索</button> または下記の各名前クリックからすぐ検索できます）。
+                </p>
+                <div class="tips-table-wrap">
+                  <table class="tips-table">
+                    <thead>
+                      <tr>
+                        <th>やりたいこと・目的</th>
+                        <th>おすすめのMOD生物・アイテム（収録MOD）</th>
+                        <th>初心者向けポイント・テイムのコツ</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>❄️ 寒さ・暑さ・放射能対策</strong><br />（雪山や砂漠、洞窟へ行く）</td>
+                        <td>
+                          ・<button type="button" class="tips-search-link" data-search-jump="カワウソ">各種カワウソ亜種</button>（<code>Z-Variants Otter</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="レッサーパンダ">レッサーパンダ</button>（<code>Redpanda</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="ペット・アイス">ペット・アイス</button>／<button type="button" class="tips-search-link" data-search-jump="ペット・ファイア">ファイア</button>／<button type="button" class="tips-search-link" data-search-jump="ペット・TEK">TEKワイバーン</button>（<code>Wyvern Pets</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="ペンギン">ペンギン</button>（<code>ArklasAnimals</code>）
+                        </td>
+                        <td>
+                          ・<strong>カワウソ</strong>（死んだ魚を手渡し）と<strong>レッサーパンダ</strong>（Lv15の<code>Primal Slop</code>手渡し＋なでる／伏せる）は肩乗せで防寒・防暑が大幅アップ！<br />
+                          ・<strong>ペットワイバーン</strong>はボーラ＋麻酔矢の昏睡テイム（ミルク不要・生肉等でOK）で、肩に乗せるだけで体力最大+300＆アイスは耐寒、ファイアは耐暑、TEKは放射能無効！
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>🫧 水中の酸素供給・序盤の海探索</strong><br />（スキューバ解放前に潜りたい）</td>
+                        <td>
+                          ・<button type="button" class="tips-search-link" data-search-jump="バブルフィッシュ">バブルフィッシュ</button>（<code>Oceania Content</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="アノマロカリス">アノマロカリス</button>（<code>The Sunken World</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="石のナイフ">石のナイフ</button>＆<button type="button" class="tips-search-link" data-search-jump="シースケール">シースケール防具</button>（<code>The Sunken World</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="サンゴ">サンゴ建材</button>＆<button type="button" class="tips-search-link" data-search-jump="スリーピングポッド">スリーピングポッド</button>（<code>Oceania Content</code>）
+                        </td>
+                        <td>
+                          ・<strong>バブルフィッシュ</strong>は<strong>餌や麻酔が一切不要！</strong>水中で近づいて <span data-device-only="pc"><kbd>E</kbd></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span></span> 長押しの <code>Grab Bubblefish</code> で拾うだけで即テイム＆肩乗せになり、<strong>酸素供給＋水中スタミナ回復＋視界クリア</strong>の3大効果がつきます！<br />
+                          ・海藻採取には<strong>石のナイフ（Lv6解放）</strong>が必須。<strong>サンゴ建材</strong>は周囲に酸素を供給し、水中で眠らせた恐竜の横に置くと溺死防止にも使えます。
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>🎒 重量アップ・荷物自動整理・アーティファクト複数運搬</strong></td>
+                        <td>
+                          ・<button type="button" class="tips-search-link" data-search-jump="ドードーワイバーン">ペット・ドードーワイバーン</button>（<code>Wyvern Pets</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="レッサーパンダ">レッサーパンダ</button>（<code>Redpanda</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="カワウソ">各種カワウソ亜種</button>（<code>Z-Variants Otter</code>）
+                        </td>
+                        <td>
+                          ・<strong>ペット・ドードーワイバーン</strong>は肩に乗せるだけでプレイヤーの最大重量が最大+250アップ！<br />
+                          ・<strong>レッサーパンダ</strong>は背中乗せ中にアイテム自動整理機能があり、<strong>カワウソ</strong>は人間が1個しか持てない洞窟アーティファクトを何個でも持てます。
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>🛡️ 泥棒害獣の撃退・毒＆電撃無効</strong><br />（ペゴ・カモメ・クラゲ対策）</td>
+                        <td>
+                          ・<button type="button" class="tips-search-link" data-search-jump="Ichthyornis">おとなしいイクチオルニス</button>（<code>Randis Ichthyornis Mod</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="ネコ">ネコ</button>（<code>ArklasAnimals</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="ホッキョクギツネ">グレーター・ホッキョクギツネ</button>／<button type="button" class="tips-search-link" data-search-jump="アカギツネ">アカギツネ</button>（<code>Foxes</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="ポイズンワイバーン">ペット・ポイズンワイバーン</button>（<code>Wyvern Pets</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="オクロノサウルス">オクロノサウルス</button>（<code>Oceania</code>）／<button type="button" class="tips-search-link" data-search-jump="対電撃抗毒素">対電撃抗毒素</button>（<code>TSW</code>）
+                        </td>
+                        <td>
+                          ・当鯖では <strong>Randis Ichthyornis Mod</strong> により、野生のイクチオルニス（カモメ）は<strong>攻撃しない限り襲ってこない中立</strong>になり、武器ドロップ＆ヘルメット剥がしも無効化されています（※攻撃して怒らせた場合の盗みは注意）。<br />
+                          ・<strong>ネコ</strong>は大トロを手渡しするだけでテイムでき（機嫌システムなし）、肩に乗せるとペゴマスタクスや敵対したカモメを威嚇して追い払います。<br />
+                          ・<strong>グレーターキツネ</strong>（4種の肉をランダム要求手渡し・サドルなし騎乗可）も <span data-device-only="pc">右クリック</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="ps-btn ps-shoulder">L2</span> / <span class="xb-btn xb-shoulder">LT</span></span> の吠えるで小型害獣を撃退！<br />
+                          ・<strong>ポイズンワイバーン</strong>は肩乗せで毒・昏睡攻撃を常時無効化します。
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>⛏️ 資源採掘・移動作業台・高速肉焼き・2倍速製錬炉・破砕機</strong></td>
+                        <td>
+                          ・<button type="button" class="tips-search-link" data-search-jump="ロティサリー">ロティサリー</button>（<code>The Sunken World</code>：Lv14）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="スフィルナ">スフィルナ</button>／<button type="button" class="tips-search-link" data-search-jump="エデストゥス">エデストゥス</button>（<code>The Sunken World</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="ジュゴン">ジュゴン</button>／<button type="button" class="tips-search-link" data-search-jump="メディケロン">メディケロン</button>／<button type="button" class="tips-search-link" data-search-jump="オクロノサウルス">オクロノサウルス</button>（<code>Oceania</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="グレーター">グレーターキツネ</button>（<code>Foxes</code>）
+                        </td>
+                        <td>
+                          ・<strong>ロティサリー（Lv14）</strong>はたき火の6倍の速度で肉や魚を焼ける序盤の神設備！<br />
+                          ・<strong>ジュゴン（Lv16サドル）</strong>と<strong>スフィルナ（Lv20サドル・海底金属採掘＆探知）</strong>はサドル装着で<strong>移動式の作業台（Smithy）</strong>になります。<br />
+                          ・<strong>エデストゥス</strong>（昏睡中にテルミット・ガソリン・発火粉を入れてテイム ※肉は不可）はインベントリ内で<strong>製錬炉の2倍の速度で金属インゴットを精錬</strong>でき、<strong>オクロノサウルス（Lv85サドル）</strong>はサドル内で不要装備を素材に分解できる<strong>移動式破砕機</strong>になります。
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>🍼 赤ちゃん育成・経験値バフ・大トロ＆麻酔矢の自動確保</strong></td>
+                        <td>
+                          ・<button type="button" class="tips-search-link" data-search-jump="マテルピスキス">マテルピスキス</button>／<button type="button" class="tips-search-link" data-search-jump="マンボウ">マンボウ</button>／<button type="button" class="tips-search-link" data-search-jump="ディアデマ">ディアデマ［巨大ウニ］</button>（<code>The Sunken World</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="レッサーパンダ">レッサーパンダ</button>（<code>Redpanda</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="ホッキョクギツネ">ホッキョクギツネ</button>（<code>Foxes</code>）
+                        </td>
+                        <td>
+                          ・<strong>マテルピスキス</strong>は水生生物の赤ちゃんに自動給餌＆刷り込みケアを行う「水中版メイウィング」、<strong>レッサーパンダ</strong>はお座り睡眠オーラで周囲の赤ちゃんの成長を促進します。<br />
+                          ・<strong>マンボウ</strong>（キブル・バイオトキシンのみで手渡しテイム）は生きたまま大トロを削ぎ取れ、<strong>巨大ウニ</strong>（ケルプ1個で即手渡しテイム）はハープーン用のトゲ矢とXP+20%料理「ウニ軍艦」用のウニの卵を自動生産します。
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><strong>🦅 空・陸・海の主力戦闘＆移動拠点マウント</strong></td>
+                        <td>
+                          ・<button type="button" class="tips-search-link" data-search-jump="ヘノドゥス">ヘノドゥス</button>（<code>The Sunken World</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="モノロフォサウルス">モノロフォサウルス</button>（<code>Monolophosaurus</code>）<br />
+                          ・<button type="button" class="tips-search-link" data-search-jump="ハツェゴプテリクス">ハツェゴプテリクス</button>（<code>Hatzegopteryx Kukulkan</code>）
+                        </td>
+                        <td>
+                          ・<strong>ヘノドゥス</strong>は石のナイフで採った「ケルプ」の手渡しで簡単にテイムでき、サドルなしで甲羅の上に建築できる<strong>リードシクティスに襲われない安全な水上ハウスボート</strong>になります！<br />
+                          ・<strong>モノロフォサウルス</strong>（ギリー着用＋しゃがみでキブルや羊肉を手渡し）はサドル＋トサカ刃＋シールドの3重武装と対虫バフで洞窟攻略に最適。<br />
+                          ・<strong>ハツェゴプテリクス</strong>（1体倒して得たトロフィーを地面に捨てて決闘＋騎乗QTE）は移動拠点サドルやジェットパック制空サドルに対応する空の最強主力マウントです（※変種のみ餌がキチン専用）。
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
           </div>
           <p class="tips-table-note">※ASAのデフォルト操作の一例です（設定や画面状態により異なる場合があります）。</p>
         </article>
@@ -1284,6 +1592,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261129-2"></script>
+  <script src="app.js?v=20261129-4"></script>
 </body>
 </html>

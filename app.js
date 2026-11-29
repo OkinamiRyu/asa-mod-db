@@ -1690,6 +1690,10 @@
         applyTipsDevice('all', false);
       }
     }
+    const targetDetails = targetEl.tagName === 'DETAILS' ? targetEl : targetEl.closest('details');
+    if (targetDetails) {
+      targetDetails.open = true;
+    }
     targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -2268,6 +2272,10 @@
       els.tipsSection.addEventListener('click', (e) => {
         const copyBtn = e.target.closest('[data-tips-copy]');
         if (copyBtn) {
+          if (copyBtn.closest('summary')) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
           copyText(copyBtn.dataset.tipsCopy);
           return;
         }
