@@ -1094,6 +1094,44 @@
     renderItemsList();
   }
 
+  function getUncraftableInfo(item) {
+    if (!item || item._isVanillaRef || item.category === '生物') return null;
+    const blob = [item.description, item.obtainMethod, item.specialAbility, item.notes]
+      .filter(Boolean)
+      .join('\n');
+    if (!blob) return null;
+
+    if (/アイランド作成不可|作成不可[（(]|アイランド環境[^。\n]*では作成不可/.test(blob)) {
+      return {
+        badge: '🚫 作成不可',
+        title: '作成不可（アイランド環境）',
+        reason: '他マップ限定素材が必要なため、アイランド環境では作成できません。',
+      };
+    }
+    if (/(Extinction区分|Scorched Earth区分)/.test(blob) && /未解放|アイランドでは通常/.test(blob)) {
+      return {
+        badge: '🚫 作成不可（他マップ区分）',
+        title: '作成不可（他マップ区分エングラム）',
+        reason: '他マップ区分のエングラムのため、アイランド環境では未解放・作成不可となる場合があります。',
+      };
+    }
+    if (/クラフト用エングラムなし|クラフト不可/.test(blob)) {
+      return {
+        badge: '🚫 作成不可',
+        title: '作成不可（クラフト非対応）',
+        reason: 'クラフト用エングラムがないため、通常クラフトでは作成できません。',
+      };
+    }
+    if (/(討伐ドロップ|インベントリ内で入手)/.test(item.obtainMethod || '') && !/エングラム|作成/.test(item.obtainMethod || '')) {
+      return {
+        badge: '🚫 作成不可（ドロップ等）',
+        title: '作成不可（ドロップ・採取等で入手）',
+        reason: 'クラフト不可のアイテムです。討伐ドロップや恐竜インベントリ等から入手してください。',
+      };
+    }
+    return null;
+  }
+
   function renderItemsList() {
     const list = state.filteredItems;
     const shown = list.slice(0, state.visibleLimit);
@@ -1109,11 +1147,15 @@
         .map((item) => {
           const itemKey = getItemKey(item);
           const isPinned = state.pinnedKeys.has(itemKey);
+          const uncraftable = getUncraftableInfo(item);
           const tags = [];
           if (item._isVanillaRef) {
             tags.push('<span class="tag tag-vanilla">バニラ基本素材</span>');
           } else if (showModBadge) {
             tags.push(`<span class="tag tag-mod">${escapeHtml(item._modName)}</span>`);
+          }
+          if (uncraftable) {
+            tags.push(`<span class="tag tag-uncraftable" title="${escapeHtml(uncraftable.reason)}">${escapeHtml(uncraftable.badge)}</span>`);
           }
           if (item.usageType === '実用（機能あり）') {
             tags.push('<span class="tag tag-practical">⚙ 実用</span>');
@@ -1197,6 +1239,7 @@
               .map((item) => {
                 const itemKey = getItemKey(item);
                 const isPinned = state.pinnedKeys.has(itemKey);
+                const uncraftable = getUncraftableInfo(item);
                 const col4Val =
                   sheetType === 'creature'
                     ? item.tamingMethod || '-'
@@ -1222,7 +1265,7 @@
                   </div>
                 </td>
                 ${showModBadge ? `<td><span class="tag tag-mod">${escapeHtml(item._modName)}</span></td>` : ''}
-                <td>${item.category ? `<span class="tag tag-cat">${escapeHtml(item.category)}</span>` : ''}</td>
+                <td>${uncraftable ? `<span class="tag tag-uncraftable" title="${escapeHtml(uncraftable.reason)}">${escapeHtml(uncraftable.badge)}</span> ` : ''}${item.category ? `<span class="tag tag-cat">${escapeHtml(item.category)}</span>` : ''}</td>
                 <td>${highlightText(col4Val, tokens)}</td>
                 <td>${highlightText(col5Val, tokens)}</td>
                 <td>${highlightText(formatSentenceBreaks(item.description || ''), tokens)}</td>
@@ -1509,6 +1552,14 @@
     ].filter(([, val]) => Boolean(val));
 
     let bodyHtml = '';
+    const uncraftable = getUncraftableInfo(item);
+    if (uncraftable) {
+      bodyHtml += `
+        <div class="detail-uncraftable-banner" role="status">
+          <div class="detail-uncraftable-title">🚫 ${escapeHtml(uncraftable.title)}</div>
+          <div class="detail-uncraftable-reason">${escapeHtml(uncraftable.reason)}</div>
+        </div>`;
+    }
     if (item._isVanillaRef) {
       const wikiUrl = buildWikiSearchUrl(item.jaName || item.enName);
       bodyHtml += `
