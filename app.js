@@ -160,6 +160,12 @@
     sub2ShareItemBtn: document.getElementById('sub2ShareItemBtn'),
     sub2PinItemBtn: document.getElementById('sub2PinItemBtn'),
     sub2ModalBody: document.getElementById('sub2ModalBody'),
+    imageLightbox: document.getElementById('imageLightbox'),
+    imageLightboxImg: document.getElementById('imageLightboxImg'),
+    imageLightboxCloseBtn: document.getElementById('imageLightboxCloseBtn'),
+    imageLightboxMod: document.getElementById('imageLightboxMod'),
+    imageLightboxTitle: document.getElementById('imageLightboxTitle'),
+    imageLightboxEn: document.getElementById('imageLightboxEn'),
     scrollTopBtn: document.getElementById('scrollTopBtn'),
     toast: document.getElementById('toast'),
   };
@@ -1590,6 +1596,60 @@
     return bodyHtml;
   }
 
+  function renderModalIcon(wrapEl, item) {
+    if (!wrapEl) return;
+    const url = resolveIconUrl(item);
+    wrapEl.innerHTML =
+      renderIconHtml(item) +
+      (url
+        ? '<span class="modal-icon-zoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg></span>'
+        : '');
+    const hasImg = Boolean(url);
+    wrapEl.classList.toggle('is-zoomable', hasImg);
+    if (hasImg) {
+      const name = item.jaName || item.enName || 'アイテム';
+      wrapEl.setAttribute('role', 'button');
+      wrapEl.setAttribute('tabindex', '0');
+      wrapEl.setAttribute('aria-label', `${name}の画像を拡大表示`);
+      wrapEl.setAttribute('title', 'クリックで画像を拡大');
+    } else {
+      wrapEl.removeAttribute('role');
+      wrapEl.removeAttribute('tabindex');
+      wrapEl.removeAttribute('aria-label');
+      wrapEl.removeAttribute('title');
+    }
+  }
+
+  function openImageLightbox(item) {
+    if (!item || !els.imageLightbox || !els.imageLightboxImg) return;
+    const url = resolveIconUrl(item);
+    if (!url) return;
+    const title = item.jaName || item.enName || '';
+    els.imageLightboxImg.src = url;
+    els.imageLightboxImg.alt = title;
+    if (els.imageLightboxMod) {
+      els.imageLightboxMod.textContent = item._modName || '';
+      els.imageLightboxMod.classList.toggle('hidden', !item._modName);
+    }
+    if (els.imageLightboxTitle) {
+      els.imageLightboxTitle.textContent = title;
+    }
+    if (els.imageLightboxEn) {
+      const showEn = Boolean(item.enName && item.enName !== title);
+      els.imageLightboxEn.textContent = showEn ? item.enName : '';
+      els.imageLightboxEn.classList.toggle('hidden', !showEn);
+    }
+    els.imageLightbox.classList.remove('hidden');
+  }
+
+  function closeImageLightbox() {
+    if (!els.imageLightbox || els.imageLightbox.classList.contains('hidden')) return;
+    els.imageLightbox.classList.add('hidden');
+    if (els.imageLightboxImg) {
+      els.imageLightboxImg.src = '';
+    }
+  }
+
   function openDetailModal(item) {
     state.mainItem = item;
     state.sub1Item = null;
@@ -1597,7 +1657,7 @@
     recordRecentItem(item);
     renderSubPanels();
 
-    els.modalIconWrap.innerHTML = renderIconHtml(item);
+    renderModalIcon(els.modalIconWrap, item);
     els.modalModTag.textContent = item._modName;
     els.modalTitle.textContent = item.jaName || item.enName;
     els.modalEnName.textContent = item.enName || '';
@@ -1655,7 +1715,7 @@
     els.subModalDialog.classList.remove('hidden');
     const mainName = state.mainItem ? state.mainItem.jaName || state.mainItem.enName : '';
     els.subBannerLabel.textContent = `サブ画面①（「${mainName}」の関連）`;
-    els.subIconWrap.innerHTML = renderIconHtml(s1);
+    renderModalIcon(els.subIconWrap, s1);
     els.subModTag.textContent = s1._modName;
     els.subTitle.textContent = s1.jaName || s1.enName;
     els.subEnName.textContent = s1.enName || '';
@@ -1679,7 +1739,7 @@
       state.sub2Stack.length > 1
         ? `サブ画面②（階層 ${state.sub2Stack.length + 1}）`
         : `サブ画面②（「${sub1Name}」の関連）`;
-    els.sub2IconWrap.innerHTML = renderIconHtml(s2);
+    renderModalIcon(els.sub2IconWrap, s2);
     els.sub2ModTag.textContent = s2._modName;
     els.sub2Title.textContent = s2.jaName || s2.enName;
     els.sub2EnName.textContent = s2.enName || '';
@@ -1707,6 +1767,7 @@
   }
 
   function closeDetailModal() {
+    closeImageLightbox();
     state.mainItem = null;
     state.sub1Item = null;
     state.sub2Stack = [];
@@ -2303,6 +2364,36 @@
       }
     });
 
+    const bindModalIconZoom = (wrapEl, getItem) => {
+      if (!wrapEl) return;
+      wrapEl.addEventListener('click', () => {
+        if (!wrapEl.classList.contains('is-zoomable')) return;
+        openImageLightbox(getItem());
+      });
+      wrapEl.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && wrapEl.classList.contains('is-zoomable')) {
+          e.preventDefault();
+          openImageLightbox(getItem());
+        }
+      });
+    };
+    bindModalIconZoom(els.modalIconWrap, () => state.mainItem);
+    bindModalIconZoom(els.subIconWrap, () => state.sub1Item);
+    bindModalIconZoom(els.sub2IconWrap, () =>
+      state.sub2Stack.length > 0 ? state.sub2Stack[state.sub2Stack.length - 1] : null
+    );
+
+    if (els.imageLightboxCloseBtn) {
+      els.imageLightboxCloseBtn.addEventListener('click', closeImageLightbox);
+    }
+    if (els.imageLightbox) {
+      els.imageLightbox.addEventListener('click', (e) => {
+        if (e.target === els.imageLightbox || e.target === els.imageLightboxImg) {
+          closeImageLightbox();
+        }
+      });
+    }
+
     if (els.shareTipsBtn) {
       els.shareTipsBtn.addEventListener('click', () => {
         const guideUrl = `${window.location.origin}${window.location.pathname}#guide`;
@@ -2439,6 +2530,10 @@
     });
 
     document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && els.imageLightbox && !els.imageLightbox.classList.contains('hidden')) {
+        closeImageLightbox();
+        return;
+      }
       if (e.key === 'Escape' && !els.detailModal.classList.contains('hidden')) {
         if (state.sub2Stack.length > 0) {
           closeSub2();

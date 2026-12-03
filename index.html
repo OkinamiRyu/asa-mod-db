@@ -19,7 +19,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261202-1" />
+  <link rel="stylesheet" href="styles.css?v=20261202-2" />
 </head>
 <body>
   <header class="site-header">
@@ -1582,6 +1582,21 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </div>
 
+  <!-- 画像拡大ライトボックス -->
+  <div id="imageLightbox" class="image-lightbox hidden" role="dialog" aria-modal="true" aria-label="画像の拡大表示">
+    <div class="image-lightbox-card">
+      <button type="button" id="imageLightboxCloseBtn" class="image-lightbox-close" aria-label="拡大画像を閉じる">×</button>
+      <div class="image-lightbox-stage">
+        <img id="imageLightboxImg" class="image-lightbox-img" src="" alt="" />
+      </div>
+      <div class="image-lightbox-caption">
+        <div id="imageLightboxMod" class="image-lightbox-mod"></div>
+        <div id="imageLightboxTitle" class="image-lightbox-title"></div>
+        <div id="imageLightboxEn" class="image-lightbox-en"></div>
+      </div>
+    </div>
+  </div>
+
   <button type="button" id="scrollTopBtn" class="scroll-top-btn hidden" aria-label="ページの先頭へ戻る">↑ 上へ</button>
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
@@ -1592,6 +1607,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261202-1"></script>
+  <script src="app.js?v=20261202-2"></script>
 </body>
 </html>

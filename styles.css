@@ -1723,6 +1723,7 @@ h3 {
 }
 
 .modal-icon-wrap {
+  position: relative;
   width: 74px;
   height: 74px;
   border-radius: 8px;
@@ -1732,6 +1733,19 @@ h3 {
   place-items: center;
   overflow: hidden;
   flex-shrink: 0;
+  transition: border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.modal-icon-wrap.is-zoomable {
+  cursor: zoom-in;
+}
+
+.modal-icon-wrap.is-zoomable:hover,
+.modal-icon-wrap.is-zoomable:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  transform: scale(1.03);
 }
 
 .modal-icon-wrap img {
@@ -1739,6 +1753,167 @@ h3 {
   height: 100%;
   object-fit: contain;
   padding: 5px;
+}
+
+.modal-icon-zoom-hint {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: rgba(17, 19, 21, 0.72);
+  color: #f3f6fa;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0.82;
+  transition: opacity 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.modal-icon-zoom-hint svg {
+  width: 12px;
+  height: 12px;
+}
+
+.modal-icon-wrap.is-zoomable:hover .modal-icon-zoom-hint,
+.modal-icon-wrap.is-zoomable:focus-visible .modal-icon-zoom-hint {
+  opacity: 1;
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ============================================================
+   Image Lightbox (Detail Modal Enlarged Preview)
+   ============================================================ */
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: rgba(12, 14, 17, 0.82);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: lightboxFadeIn 150ms var(--ease-out);
+}
+
+@keyframes lightboxFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.image-lightbox-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: min(92vw, 460px);
+  max-height: 90vh;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-modal);
+  animation: lightboxZoomIn 160ms var(--ease-out);
+}
+
+@keyframes lightboxZoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.image-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.image-lightbox-close:hover,
+.image-lightbox-close:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.image-lightbox-stage {
+  width: min(76vw, 360px);
+  height: min(76vw, 360px);
+  max-height: 58vh;
+  border-radius: 10px;
+  background: radial-gradient(circle at center, rgba(128, 138, 152, 0.16), rgba(17, 19, 21, 0.06));
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  overflow: hidden;
+}
+
+:root[data-theme="dark"] .image-lightbox-stage {
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.08), rgba(0, 0, 0, 0.28));
+}
+
+.image-lightbox-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: zoom-out;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.image-lightbox-caption {
+  width: 100%;
+  text-align: center;
+  padding: 0 6px;
+}
+
+.image-lightbox-mod {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+
+.image-lightbox-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+.image-lightbox-en {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+  word-break: break-word;
 }
 
 .modal-mod-tag {
