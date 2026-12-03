@@ -35,6 +35,8 @@ const CONFIG = {
     'primalitemstructure_wafabox',
     'primalitemconsumable_shibainucompanionconversiontreat',
     'brachyura',
+    'primalitemcostume_bonehatzeg',
+    'primalitemcostume_ghosthatzeg',
   ],
   // DBサイトに含めない管理用シート名（先頭が「_」または「下書き」のシートも自動除外されます）
   EXCLUDED_SHEETS: ['AIへの指示', '導入中mod一覧', '鯖ルール・設定', 'アイテム一覧', '情報源'],
