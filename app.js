@@ -35,10 +35,18 @@
     { prop: 'enOriginal', label: '英語原文' },
   ];
 
+  const MOD_GROUP_PREFIX = 'GROUP:';
+  const MOD_GROUPS = {
+    item: { icon: '📦', label: 'アイテム・家具・便利ツールMOD' },
+    creature: { icon: '🦖', label: '生物追加MOD' },
+    cosmetic: { icon: '✨', label: 'スキン・コスチュームMOD' },
+  };
+  const MOD_GROUP_ORDER = ['item', 'creature', 'cosmetic'];
+
   const state = {
     data: null,
     icons: {},
-    activeTab: '', // 'ALL' | 'INSTALLED' | <modSheet.id>
+    activeTab: '', // 'ALL' | 'INSTALLED' | 'GROUP:<type>' | <modSheet.id>
     searchQuery: '',
     category: '',
     filter2: '',
@@ -588,11 +596,17 @@
     return `<span class="item-thumb-placeholder ${sizeClass || ''}">${escapeHtml(label)}</span>`;
   }
 
-  function getActiveSheetType() {
-    if (!state.data || state.activeTab === 'ALL' || state.activeTab === 'INSTALLED') {
-      return 'item';
-    }
-    const sheet = (state.data.modSheets || []).find((s) => s.id === state.activeTab);
+  function parseGroupTab(tabId) {
+    if (typeof tabId !== 'string' || !tabId.startsWith(MOD_GROUP_PREFIX)) return null;
+    const key = tabId.slice(MOD_GROUP_PREFIX.length);
+    return key in MOD_GROUPS ? key : null;
+  }
+
+  function isGroupTab(tabId) {
+    return parseGroupTab(tabId) !== null;
+  }
+
+  function getSheetTypeOf(sheet) {
     if (!sheet) return 'item';
     if (sheet.sheetType) return sheet.sheetType;
     // Fallback inference for older mods.json without sheetType
@@ -600,6 +614,16 @@
     if (sample.some((i) => i.tamingMethod || i.favoriteFood || i.habitat)) return 'creature';
     if (sample.some((i) => i.applyTarget || i.applyMethod)) return 'cosmetic';
     return 'item';
+  }
+
+  function getActiveSheetType() {
+    if (!state.data || state.activeTab === 'ALL' || state.activeTab === 'INSTALLED') {
+      return 'item';
+    }
+    const groupKey = parseGroupTab(state.activeTab);
+    if (groupKey) return groupKey;
+    const sheet = (state.data.modSheets || []).find((s) => s.id === state.activeTab);
+    return getSheetTypeOf(sheet);
   }
 
   function getFilterConfig() {
@@ -633,6 +657,10 @@
     const sheets = state.data.modSheets || [];
     if (state.activeTab === 'ALL') {
       return sheets.flatMap((s) => s.items);
+    }
+    const groupKey = parseGroupTab(state.activeTab);
+    if (groupKey) {
+      return sheets.filter((s) => getSheetTypeOf(s) === groupKey).flatMap((s) => s.items);
     }
     const sheet = sheets.find((s) => s.id === state.activeTab);
     return sheet ? sheet.items : [];
@@ -673,13 +701,22 @@
 
     const sheets = (state.data && state.data.modSheets) || [];
     const totalItems = sheets.reduce((sum, s) => sum + s.items.length, 0);
-    const matched = targetVal === 'ALL' ? null : sheets.find((s) => s.id === targetVal);
+    const groupKey = parseGroupTab(targetVal);
+    const matched = targetVal === 'ALL' || groupKey ? null : sheets.find((s) => s.id === targetVal);
 
     const textEl = els.modSelectBtn.querySelector('.mod-select-btn-text');
     const countEl = els.modSelectBtn.querySelector('.mod-select-btn-count');
 
-    if (matched) {
-      const grpType = matched.sheetType || 'item';
+    if (groupKey) {
+      const grp = MOD_GROUPS[groupKey];
+      const grpItemsCount = sheets
+        .filter((s) => getSheetTypeOf(s) === groupKey)
+        .reduce((sum, s) => sum + s.items.length, 0);
+      els.modSelectBtn.dataset.group = groupKey;
+      if (textEl) textEl.textContent = `${grp.icon} ${grp.label}`;
+      if (countEl) countEl.textContent = `全 ${grpItemsCount} 件`;
+    } else if (matched) {
+      const grpType = getSheetTypeOf(matched);
       els.modSelectBtn.dataset.group = grpType;
       if (textEl) textEl.textContent = matched.name;
       if (countEl) countEl.textContent = `${matched.items.length}件`;
@@ -741,24 +778,24 @@
     const sheets = state.data.modSheets || [];
     const totalItems = sheets.reduce((sum, s) => sum + s.items.length, 0);
 
-    const groups = {
-      item: { icon: '📦', label: 'アイテム・家具・便利ツールMOD', list: [] },
-      creature: { icon: '🦖', label: '生物追加MOD', list: [] },
-      cosmetic: { icon: '✨', label: 'スキン・コスチュームMOD', list: [] },
-    };
+    const groups = {};
+    for (const key of MOD_GROUP_ORDER) {
+      groups[key] = { ...MOD_GROUPS[key], list: [] };
+    }
 
     for (const sheet of sheets) {
-      const st = sheet.sheetType || 'item';
+      const st = getSheetTypeOf(sheet);
       (groups[st] || groups.item).list.push(sheet);
     }
 
-    const groupOrder = ['item', 'creature', 'cosmetic'];
-
     let nativeHtml = `<option value="ALL">すべてのMOD（全 ${totalItems} 件）</option>`;
-    for (const key of groupOrder) {
+    for (const key of MOD_GROUP_ORDER) {
       const grp = groups[key];
       if (grp.list.length === 0) continue;
+      const grpItemCount = grp.list.reduce((sum, s) => sum + s.items.length, 0);
+      const groupVal = `${MOD_GROUP_PREFIX}${key}`;
       nativeHtml += `<optgroup label="${escapeHtml(`${grp.icon} ${grp.label}`)}">`;
+      nativeHtml += `<option value="${escapeHtml(groupVal)}">${escapeHtml(`${grp.icon} ${grp.label}（すべて・全 ${grpItemCount} 件）`)}</option>`;
       for (const sheet of grp.list) {
         nativeHtml += `<option value="${escapeHtml(sheet.id)}">${escapeHtml(sheet.name)}（${sheet.items.length}件）</option>`;
       }
@@ -781,18 +818,30 @@
           <span class="mod-option-count">全 ${totalItems} 件</span>
         </button>`;
 
-      for (const key of groupOrder) {
+      for (const key of MOD_GROUP_ORDER) {
         const grp = groups[key];
         if (grp.list.length === 0) continue;
+        const grpItemCount = grp.list.reduce((sum, s) => sum + s.items.length, 0);
+        const groupVal = `${MOD_GROUP_PREFIX}${key}`;
         menuHtml += `
           <div class="mod-dropdown-group" data-group="${key}" role="group" aria-label="${escapeHtml(grp.label)}">
-            <div class="mod-dropdown-group-header">
+            <button
+              type="button"
+              class="mod-option-btn mod-dropdown-group-header"
+              role="option"
+              aria-selected="false"
+              data-mod-value="${escapeHtml(groupVal)}"
+              title="${escapeHtml(`${grp.label}のアイテムをすべて表示（全 ${grpItemCount} 件）`)}"
+            >
               <span class="mod-dropdown-group-title">
                 <span class="mod-dropdown-group-icon" aria-hidden="true">${grp.icon}</span>
                 <span>${escapeHtml(grp.label)}</span>
               </span>
-              <span class="mod-dropdown-group-badge">${grp.list.length} MOD</span>
-            </div>
+              <span class="mod-dropdown-group-meta">
+                <span class="mod-dropdown-group-badge">${grp.list.length} MOD</span>
+                <span class="mod-dropdown-group-count">全 ${grpItemCount} 件</span>
+              </span>
+            </button>
             <div class="mod-dropdown-items">`;
         for (const sheet of grp.list) {
           menuHtml += `
@@ -1042,7 +1091,7 @@
   function renderItemsList() {
     const list = state.filteredItems;
     const shown = list.slice(0, state.visibleLimit);
-    const showModBadge = state.activeTab === 'ALL';
+    const showModBadge = state.activeTab === 'ALL' || isGroupTab(state.activeTab);
     const sheetType = getActiveSheetType();
     const tokens = normalizeText(state.searchQuery)
       .split(/\s+/)
@@ -1777,6 +1826,7 @@
       target !== 'RULES' &&
       target !== 'TIPS' &&
       target !== 'FAQ' &&
+      !isGroupTab(target) &&
       state.data &&
       !(state.data.modSheets || []).some((s) => s.id === target)
     ) {
