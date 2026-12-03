@@ -1625,8 +1625,19 @@
     const url = resolveIconUrl(item);
     if (!url) return;
     const title = item.jaName || item.enName || '';
+    const stageEl = els.imageLightboxImg.parentElement;
+    const updateStageSize = () => {
+      if (!stageEl) return;
+      const maxDim = Math.max(els.imageLightboxImg.naturalWidth || 0, els.imageLightboxImg.naturalHeight || 0);
+      stageEl.classList.toggle('is-compact', maxDim > 0 && maxDim <= 160);
+    };
+    if (stageEl) stageEl.classList.remove('is-compact');
+    els.imageLightboxImg.onload = updateStageSize;
     els.imageLightboxImg.src = url;
     els.imageLightboxImg.alt = title;
+    if (els.imageLightboxImg.complete && els.imageLightboxImg.naturalWidth > 0) {
+      updateStageSize();
+    }
     if (els.imageLightboxMod) {
       els.imageLightboxMod.textContent = item._modName || '';
       els.imageLightboxMod.classList.toggle('hidden', !item._modName);

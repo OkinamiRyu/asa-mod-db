@@ -1814,7 +1814,7 @@ h3 {
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  max-width: min(92vw, 460px);
+  max-width: min(92vw, 520px);
   max-height: 90vh;
   padding: 20px;
   border-radius: 14px;
@@ -1863,9 +1863,9 @@ h3 {
 }
 
 .image-lightbox-stage {
-  width: min(76vw, 360px);
-  height: min(76vw, 360px);
-  max-height: 58vh;
+  width: min(82vw, 460px);
+  height: min(82vw, 460px);
+  max-height: 64vh;
   border-radius: 10px;
   background: radial-gradient(circle at center, rgba(128, 138, 152, 0.16), rgba(17, 19, 21, 0.06));
   border: 1px solid var(--border);
@@ -1873,6 +1873,11 @@ h3 {
   place-items: center;
   padding: 14px;
   overflow: hidden;
+}
+
+.image-lightbox-stage.is-compact {
+  width: min(68vw, 240px);
+  height: min(68vw, 240px);
 }
 
 :root[data-theme="dark"] .image-lightbox-stage {
