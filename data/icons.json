@@ -1623,5 +1623,19 @@
     "primalitemskin_characterskin_maewing_suit_no_fur_white": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_White.png",
     "primalitemskin_characterskin_maewing_suit_no_fur_yellow": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit_No_Fur_Yellow.png",
     "_default": "icons/Maewing_Suit/PrimalItemSkin_CharacterSkin_Maewing_Suit.png"
+  },
+  "[TLC] Xyphias' Creatures: Hatzegopteryx": {
+    "hatzegopteryx_character_bp": "icons/Xyphias' Creatures Hatzegopteryx/Hatzegopteryx_Character_BP.png",
+    "tweeehatzegopteryx_character_bp": "icons/Xyphias' Creatures Hatzegopteryx/Hatzegopteryx_Character_BP.png",
+    "primalitemarmor_hatzegsaddle": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemArmor_HatzegSaddle.png",
+    "primalitemarmor_hatzegdesertsaddle": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemArmor_HatzegDesertSaddle.png",
+    "primalitemarmor_hatzegextinctsaddle": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemArmor_HatzegSaddle.png",
+    "primalitemconsumable_alphacarrion": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemConsumable_AlphaCarrion.png",
+    "primalitemconsumable_primealphacarrion": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemConsumable_PrimeAlphaCarrion.png",
+    "primalitemconsumable_alphacarrionscorched": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemConsumable_AlphaCarrion.png",
+    "primalitemconsumable_extinctalphacarrion": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemConsumable_AlphaCarrion.png",
+    "primalitemconsumable_extinctprimealphacarrion": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemConsumable_PrimeAlphaCarrion.png",
+    "primalitemcostume_bonehatzeg": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemCostume_BoneHatzeg.png",
+    "primalitemcostume_ghosthatzeg": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemCostume_GhostHatzeg.png"
   }
 }
