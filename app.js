@@ -37,7 +37,7 @@
 
   const MOD_GROUP_PREFIX = 'GROUP:';
   const MOD_GROUPS = {
-    item: { icon: '📦', label: 'アイテム・家具・便利ツールMOD' },
+    item: { icon: '📦', label: 'アイテム・便利ツールMOD' },
     creature: { icon: '🦖', label: '生物追加MOD' },
     cosmetic: { icon: '✨', label: 'スキン・コスチュームMOD' },
   };

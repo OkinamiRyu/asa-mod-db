@@ -28,6 +28,7 @@ const CONFIG = {
     'KillCam',
     'MuchStuffPack',
     'Hatzegopteryx Kukulkan',
+    'Wall\'n\'Floor Decor',
   ],
   // 公開DBサイトに含めない管理者専用・非公開アセット（小文字照合）
   HIDDEN_PUBLIC_ASSETS: [
