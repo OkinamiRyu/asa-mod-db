@@ -36,17 +36,20 @@
   ];
 
   const MOD_GROUP_PREFIX = 'GROUP:';
+  const MODTYPE_PREFIX = 'MODTYPE:';
   const MOD_GROUPS = {
     item: { icon: '📦', label: 'アイテム・便利ツールMOD' },
     creature: { icon: '🦖', label: '生物追加MOD' },
     cosmetic: { icon: '✨', label: 'スキン・コスチュームMOD' },
   };
   const MOD_GROUP_ORDER = ['item', 'creature', 'cosmetic'];
+  const NON_CREATURE_CAT_RE =
+    /(調理設備|制作設備|保存|保冷|保管|容器|樽|作業台|設備|菜園|農園|農業|漁網|建材|建築|構造物|設置物|家具|収納|彫像|置物|装飾|サドル|道具|ツール|武器|盾|防具|装備|弾薬|矢|ボルト|アタッチメント|罠|捕獲|消耗品|消費アイテム|料理|食料|食品|飲料|水筒|薬|医療|包帯|抗毒素|エサ|餌|ベリー|野菜|果物|農作物|種|卵|有精卵|受精卵|素材|資源|中間素材|トロフィー|レシピ|ノート|地図|アイテム)/;
 
   const state = {
     data: null,
     icons: {},
-    activeTab: '', // 'ALL' | 'INSTALLED' | 'GROUP:<type>' | <modSheet.id>
+    activeTab: '', // 'ALL' | 'INSTALLED' | 'GROUP:<type>' | 'MODTYPE:<type>:<modId>' | <modSheet.id>
     searchQuery: '',
     category: '',
     filter2: '',
@@ -612,6 +615,86 @@
     return parseGroupTab(tabId) !== null;
   }
 
+  function parseModTypeTab(tabId) {
+    if (typeof tabId !== 'string' || !tabId.startsWith(MODTYPE_PREFIX)) return null;
+    const rest = tabId.slice(MODTYPE_PREFIX.length);
+    const sep = rest.indexOf(':');
+    if (sep <= 0) return null;
+    const key = rest.slice(0, sep);
+    const sheetId = rest.slice(sep + 1);
+    return key in MOD_GROUPS && sheetId ? { key, sheetId } : null;
+  }
+
+  function isModTypeTab(tabId) {
+    return parseModTypeTab(tabId) !== null;
+  }
+
+  function determineItemType(item, sheetType) {
+    // 1. スキン専用シートは確実に保護（Showcase Storage Skins / GliderCostumes 等）
+    if (sheetType === 'cosmetic') return 'cosmetic';
+
+    const usage = (item.usageType || '').trim();
+    const cat = (item.category || '').trim();
+    const an = (item.assetName || '').trim().toLowerCase();
+
+    // 2. 他シート内の純粋スキン・コスチューム・チビペット（機能付きツールスキンを除く）
+    const isFunctionalToolSkin =
+      usage === '実用（機能あり）' &&
+      (an === 'primalitemskin_ssp' || Boolean(item.obtainMethod || item.craftStation));
+    if (
+      !isFunctionalToolSkin &&
+      (usage === '見た目変更（スキン）' ||
+        Boolean(item.applyTarget || item.applyMethod) ||
+        /(スキン|コスチューム|コスメティック|チビペット)/.test(cat) ||
+        /^(primalitemskin_|primalitemcostume_|primalitemstructureskin_|skin_tsw_|tswartskinitem_)/.test(an))
+    ) {
+      return 'cosmetic';
+    }
+
+    // 3. 非生物アイテム・設備・建材・装備・消耗品・素材・卵
+    if (cat !== '生物') {
+      if (usage === '実用（機能あり）' || usage === '装飾・観賞用') return 'item';
+      if (NON_CREATURE_CAT_RE.test(cat)) return 'item';
+      if (
+        an &&
+        !/character_bp/.test(an) &&
+        (/^(primalitem|weap|proj|engram|floatingseagrass_|tswstatue_|wallscarekron|archelon_saddle|dugongsaddle|krono_saddle)/.test(
+          an
+        ) ||
+          /(_saddle|saddle|_egg|egg_|tribute)$/.test(an))
+      ) {
+        return 'item';
+      }
+      if (
+        Boolean(item.obtainMethod || item.craftStation || item.materials || item.toolUsed || item.harvestSource) &&
+        !item.habitat
+      ) {
+        return 'item';
+      }
+    }
+
+    // 4. 生物判定
+    if (
+      cat === '生物' ||
+      usage === '生物・繁殖' ||
+      /character_bp/.test(an) ||
+      Boolean(item.tamingMethod || item.favoriteFood || item.habitat)
+    ) {
+      return 'creature';
+    }
+
+    // 5. フォールバック
+    return sheetType || 'item';
+  }
+
+  function getSheetItemTypes(sheet) {
+    if (!sheet) return [];
+    const items = sheet.items || [];
+    const present = MOD_GROUP_ORDER.filter((k) => items.some((i) => (i._itemType || i._sheetType) === k));
+    if (present.length > 0) return present;
+    return [getSheetTypeOf(sheet)];
+  }
+
   function getSheetTypeOf(sheet) {
     if (!sheet) return 'item';
     if (sheet.sheetType) return sheet.sheetType;
@@ -628,6 +711,8 @@
     }
     const groupKey = parseGroupTab(state.activeTab);
     if (groupKey) return groupKey;
+    const modType = parseModTypeTab(state.activeTab);
+    if (modType) return modType.key;
     const sheet = (state.data.modSheets || []).find((s) => s.id === state.activeTab);
     return getSheetTypeOf(sheet);
   }
@@ -666,7 +751,12 @@
     }
     const groupKey = parseGroupTab(state.activeTab);
     if (groupKey) {
-      return sheets.filter((s) => getSheetTypeOf(s) === groupKey).flatMap((s) => s.items);
+      return sheets.flatMap((s) => s.items).filter((i) => (i._itemType || i._sheetType) === groupKey);
+    }
+    const modType = parseModTypeTab(state.activeTab);
+    if (modType) {
+      const sheet = sheets.find((s) => s.id === modType.sheetId);
+      return sheet ? sheet.items.filter((i) => (i._itemType || i._sheetType) === modType.key) : [];
     }
     const sheet = sheets.find((s) => s.id === state.activeTab);
     return sheet ? sheet.items : [];
@@ -701,14 +791,19 @@
   function syncModDropdownUI(val) {
     const targetVal = val || 'ALL';
     if (els.modSelect) {
-      els.modSelect.value = targetVal;
+      const hasOpt = Array.from(els.modSelect.options || []).some((o) => o.value === targetVal);
+      if (hasOpt) {
+        els.modSelect.value = targetVal;
+      }
     }
     if (!els.modSelectBtn || !els.modDropdownMenu) return;
 
     const sheets = (state.data && state.data.modSheets) || [];
     const totalItems = sheets.reduce((sum, s) => sum + s.items.length, 0);
     const groupKey = parseGroupTab(targetVal);
-    const matched = targetVal === 'ALL' || groupKey ? null : sheets.find((s) => s.id === targetVal);
+    const modType = parseModTypeTab(targetVal);
+    const matched =
+      targetVal === 'ALL' || groupKey || modType ? null : sheets.find((s) => s.id === targetVal);
 
     const textEl = els.modSelectBtn.querySelector('.mod-select-btn-text');
     const countEl = els.modSelectBtn.querySelector('.mod-select-btn-count');
@@ -716,11 +811,19 @@
     if (groupKey) {
       const grp = MOD_GROUPS[groupKey];
       const grpItemsCount = sheets
-        .filter((s) => getSheetTypeOf(s) === groupKey)
-        .reduce((sum, s) => sum + s.items.length, 0);
+        .flatMap((s) => s.items)
+        .filter((i) => (i._itemType || i._sheetType) === groupKey).length;
       els.modSelectBtn.dataset.group = groupKey;
       if (textEl) textEl.textContent = `${grp.icon} ${grp.label}`;
       if (countEl) countEl.textContent = `全 ${grpItemsCount} 件`;
+    } else if (modType) {
+      const sheet = sheets.find((s) => s.id === modType.sheetId);
+      const cnt = sheet
+        ? sheet.items.filter((i) => (i._itemType || i._sheetType) === modType.key).length
+        : 0;
+      els.modSelectBtn.dataset.group = modType.key;
+      if (textEl) textEl.textContent = sheet ? sheet.name : modType.sheetId;
+      if (countEl) countEl.textContent = `${cnt}件`;
     } else if (matched) {
       const grpType = getSheetTypeOf(matched);
       els.modSelectBtn.dataset.group = grpType;
@@ -789,21 +892,26 @@
       groups[key] = { ...MOD_GROUPS[key], list: [] };
     }
 
-    for (const sheet of sheets) {
-      const st = getSheetTypeOf(sheet);
-      (groups[st] || groups.item).list.push(sheet);
+    for (const key of MOD_GROUP_ORDER) {
+      for (const sheet of sheets) {
+        const cnt = (sheet.items || []).filter((i) => (i._itemType || i._sheetType) === key).length;
+        if (cnt > 0) {
+          groups[key].list.push({ sheet, count: cnt });
+        }
+      }
     }
 
     let nativeHtml = `<option value="ALL">すべてのMOD（全 ${totalItems} 件）</option>`;
     for (const key of MOD_GROUP_ORDER) {
       const grp = groups[key];
       if (grp.list.length === 0) continue;
-      const grpItemCount = grp.list.reduce((sum, s) => sum + s.items.length, 0);
+      const grpItemCount = grp.list.reduce((sum, entry) => sum + entry.count, 0);
       const groupVal = `${MOD_GROUP_PREFIX}${key}`;
       nativeHtml += `<optgroup label="${escapeHtml(`${grp.icon} ${grp.label}`)}">`;
       nativeHtml += `<option value="${escapeHtml(groupVal)}">${escapeHtml(`${grp.icon} ${grp.label}（すべて・全 ${grpItemCount} 件）`)}</option>`;
-      for (const sheet of grp.list) {
-        nativeHtml += `<option value="${escapeHtml(sheet.id)}">${escapeHtml(sheet.name)}（${sheet.items.length}件）</option>`;
+      for (const { sheet, count } of grp.list) {
+        const optVal = `${MODTYPE_PREFIX}${key}:${sheet.id}`;
+        nativeHtml += `<option value="${escapeHtml(optVal)}">${escapeHtml(sheet.name)}（${count}件）</option>`;
       }
       nativeHtml += '</optgroup>';
     }
@@ -827,7 +935,7 @@
       for (const key of MOD_GROUP_ORDER) {
         const grp = groups[key];
         if (grp.list.length === 0) continue;
-        const grpItemCount = grp.list.reduce((sum, s) => sum + s.items.length, 0);
+        const grpItemCount = grp.list.reduce((sum, entry) => sum + entry.count, 0);
         const groupVal = `${MOD_GROUP_PREFIX}${key}`;
         menuHtml += `
           <div class="mod-dropdown-group" data-group="${key}" role="group" aria-label="${escapeHtml(grp.label)}">
@@ -849,19 +957,20 @@
               </span>
             </button>
             <div class="mod-dropdown-items">`;
-        for (const sheet of grp.list) {
+        for (const { sheet, count } of grp.list) {
+          const optVal = `${MODTYPE_PREFIX}${key}:${sheet.id}`;
           menuHtml += `
               <button
                 type="button"
                 class="mod-option-btn"
                 role="option"
                 aria-selected="false"
-                data-mod-value="${escapeHtml(sheet.id)}"
+                data-mod-value="${escapeHtml(optVal)}"
               >
                 <span class="mod-option-main">
                   <span class="mod-option-name">${escapeHtml(sheet.name)}</span>
                 </span>
-                <span class="mod-option-count">${sheet.items.length}件</span>
+                <span class="mod-option-count">${count}件</span>
               </button>`;
         }
         menuHtml += `
@@ -930,7 +1039,17 @@
       }
     }
 
-    if (chips.length === 0) {
+    // 複合MODの区分表示中は、そのMOD全体へワンクリック切替できるチップを表示
+    const modType = parseModTypeTab(state.activeTab);
+    let jumpChipHtml = '';
+    if (modType && state.data) {
+      const sheet = (state.data.modSheets || []).find((s) => s.id === modType.sheetId);
+      if (sheet && sheet.items.length > sourceItems.length) {
+        jumpChipHtml = `<button type="button" class="quick-chip" data-jump-tab="${escapeHtml(sheet.id)}">📂 このMODのすべて（全${sheet.items.length}件）</button>`;
+      }
+    }
+
+    if (chips.length === 0 && !jumpChipHtml) {
       els.quickFilterBar.classList.add('hidden');
       els.quickFilterBar.innerHTML = '';
       state.quickFilter = '';
@@ -942,12 +1061,13 @@
     }
 
     els.quickFilterBar.classList.remove('hidden');
-    els.quickFilterBar.innerHTML = chips
-      .map(
-        (c) =>
-          `<button type="button" class="quick-chip ${c.id === state.quickFilter ? 'active' : ''}" data-quick="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
-      )
-      .join('');
+    els.quickFilterBar.innerHTML =
+      chips
+        .map(
+          (c) =>
+            `<button type="button" class="quick-chip ${c.id === state.quickFilter ? 'active' : ''}" data-quick="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+        )
+        .join('') + jumpChipHtml;
   }
 
   function updateTypeTipBanner() {
@@ -1041,7 +1161,7 @@
       if (state.quickFilter === 'decor' && item.usageType !== '装飾・観賞用') return false;
       if (
         (state.quickFilter === 'item' || state.quickFilter === 'creature' || state.quickFilter === 'cosmetic') &&
-        item._sheetType !== state.quickFilter
+        (item._itemType || item._sheetType) !== state.quickFilter
       ) {
         return false;
       }
@@ -1295,16 +1415,17 @@
       (state.data.modSheets || []).map((s) => [normalizeText(s.name), s])
     );
 
-    const getModType = (mod) => {
+    const getModTypes = (mod) => {
       const matched = sheetByName.get(normalizeText(mod.name));
-      return matched && matched.sheetType ? matched.sheetType : 'other';
+      return matched ? getSheetItemTypes(matched) : ['other'];
     };
 
     const counts = { item: 0, creature: 0, cosmetic: 0, other: 0 };
     for (const m of mods) {
-      const t = getModType(m);
-      if (t in counts) counts[t]++;
-      else counts.other++;
+      for (const t of getModTypes(m)) {
+        if (t in counts) counts[t]++;
+        else counts.other++;
+      }
     }
 
     if (els.modTypeFilterBar) {
@@ -1325,7 +1446,7 @@
     }
 
     const filtered = mods.filter((m) => {
-      if (state.modTypeFilter && getModType(m) !== state.modTypeFilter) {
+      if (state.modTypeFilter && !getModTypes(m).includes(state.modTypeFilter)) {
         return false;
       }
       if (tokens.length === 0) return true;
@@ -1345,14 +1466,27 @@
     els.modsGrid.innerHTML = filtered
       .map((m) => {
         const matchedSheet = sheetByName.get(normalizeText(m.name));
-        const modType = matchedSheet && matchedSheet.sheetType ? matchedSheet.sheetType : 'other';
-        const badgeInfo = typeBadgeMap[modType];
-        const typeBadgeHtml = badgeInfo
-          ? `<span class="mod-type-badge ${badgeInfo.cls}">${badgeInfo.label}</span>`
-          : '';
+        const modTypes = getModTypes(m);
+        const typeBadgeHtml = modTypes
+          .map((t) => typeBadgeMap[t])
+          .filter(Boolean)
+          .map((b) => `<span class="mod-type-badge ${b.cls}">${b.label}</span>`)
+          .join('');
         const cfBadgeHtml = m.curseForgeId
           ? `<span class="cf-badge">ID: ${escapeHtml(m.curseForgeId)}</span>`
           : '';
+        let jumpBtnHtml = '';
+        if (matchedSheet) {
+          if (state.modTypeFilter && state.modTypeFilter in MOD_GROUPS && modTypes.length > 1) {
+            const subCount = matchedSheet.items.filter(
+              (i) => (i._itemType || i._sheetType) === state.modTypeFilter
+            ).length;
+            const jumpVal = `${MODTYPE_PREFIX}${state.modTypeFilter}:${matchedSheet.id}`;
+            jumpBtnHtml = `<button type="button" class="btn btn-primary jump-mod-btn" data-jump-tab="${escapeHtml(jumpVal)}">該当区分を見る（${subCount}件）→</button>`;
+          } else {
+            jumpBtnHtml = `<button type="button" class="btn btn-primary jump-mod-btn" data-jump-tab="${escapeHtml(matchedSheet.id)}">一覧を見る（${matchedSheet.items.length}件）→</button>`;
+          }
+        }
         return `
           <article class="mod-card">
             <div class="mod-card-head">
@@ -1361,11 +1495,7 @@
             </div>
             ${m.description ? `<p class="mod-card-desc">${escapeHtml(formatSentenceBreaks(m.description))}</p>` : ''}
             <div class="mod-card-actions">
-              ${
-                matchedSheet
-                  ? `<button type="button" class="btn btn-primary jump-mod-btn" data-jump-tab="${escapeHtml(matchedSheet.id)}">一覧を見る（${matchedSheet.items.length}件）→</button>`
-                  : ''
-              }
+              ${jumpBtnHtml}
               ${
                 m.curseForgeUrl
                   ? `<a class="cf-link" href="${escapeHtml(m.curseForgeUrl)}" target="_blank" rel="noopener noreferrer">CurseForge を開く ↗</a>`
@@ -2089,6 +2219,7 @@
     if (target === 'SEARCH') {
       target = state.lastModTab || 'ALL';
     }
+    const modTypeParsed = parseModTypeTab(target);
     if (
       target !== 'ALL' &&
       target !== 'INSTALLED' &&
@@ -2097,6 +2228,7 @@
       target !== 'FAQ' &&
       !isGroupTab(target) &&
       state.data &&
+      !(modTypeParsed && (state.data.modSheets || []).some((s) => s.id === modTypeParsed.sheetId)) &&
       !(state.data.modSheets || []).some((s) => s.id === target)
     ) {
       target = 'ALL';
@@ -2329,6 +2461,11 @@
     });
 
     els.quickFilterBar.addEventListener('click', (e) => {
+      const jumpChip = e.target.closest('[data-jump-tab]');
+      if (jumpChip) {
+        switchTab(jumpChip.dataset.jumpTab);
+        return;
+      }
       const chip = e.target.closest('[data-quick]');
       if (!chip) return;
       state.quickFilter = chip.dataset.quick;
@@ -2853,6 +2990,7 @@
             if (sType === 'creature') item.usageType = '生物・繁殖';
             else if (sType === 'cosmetic') item.usageType = '見た目変更（スキン）';
           }
+          item._itemType = determineItemType(item, sType);
           item._isVanillaRef =
             !item.assetName && VANILLA_REF_EN_NAMES.has((item.enName || '').trim().toLowerCase());
           item._globalIndex = gIdx++;
