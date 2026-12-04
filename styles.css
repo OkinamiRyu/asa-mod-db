@@ -4122,7 +4122,7 @@ mark.search-hit {
 
 .saddle-wiki-specs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   border-bottom: 1px solid var(--border);
 }
 
@@ -4148,7 +4148,7 @@ mark.search-hit {
 
 .saddle-wiki-spec-val {
   padding: 8px;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: center;
@@ -4158,6 +4158,31 @@ mark.search-hit {
   justify-content: center;
   flex-wrap: wrap;
   gap: 4px;
+}
+
+.saddle-wiki-station-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 7px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.saddle-wiki-station-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.saddle-wiki-station-val {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .saddle-wiki-mats-head {
@@ -4172,6 +4197,16 @@ mark.search-hit {
 
 .saddle-wiki-mats-body {
   padding: 8px 10px;
+}
+
+.saddle-wiki-note {
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  background: var(--surface-subtle);
+  border-top: 1px solid var(--border);
+  white-space: pre-line;
 }
 
 .mat-icon-list {

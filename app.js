@@ -1942,18 +1942,28 @@
   }
 
   function renderSaddleWikiCardHtml(saddleItem, opts = {}) {
-    const { embeddedInCreature = false } = opts;
+    const { showSubLink = false } = opts;
     const { lv, ep } = parseSaddleSpecs(saddleItem);
     const uncraftable = getUncraftableInfo(saddleItem);
     const stationHtml = saddleItem.craftStation
       ? renderReferenceChipsHtml(saddleItem.craftStation, saddleItem)
       : '<span>-</span>';
     const matsHtml = renderMaterialListHtml(saddleItem.materials || '不要', saddleItem);
-    const subBtnHtml = embeddedInCreature
+    const subBtnHtml = showSubLink
       ? `<button type="button" class="saddle-wiki-sub-btn" data-open-sub="${saddleItem._globalIndex}">MOD詳細</button>`
       : '';
     const uncraftBadgeHtml = uncraftable
       ? `<span class="tag tag-uncraftable" title="${escapeHtml(uncraftable.reason)}">${escapeHtml(uncraftable.badge)}</span>`
+      : '';
+    const effectParts = [];
+    if (saddleItem.specialAbility) {
+      effectParts.push(saddleItem.specialAbility.replace(/^【サドル機能・効果】\s*/, '').trim());
+    }
+    if (uncraftable && uncraftable.reason) {
+      effectParts.push(`※${uncraftable.reason}`);
+    }
+    const noteHtml = effectParts.length
+      ? `<div class="saddle-wiki-note">${escapeHtml(effectParts.join('\n'))}</div>`
       : '';
 
     return `
@@ -1975,42 +1985,103 @@
             <div class="saddle-wiki-spec-label">消費EP</div>
             <div class="saddle-wiki-spec-val">${escapeHtml(ep)}</div>
           </div>
-          <div class="saddle-wiki-spec-cell saddle-wiki-spec-station">
-            <div class="saddle-wiki-spec-label">作る場所</div>
-            <div class="saddle-wiki-spec-val">${stationHtml}</div>
-          </div>
+        </div>
+        <div class="saddle-wiki-station-row">
+          <span class="saddle-wiki-station-label">作る場所</span>
+          <span class="saddle-wiki-station-val">${stationHtml}</span>
         </div>
         <div class="saddle-wiki-mats-head">クラフトに必要な素材</div>
         <div class="saddle-wiki-mats-body">${matsHtml}</div>
+        ${noteHtml}
       </div>`;
   }
 
-  function findSaddlesInText(saddleRideText, item) {
-    if (!saddleRideText) return [];
+  function stripVariantPrefix(name) {
+    if (!name) return '';
+    return name
+      .replace(/^(?:トゥイーの|アベラント[・\s]*|スコーチド[・\s]*|洞窟[・\s]*|変種[・\s]*|パレオ[・\s]*|tweee['’]s\s+|aberrant\s+|scorched\s+|cave\s+|paleo\s+)/i, '')
+      .trim();
+  }
+
+  function findSaddlesForCreature(creatureItem) {
+    if (!creatureItem || creatureItem.category !== '生物') return [];
+    const sr = (creatureItem.saddleRide || '').trim();
+    // 騎乗不可（肩乗せペット・アルファ個体等）やサドル不要のみの生物は除外
+    if (/騎乗不可/.test(sr)) return [];
+    if (/サドル不要/.test(sr) && !/サドル[^不]/.test(sr)) return [];
+
+    const sheet = (state.data && state.data.modSheets || []).find((s) => s.id === creatureItem._modId);
+    const modSaddles = sheet ? sheet.items.filter((i) => i.category === 'サドル') : [];
+    if (modSaddles.length === 0) return [];
+
     const found = [];
     const seen = new Set();
-    const candidates = splitRespectingParens(saddleRideText);
-    for (const seg of candidates) {
-      const cleaned = seg.replace(/^[^：:]+[：:]/, '').trim();
-      const parts = [seg, cleaned];
-      for (const pm of seg.matchAll(/[（(]([^）)]+)[）)]/g)) {
-        parts.push(pm[1].trim());
+    const pushSaddle = (s) => {
+      if (s && s.category === 'サドル' && !seen.has(s._globalIndex)) {
+        seen.add(s._globalIndex);
+        found.push(s);
       }
-      for (const cand of parts) {
-        const ref = findReferencedModItem(cand, item._modId, item._globalIndex);
-        if (ref && ref.category === 'サドル' && !seen.has(ref._globalIndex)) {
-          seen.add(ref._globalIndex);
-          found.push(ref);
+    };
+
+    const cJa = (creatureItem.jaName || '').replace(/[（(][^）)]*[）)]/g, '').trim();
+    const cEn = (creatureItem.enName || '').trim();
+    const cKeys = new Set([normalizeKey(creatureItem.jaName), normalizeKey(cJa), normalizeKey(cEn)].filter(Boolean));
+
+    // Tier 1: 同MOD内サドルの dinoName / saddleRide に当該生物名が明記されているもの
+    for (const s of modSaddles) {
+      const targetText = s.dinoName || s.saddleRide || '';
+      if (!targetText) continue;
+      for (const seg of splitRespectingParens(targetText)) {
+        const segBase = seg.replace(/[（(][^）)]*[）)]/g, '').trim();
+        const segKeys = [normalizeKey(seg), normalizeKey(segBase)];
+        for (const pm of seg.matchAll(/[（(]([^）)]+)[）)]/g)) {
+          segKeys.push(normalizeKey(pm[1]));
+        }
+        if (segKeys.some((k) => k && cKeys.has(k))) {
+          pushSaddle(s);
+          break;
         }
       }
     }
+
+    // Tier 2: 当該生物の saddleRide から直接サドル名がヒットするもの
+    if (sr) {
+      for (const seg of splitRespectingParens(sr)) {
+        const cleaned = seg.replace(/^[^：:]+[：:]/, '').trim();
+        const parts = [seg, cleaned];
+        for (const pm of seg.matchAll(/[（(]([^）)]+)[）)]/g)) {
+          parts.push(pm[1].trim());
+        }
+        for (const cand of parts) {
+          const ref = findReferencedModItem(cand, creatureItem._modId, creatureItem._globalIndex);
+          if (ref && ref.category === 'サドル') {
+            pushSaddle(ref);
+          }
+        }
+      }
+    }
+
+    // Tier 3: 亜種・変種フォールバック（ベース種族名で同MOD内サドルと照合）
+    if (found.length === 0) {
+      const baseJa = normalizeKey(stripVariantPrefix(cJa));
+      const baseEn = normalizeKey(stripVariantPrefix(cEn));
+      const baseKeys = [baseJa, baseEn].filter((k) => k && k.length >= 3);
+      if (baseKeys.length > 0) {
+        for (const s of modSaddles) {
+          const blob = normalizeKey(`${s.dinoName || ''} ${s.jaName || ''} ${s.enName || ''}`);
+          if (baseKeys.some((bk) => blob.includes(bk))) {
+            pushSaddle(s);
+          }
+        }
+      }
+    }
+
     return found;
   }
 
   function buildDetailBodyHtml(item) {
     const isStandaloneSaddle = item.category === 'サドル';
-    const matchedCreatureSaddles =
-      !isStandaloneSaddle && item.saddleRide ? findSaddlesInText(item.saddleRide, item) : [];
+    const matchedCreatureSaddles = !isStandaloneSaddle ? findSaddlesForCreature(item) : [];
 
     // [label, value, isFullWidth, enableRefLinks]
     const fields = [
@@ -2064,7 +2135,7 @@
       bodyHtml += `<div class="detail-desc-box">${escapeHtml(formatSentenceBreaks(item.description))}</div>`;
     }
     if (isStandaloneSaddle) {
-      bodyHtml += renderSaddleWikiCardHtml(item, { embeddedInCreature: false });
+      bodyHtml += renderSaddleWikiCardHtml(item, { showSubLink: false });
     }
     if (fields.length) {
       bodyHtml += `<div class="detail-grid">${fields
@@ -2077,7 +2148,7 @@
           } else if (label === 'サドル・騎乗' && matchedCreatureSaddles.length > 0) {
             const noteHtml = `<div class="saddle-ride-summary">${escapeHtml(formatSentenceBreaks(val))}</div>`;
             const cardsHtml = matchedCreatureSaddles
-              .map((sItem) => renderSaddleWikiCardHtml(sItem, { embeddedInCreature: true }))
+              .map((sItem) => renderSaddleWikiCardHtml(sItem, { showSubLink: true }))
               .join('');
             valHtml = `${noteHtml}<div class="saddle-wiki-stack">${cardsHtml}</div>`;
           } else if (linkable) {
