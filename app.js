@@ -1308,9 +1308,14 @@
           } else if (item.usageType === '装飾・観賞用') {
             tags.push('<span class="tag tag-decor">🎨 装飾・観賞用</span>');
           }
+          const formatCardTag = (txt) => {
+            if (!txt) return '';
+            const stripped = txt.replace(/[（(][^）)]*[）)]/g, '').trim() || txt.trim();
+            return stripped.length > 28 ? `${stripped.slice(0, 27)}…` : stripped;
+          };
           if (item.category) tags.push(`<span class="tag tag-cat">${escapeHtml(item.category)}</span>`);
-          if (item.craftStation) tags.push(`<span class="tag tag-station">${escapeHtml(item.craftStation)}</span>`);
-          if (item.applyTarget) tags.push(`<span class="tag tag-station">${escapeHtml(item.applyTarget)}</span>`);
+          if (item.craftStation) tags.push(`<span class="tag tag-station">${escapeHtml(formatCardTag(item.craftStation))}</span>`);
+          if (item.applyTarget) tags.push(`<span class="tag tag-station" title="${escapeHtml(item.applyTarget)}">${escapeHtml(formatCardTag(item.applyTarget))}</span>`);
           if (item.tamingMethod) {
             const tempMatch = item.tamingMethod.match(/【野生の性格】([^\n]+)/);
             if (tempMatch) {
@@ -1325,15 +1330,9 @@
                 tags.push('<span class="tag tag-temp-passive">野生：非攻撃的</span>');
               }
             }
-            const tamingFirstLine = item.tamingMethod
-              .split('\n')
-              .find((l) => l.trim() && !l.trim().startsWith('【ボーラ】') && !l.trim().startsWith('【野生の性格】'));
-            if (tamingFirstLine) {
-              tags.push(`<span class="tag tag-station">${escapeHtml(tamingFirstLine.trim())}</span>`);
-            }
           }
-          if (item.obtainMethod) tags.push(`<span class="tag">${escapeHtml(item.obtainMethod)}</span>`);
-          if (item.habitat) tags.push(`<span class="tag">${escapeHtml(item.habitat)}</span>`);
+          if (item.obtainMethod) tags.push(`<span class="tag" title="${escapeHtml(item.obtainMethod)}">${escapeHtml(formatCardTag(item.obtainMethod))}</span>`);
+          if (item.habitat) tags.push(`<span class="tag" title="${escapeHtml(item.habitat)}">${escapeHtml(formatCardTag(item.habitat))}</span>`);
 
           const matchHintsHtml = buildMatchHintsHtml(item, tokens);
 
@@ -1827,23 +1826,208 @@
     return `<div class="taming-steps-card"><div class="taming-steps-header">${escapeHtml(plan.title)}</div><ol class="taming-steps-list">${stepsHtml}</ol>${noteHtml}</div>${rawHtml}`;
   }
 
+  function resolveMaterialIcon(matName, modId, excludeGlobalIndex) {
+    if (!matName) return '';
+    const foundMod = findReferencedModItem(matName, modId, excludeGlobalIndex);
+    if (foundMod) {
+      const modUrl = resolveIconUrl(foundMod);
+      if (modUrl) return modUrl;
+    }
+    const van = (state.icons && state.icons._vanilla) || null;
+    if (!van) return '';
+    const trimmed = matName.trim();
+    const low = trimmed.toLowerCase();
+    if (van[low]) return van[low];
+    const base = trimmed.replace(/[（(][^）)]*[）)]/g, '').trim().toLowerCase();
+    if (base && van[base]) return van[base];
+    const parenMatch = trimmed.match(/[（(]([^）)]+)[）)]/);
+    if (parenMatch) {
+      const inner = parenMatch[1].trim().toLowerCase();
+      if (van[inner]) return van[inner];
+    }
+    return '';
+  }
+
+  function renderMaterialListHtml(materialsText, item) {
+    if (!materialsText) return '-';
+    const trimmed = materialsText.trim();
+    if (trimmed === '不要' || trimmed === '-') {
+      return `<span class="mat-none-text">${escapeHtml(trimmed)}</span>`;
+    }
+    const noteMatches = [];
+    const cleaned = trimmed.replace(/[（(]※([^）)]*)[）)]/g, (_, body) => {
+      noteMatches.push(`※${body.trim()}`);
+      return '';
+    });
+
+    const segments = splitRespectingParens(cleaned);
+    const rows = [];
+    for (const rawSeg of segments) {
+      let seg = rawSeg.trim();
+      if (!seg) continue;
+      let groupPrefix = '';
+      const grpMatch = seg.match(/^([^：:×]+)[：:]\s*(.+)$/);
+      if (grpMatch && /×/.test(grpMatch[2])) {
+        groupPrefix = grpMatch[1].trim();
+        seg = grpMatch[2].trim();
+      }
+      const subParts = seg.split(/[＋+]/).map((p) => p.trim()).filter(Boolean);
+      for (let si = 0; si < subParts.length; si++) {
+        const sub = subParts[si];
+        const m = sub.match(/^(.+?)\s*[×x]\s*([\d〜～\-,]+(?:\s*[^\s]*)?)$/);
+        if (!m) {
+          rows.push({ isRaw: true, text: (si === 0 && groupPrefix ? `${groupPrefix}：` : '') + sub });
+          continue;
+        }
+        const matName = m[1].trim();
+        const qty = m[2].trim();
+        rows.push({
+          isRaw: false,
+          groupPrefix: si === 0 ? groupPrefix : '',
+          name: matName,
+          qty,
+        });
+      }
+    }
+
+    if (rows.length === 0 || rows.every((r) => r.isRaw)) {
+      return renderReferenceChipsHtml(materialsText, item);
+    }
+
+    const htmlRows = rows
+      .map((r) => {
+        if (r.isRaw) {
+          return `<div class="mat-row mat-row-plain"><span class="mat-item-name">${escapeHtml(r.text)}</span></div>`;
+        }
+        const foundMod = findReferencedModItem(r.name, item._modId, item._globalIndex);
+        const iconUrl = resolveMaterialIcon(r.name, item._modId, item._globalIndex);
+        const iconHtml = iconUrl
+          ? `<span class="mat-icon-wrap"><img src="${escapeHtml(iconUrl)}" alt="${escapeHtml(r.name)}" loading="lazy" decoding="async" /></span>`
+          : '<span class="mat-icon-wrap mat-icon-fallback"><span class="mat-icon-dot" aria-hidden="true"></span></span>';
+        const prefixHtml = r.groupPrefix
+          ? `<span class="mat-group-tag">${escapeHtml(r.groupPrefix)}</span>`
+          : '';
+        const innerHtml = `${iconHtml}<span class="mat-item-main">${prefixHtml}<span class="mat-item-name">${escapeHtml(r.name)}</span><span class="mat-item-qty">×${escapeHtml(r.qty)}</span></span>`;
+        if (foundMod) {
+          return `<button type="button" class="mat-row mat-row-mod" data-open-sub="${foundMod._globalIndex}" title="${escapeHtml(`${foundMod.jaName || foundMod.enName}の詳細を開く`)}">${innerHtml}<span class="mat-row-badge">MOD詳細</span></button>`;
+        }
+        const wikiUrl = buildWikiSearchUrl(r.name);
+        return `<a class="mat-row mat-row-wiki" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer" title="ARK日本語Wikiで開く">${innerHtml}<span class="mat-row-badge">Wiki ↗</span></a>`;
+      })
+      .join('');
+
+    const notesHtml = noteMatches.length
+      ? `<div class="mat-notes">${noteMatches.map((n) => `<div>${escapeHtml(n)}</div>`).join('')}</div>`
+      : '';
+    return `<div class="mat-icon-list">${htmlRows}</div>${notesHtml}`;
+  }
+
+  function parseSaddleSpecs(saddleItem) {
+    const obt = `${saddleItem.obtainMethod || ''} ${saddleItem.description || ''}`;
+    let lv = '-';
+    let ep = '-';
+    const lvMatch = obt.match(/Lv\s*(\d+)/i);
+    if (lvMatch) {
+      lv = `Lv ${lvMatch[1]}`;
+    } else if (/作成不要|初期装備|エングラム不要/.test(obt)) {
+      lv = '不要';
+    }
+    const epMatch = obt.match(/消費EP\s*(\d+)|(\d+)\s*EP/i);
+    if (epMatch) {
+      ep = `${epMatch[1] || epMatch[2]} EP`;
+    } else if (/作成不要|初期装備|エングラム不要/.test(obt)) {
+      ep = '不要';
+    }
+    return { lv, ep };
+  }
+
+  function renderSaddleWikiCardHtml(saddleItem, opts = {}) {
+    const { embeddedInCreature = false } = opts;
+    const { lv, ep } = parseSaddleSpecs(saddleItem);
+    const uncraftable = getUncraftableInfo(saddleItem);
+    const stationHtml = saddleItem.craftStation
+      ? renderReferenceChipsHtml(saddleItem.craftStation, saddleItem)
+      : '<span>-</span>';
+    const matsHtml = renderMaterialListHtml(saddleItem.materials || '不要', saddleItem);
+    const subBtnHtml = embeddedInCreature
+      ? `<button type="button" class="saddle-wiki-sub-btn" data-open-sub="${saddleItem._globalIndex}">MOD詳細</button>`
+      : '';
+    const uncraftBadgeHtml = uncraftable
+      ? `<span class="tag tag-uncraftable" title="${escapeHtml(uncraftable.reason)}">${escapeHtml(uncraftable.badge)}</span>`
+      : '';
+
+    return `
+      <div class="saddle-wiki-card">
+        <div class="saddle-wiki-head">
+          <div class="saddle-wiki-icon">${renderIconHtml(saddleItem)}</div>
+          <div class="saddle-wiki-titles">
+            <div class="saddle-wiki-ja">${escapeHtml(saddleItem.jaName || saddleItem.enName)} ${uncraftBadgeHtml}</div>
+            ${saddleItem.enName ? `<div class="saddle-wiki-en">${escapeHtml(saddleItem.enName)}</div>` : ''}
+          </div>
+          ${subBtnHtml}
+        </div>
+        <div class="saddle-wiki-specs">
+          <div class="saddle-wiki-spec-cell">
+            <div class="saddle-wiki-spec-label">エングラム解放Lv</div>
+            <div class="saddle-wiki-spec-val">${escapeHtml(lv)}</div>
+          </div>
+          <div class="saddle-wiki-spec-cell">
+            <div class="saddle-wiki-spec-label">消費EP</div>
+            <div class="saddle-wiki-spec-val">${escapeHtml(ep)}</div>
+          </div>
+          <div class="saddle-wiki-spec-cell saddle-wiki-spec-station">
+            <div class="saddle-wiki-spec-label">作る場所</div>
+            <div class="saddle-wiki-spec-val">${stationHtml}</div>
+          </div>
+        </div>
+        <div class="saddle-wiki-mats-head">クラフトに必要な素材</div>
+        <div class="saddle-wiki-mats-body">${matsHtml}</div>
+      </div>`;
+  }
+
+  function findSaddlesInText(saddleRideText, item) {
+    if (!saddleRideText) return [];
+    const found = [];
+    const seen = new Set();
+    const candidates = splitRespectingParens(saddleRideText);
+    for (const seg of candidates) {
+      const cleaned = seg.replace(/^[^：:]+[：:]/, '').trim();
+      const parts = [seg, cleaned];
+      for (const pm of seg.matchAll(/[（(]([^）)]+)[）)]/g)) {
+        parts.push(pm[1].trim());
+      }
+      for (const cand of parts) {
+        const ref = findReferencedModItem(cand, item._modId, item._globalIndex);
+        if (ref && ref.category === 'サドル' && !seen.has(ref._globalIndex)) {
+          seen.add(ref._globalIndex);
+          found.push(ref);
+        }
+      }
+    }
+    return found;
+  }
+
   function buildDetailBodyHtml(item) {
+    const isStandaloneSaddle = item.category === 'サドル';
+    const matchedCreatureSaddles =
+      !isStandaloneSaddle && item.saddleRide ? findSaddlesInText(item.saddleRide, item) : [];
+
     // [label, value, isFullWidth, enableRefLinks]
     const fields = [
       ['用途タイプ', item.usageType, false, false],
       ['分類', item.category, false, false],
-      ['入手方法', item.obtainMethod, false, false],
-      ['作る場所', item.craftStation, false, true],
+      ['入手方法', isStandaloneSaddle ? '' : item.obtainMethod, false, false],
+      ['作る場所', isStandaloneSaddle ? '' : item.craftStation, false, true],
       ['使う道具', item.toolUsed, false, true],
       ['採取元（木・石など）', item.harvestSource, false, true],
       ['恐竜名', item.dinoName, false, true],
-      ['必要素材', item.materials, true, true],
+      ['必要素材', isStandaloneSaddle ? '' : item.materials, true, true],
       // 生物系
       ['テイム方法', item.tamingMethod, true, false],
       ['大好きなエサ', item.favoriteFood, false, true],
       ['必要数の目安', item.foodAmount, true, false],
       ['生息地・スポーン', item.habitat, false, false],
-      ['サドル・騎乗', item.saddleRide, false, true],
+      ['サドル・騎乗', item.saddleRide, matchedCreatureSaddles.length > 0, true],
       // コスメティック系
       ['適用対象', item.applyTarget, false, true],
       ['適用方法', item.applyMethod, false, false],
@@ -1879,15 +2063,28 @@
     if (item.description) {
       bodyHtml += `<div class="detail-desc-box">${escapeHtml(formatSentenceBreaks(item.description))}</div>`;
     }
+    if (isStandaloneSaddle) {
+      bodyHtml += renderSaddleWikiCardHtml(item, { embeddedInCreature: false });
+    }
     if (fields.length) {
       bodyHtml += `<div class="detail-grid">${fields
         .map(([label, val, full, linkable]) => {
-          const valHtml =
-            label === 'テイム方法'
-              ? renderTamingMethodHtml(item)
-              : linkable
-              ? renderReferenceChipsHtml(val, item)
-              : escapeHtml(formatSentenceBreaks(val));
+          let valHtml;
+          if (label === 'テイム方法') {
+            valHtml = renderTamingMethodHtml(item);
+          } else if (label === '必要素材') {
+            valHtml = renderMaterialListHtml(val, item);
+          } else if (label === 'サドル・騎乗' && matchedCreatureSaddles.length > 0) {
+            const noteHtml = `<div class="saddle-ride-summary">${escapeHtml(formatSentenceBreaks(val))}</div>`;
+            const cardsHtml = matchedCreatureSaddles
+              .map((sItem) => renderSaddleWikiCardHtml(sItem, { embeddedInCreature: true }))
+              .join('');
+            valHtml = `${noteHtml}<div class="saddle-wiki-stack">${cardsHtml}</div>`;
+          } else if (linkable) {
+            valHtml = renderReferenceChipsHtml(val, item);
+          } else {
+            valHtml = escapeHtml(formatSentenceBreaks(val));
+          }
           return `
           <div class="detail-field ${full ? 'detail-field-full' : ''}">
             <div class="detail-label">${escapeHtml(label)}</div>
@@ -2361,6 +2558,7 @@
     els.filterObtain.value = '';
     els.filterStation.value = '';
     renderQuickFilters();
+    rebuildFilterOptions();
     applyFiltersAndRender();
   }
 
