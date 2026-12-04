@@ -26,7 +26,6 @@
     { prop: 'dinoName', label: '恐竜名' },
     { prop: 'tamingMethod', label: 'テイム方法' },
     { prop: 'favoriteFood', label: '大好きなエサ' },
-    { prop: 'foodAmount', label: '必要数の目安' },
     { prop: 'habitat', label: '生息地' },
     { prop: 'saddleRide', label: 'サドル・騎乗' },
     { prop: 'specialAbility', label: '特殊能力' },
@@ -1805,17 +1804,16 @@
   }
 
   function renderTamingMethodHtml(item) {
-    const rawHtml = `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(item.tamingMethod))}</div>`;
+    const rawText = (item.tamingMethod || '').trim();
     const plan = buildTamingSteps(item);
-    if (!plan) return rawHtml;
+    if (!plan) {
+      return `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(rawText))}</div>`;
+    }
 
     const stepsHtml = plan.steps
       .map(
-        (step, idx) => `
-          <li class="taming-step-item">
-            <span class="taming-step-num" aria-hidden="true">${idx + 1}</span>
-            <span class="taming-step-text">${escapeHtml(step)}</span>
-          </li>`
+        (step, idx) =>
+          `<li class="taming-step-item"><span class="taming-step-num" aria-hidden="true">${idx + 1}</span><span class="taming-step-text">${escapeHtml(step)}</span></li>`
       )
       .join('');
 
@@ -1823,7 +1821,20 @@
       ? `<div class="taming-steps-note">${escapeHtml(plan.note)}</div>`
       : '';
 
-    return `<div class="taming-steps-card"><div class="taming-steps-header">${escapeHtml(plan.title)}</div><ol class="taming-steps-list">${stepsHtml}</ol>${noteHtml}</div>${rawHtml}`;
+    let extraDetailsHtml = '';
+    const firstHeadingIdx = rawText.search(/^\s*【/m);
+    if (firstHeadingIdx >= 0) {
+      const blocks = rawText
+        .slice(firstHeadingIdx)
+        .split(/(?=^\s*【)/m)
+        .map((b) => b.trim())
+        .filter((b) => b && !/^【ボーラ】/.test(b));
+      if (blocks.length > 0) {
+        extraDetailsHtml = `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(blocks.join('\n')))}</div>`;
+      }
+    }
+
+    return `<div class="taming-steps-card"><div class="taming-steps-header">${escapeHtml(plan.title)}</div><ol class="taming-steps-list">${stepsHtml}</ol>${noteHtml}</div>${extraDetailsHtml}`.trim();
   }
 
   function resolveMaterialIcon(matName, modId, excludeGlobalIndex) {
@@ -1966,34 +1977,10 @@
       ? `<div class="saddle-wiki-note">${escapeHtml(effectParts.join('\n'))}</div>`
       : '';
 
-    return `
-      <div class="saddle-wiki-card">
-        <div class="saddle-wiki-head">
-          <div class="saddle-wiki-icon">${renderIconHtml(saddleItem)}</div>
-          <div class="saddle-wiki-titles">
-            <div class="saddle-wiki-ja">${escapeHtml(saddleItem.jaName || saddleItem.enName)} ${uncraftBadgeHtml}</div>
-            ${saddleItem.enName ? `<div class="saddle-wiki-en">${escapeHtml(saddleItem.enName)}</div>` : ''}
-          </div>
-          ${subBtnHtml}
-        </div>
-        <div class="saddle-wiki-specs">
-          <div class="saddle-wiki-spec-cell">
-            <div class="saddle-wiki-spec-label">エングラム解放Lv</div>
-            <div class="saddle-wiki-spec-val">${escapeHtml(lv)}</div>
-          </div>
-          <div class="saddle-wiki-spec-cell">
-            <div class="saddle-wiki-spec-label">消費EP</div>
-            <div class="saddle-wiki-spec-val">${escapeHtml(ep)}</div>
-          </div>
-        </div>
-        <div class="saddle-wiki-station-row">
-          <span class="saddle-wiki-station-label">作る場所</span>
-          <span class="saddle-wiki-station-val">${stationHtml}</span>
-        </div>
-        <div class="saddle-wiki-mats-head">クラフトに必要な素材</div>
-        <div class="saddle-wiki-mats-body">${matsHtml}</div>
-        ${noteHtml}
-      </div>`;
+    const cleanJa = (saddleItem.jaName || saddleItem.enName || '').replace(/[\r\n]+/g, ' ').trim();
+    const cleanEn = (saddleItem.enName || '').replace(/[\r\n]+/g, ' ').trim();
+
+    return `<div class="saddle-wiki-card"><div class="saddle-wiki-head"><div class="saddle-wiki-icon">${renderIconHtml(saddleItem)}</div><div class="saddle-wiki-titles"><div class="saddle-wiki-ja">${escapeHtml(cleanJa)}${uncraftBadgeHtml ? ` ${uncraftBadgeHtml}` : ''}</div>${cleanEn ? `<div class="saddle-wiki-en">${escapeHtml(cleanEn)}</div>` : ''}</div>${subBtnHtml}</div><div class="saddle-wiki-specs"><div class="saddle-wiki-spec-cell"><div class="saddle-wiki-spec-label">エングラム解放Lv</div><div class="saddle-wiki-spec-val">${escapeHtml(lv)}</div></div><div class="saddle-wiki-spec-cell"><div class="saddle-wiki-spec-label">消費EP</div><div class="saddle-wiki-spec-val">${escapeHtml(ep)}</div></div></div><div class="saddle-wiki-station-row"><span class="saddle-wiki-station-label">作る場所</span><span class="saddle-wiki-station-val">${stationHtml}</span></div><div class="saddle-wiki-mats-head">クラフトに必要な素材</div><div class="saddle-wiki-mats-body">${matsHtml}</div>${noteHtml}</div>`.trim();
   }
 
   function stripVariantPrefix(name) {
@@ -2096,13 +2083,30 @@
       // 生物系
       ['テイム方法', item.tamingMethod, true, false],
       ['大好きなエサ', item.favoriteFood, false, true],
-      ['必要数の目安', item.foodAmount, true, false],
       ['生息地・スポーン', item.habitat, false, false],
       ['サドル・騎乗', item.saddleRide, matchedCreatureSaddles.length > 0, true],
       // コスメティック系
       ['適用対象', item.applyTarget, false, true],
       ['適用方法', item.applyMethod, false, false],
     ].filter(([, val]) => Boolean(val));
+
+    // 2列グリッドで単独になった1列項目を自動的に全幅（detail-field-full）へ昇格し右側空白を解消
+    let col = 0;
+    for (let i = 0; i < fields.length; i++) {
+      if (fields[i][2]) {
+        col = 0;
+      } else if (col === 0) {
+        const next = fields[i + 1];
+        if (!next || next[2]) {
+          fields[i][2] = true;
+          col = 0;
+        } else {
+          col = 1;
+        }
+      } else {
+        col = 0;
+      }
+    }
 
     let bodyHtml = '';
     const uncraftable = getUncraftableInfo(item);
@@ -2156,11 +2160,7 @@
           } else {
             valHtml = escapeHtml(formatSentenceBreaks(val));
           }
-          return `
-          <div class="detail-field ${full ? 'detail-field-full' : ''}">
-            <div class="detail-label">${escapeHtml(label)}</div>
-            <div class="detail-value">${valHtml}</div>
-          </div>`;
+          return `<div class="detail-field ${full ? 'detail-field-full' : ''}"><div class="detail-label">${escapeHtml(label)}</div><div class="detail-value">${valHtml}</div></div>`;
         })
         .join('')}</div>`;
     }
@@ -2175,20 +2175,9 @@
       if (produced.length > previewMax) {
         const rest = produced.slice(previewMax, previewMax + extraMax);
         const overflow = produced.length - previewMax - rest.length;
-        extraHtml = `
-          <details class="detail-sub-box" style="margin-top:8px;padding-top:8px;">
-            <summary>残り ${produced.length - previewMax} 件を表示</summary>
-            <div style="margin-top:8px;">
-              ${renderModItemChips(rest)}
-              ${overflow > 0 ? `<p class="rule-note" style="margin-top:8px;">※ほか ${overflow} 件あります。一覧の「作る場所」絞り込みから全件確認できます。</p>` : ''}
-            </div>
-          </details>`;
+        extraHtml = `<details class="detail-sub-box" style="margin-top:8px;padding-top:8px;"><summary>残り ${produced.length - previewMax} 件を表示</summary><div style="margin-top:8px;">${renderModItemChips(rest)}${overflow > 0 ? `<p class="rule-note" style="margin-top:8px;">※ほか ${overflow} 件あります。一覧の「作る場所」絞り込みから全件確認できます。</p>` : ''}</div></details>`.trim();
       }
-      bodyHtml += `
-        <div class="detail-field detail-field-full">
-          <div class="detail-label">この設備・対象で作れる／得られるもの（${produced.length}件）</div>
-          <div class="detail-value">${previewHtml}${extraHtml}</div>
-        </div>`;
+      bodyHtml += `<div class="detail-field detail-field-full"><div class="detail-label">この設備・対象で作れる／得られるもの（${produced.length}件）</div><div class="detail-value">${previewHtml}${extraHtml}</div></div>`;
     }
 
     // 逆引き②：この素材を使うアイテム
@@ -3327,7 +3316,6 @@
               item.materials,
               item.tamingMethod,
               item.favoriteFood,
-              item.foodAmount,
               item.habitat,
               item.saddleRide,
               item.specialAbility,

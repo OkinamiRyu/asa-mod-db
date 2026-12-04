@@ -4027,11 +4027,30 @@ mark.search-hit {
 /* ============================================================
    Wiki-style Saddle Table & Icon-equipped Material List
    ============================================================ */
+.saddle-wiki-stack,
+.saddle-wiki-card,
+.mat-icon-list,
+.ref-chips,
+.taming-steps-card,
+.detail-value .detail-sub-box {
+  white-space: normal;
+}
+
+.taming-steps-card:last-child {
+  margin-bottom: 0;
+}
+
+.taming-details-text,
+.mat-notes {
+  white-space: pre-line;
+}
+
 .saddle-ride-summary {
   margin-bottom: 10px;
   font-size: 0.88rem;
   line-height: 1.55;
   color: var(--text);
+  white-space: pre-line;
 }
 
 .saddle-wiki-stack {
@@ -4081,6 +4100,9 @@ mark.search-hit {
 }
 
 .saddle-wiki-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   flex: 1;
   min-width: 0;
 }
@@ -4088,6 +4110,7 @@ mark.search-hit {
 .saddle-wiki-ja {
   font-size: 0.92rem;
   font-weight: 700;
+  line-height: 1.32;
   color: var(--text);
   display: flex;
   align-items: center;
@@ -4097,6 +4120,7 @@ mark.search-hit {
 
 .saddle-wiki-en {
   font-size: 0.78rem;
+  line-height: 1.28;
   color: var(--text-muted);
   word-break: break-word;
 }
