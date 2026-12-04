@@ -400,6 +400,21 @@ h3 {
   color: var(--amber-text);
 }
 
+.mod-select-btn[data-group="item"] {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+.mod-select-btn[data-group="item"]:hover,
+.mod-select-btn[data-group="item"][aria-expanded="true"] {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px var(--blue-soft);
+}
+
+.mod-select-btn[data-group="item"] .mod-select-btn-text {
+  color: var(--blue);
+}
+
 .mod-select-btn-main {
   display: flex;
   align-items: center;
@@ -440,6 +455,11 @@ h3 {
 .mod-select-btn[data-group="cosmetic"] .mod-select-btn-count {
   border-color: var(--amber-border);
   color: var(--amber-text);
+}
+
+.mod-select-btn[data-group="item"] .mod-select-btn-count {
+  border-color: var(--blue-border);
+  color: var(--blue);
 }
 
 .mod-select-chevron {
@@ -664,6 +684,20 @@ h3 {
   font-weight: 700;
 }
 
+/* アイテム・便利ツールMOD配下のホバー・選択ハイライト */
+.mod-dropdown-group[data-group="item"] .mod-dropdown-items .mod-option-btn:hover,
+.mod-dropdown-group[data-group="item"] .mod-dropdown-items .mod-option-btn:focus-visible {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+}
+
+.mod-dropdown-group[data-group="item"] .mod-dropdown-items .mod-option-btn.active {
+  background: var(--blue-soft);
+  border-color: var(--blue);
+  color: var(--blue);
+  font-weight: 700;
+}
+
 /* スキン・コスチュームMOD配下のホバー・選択ハイライト */
 .mod-dropdown-group[data-group="cosmetic"] .mod-dropdown-items .mod-option-btn:hover,
 .mod-dropdown-group[data-group="cosmetic"] .mod-dropdown-items .mod-option-btn:focus-visible {
@@ -706,6 +740,16 @@ h3 {
 .mod-option-btn.active .mod-option-count {
   background: var(--surface);
   color: inherit;
+}
+
+.mod-dropdown-group[data-group="item"] .mod-option-count {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.mod-dropdown-group[data-group="item"] .mod-option-btn.active .mod-option-count {
+  background: var(--surface);
+  color: var(--blue);
 }
 
 .mod-dropdown-group[data-group="creature"] .mod-option-count {

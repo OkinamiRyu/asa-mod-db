@@ -706,6 +706,13 @@
   }
 
   function getActiveSheetType() {
+    if (
+      state.quickFilter === 'item' ||
+      state.quickFilter === 'creature' ||
+      state.quickFilter === 'cosmetic'
+    ) {
+      return state.quickFilter;
+    }
     if (!state.data || state.activeTab === 'ALL' || state.activeTab === 'INSTALLED') {
       return 'item';
     }
@@ -790,20 +797,23 @@
 
   function syncModDropdownUI(val) {
     const targetVal = val || 'ALL';
-    if (els.modSelect) {
-      const hasOpt = Array.from(els.modSelect.options || []).some((o) => o.value === targetVal);
-      if (hasOpt) {
-        els.modSelect.value = targetVal;
-      }
-    }
-    if (!els.modSelectBtn || !els.modDropdownMenu) return;
-
     const sheets = (state.data && state.data.modSheets) || [];
     const totalItems = sheets.reduce((sum, s) => sum + s.items.length, 0);
     const groupKey = parseGroupTab(targetVal);
     const modType = parseModTypeTab(targetVal);
     const matched =
       targetVal === 'ALL' || groupKey || modType ? null : sheets.find((s) => s.id === targetVal);
+    const primaryOptVal = matched
+      ? `${MODTYPE_PREFIX}${getSheetTypeOf(matched)}:${matched.id}`
+      : targetVal;
+
+    if (els.modSelect) {
+      const hasOpt = Array.from(els.modSelect.options || []).some((o) => o.value === primaryOptVal);
+      if (hasOpt) {
+        els.modSelect.value = primaryOptVal;
+      }
+    }
+    if (!els.modSelectBtn || !els.modDropdownMenu) return;
 
     const textEl = els.modSelectBtn.querySelector('.mod-select-btn-text');
     const countEl = els.modSelectBtn.querySelector('.mod-select-btn-count');
@@ -836,7 +846,7 @@
     }
 
     for (const opt of els.modDropdownMenu.querySelectorAll('.mod-option-btn')) {
-      const isSelected = opt.dataset.modValue === targetVal;
+      const isSelected = opt.dataset.modValue === primaryOptVal;
       opt.classList.toggle('active', isSelected);
       opt.setAttribute('aria-selected', isSelected ? 'true' : 'false');
     }
@@ -997,6 +1007,15 @@
     const stationCount = sourceItems.filter(isCraftingStation).length;
     const practicalCount = sourceItems.filter((i) => i.usageType === '実用（機能あり）').length;
     const decorCount = sourceItems.filter((i) => i.usageType === '装飾・観賞用').length;
+    const itemCount = sourceItems.filter((i) => (i._itemType || i._sheetType) === 'item').length;
+    const creatureCount = sourceItems.filter((i) => (i._itemType || i._sheetType) === 'creature').length;
+    const cosmeticCount = sourceItems.filter((i) => (i._itemType || i._sheetType) === 'cosmetic').length;
+    const distinctTypeCount = [itemCount, creatureCount, cosmeticCount].filter((n) => n > 0).length;
+    const isSingleMixedMod =
+      state.activeTab !== 'ALL' &&
+      !isGroupTab(state.activeTab) &&
+      !isModTypeTab(state.activeTab) &&
+      distinctTypeCount > 1;
     const pinnedCount = sourceItems.filter((i) => state.pinnedKeys.has(getItemKey(i))).length;
     const recentSet = new Set(state.recentKeys);
     const recentCount = sourceItems.filter((i) => recentSet.has(getItemKey(i))).length;
@@ -1013,9 +1032,11 @@
       if (practicalCount > 0) chips.push({ id: 'practical', label: `⚙ 実用のみ (${practicalCount})` });
       if (decorCount > 0) chips.push({ id: 'decor', label: `🎨 装飾・観賞用 (${decorCount})` });
       if (stationCount > 0) chips.push({ id: 'stations', label: `🛠 作業台・設備 (${stationCount})` });
-      chips.push({ id: 'creature', label: '🦖 生物系' });
-      chips.push({ id: 'cosmetic', label: '✨ スキン系' });
+      if (itemCount > 0) chips.push({ id: 'item', label: `📦 アイテム・設備 (${itemCount})` });
+      if (creatureCount > 0) chips.push({ id: 'creature', label: `🦖 生物系 (${creatureCount})` });
+      if (cosmeticCount > 0) chips.push({ id: 'cosmetic', label: `✨ スキン系 (${cosmeticCount})` });
     } else if (
+      isSingleMixedMod ||
       stationCount > 0 ||
       (practicalCount > 0 && decorCount > 0) ||
       pinnedCount > 0 ||
@@ -1024,6 +1045,11 @@
       state.quickFilter === 'recent'
     ) {
       chips.push({ id: '', label: 'すべて' });
+      if (isSingleMixedMod) {
+        if (creatureCount > 0) chips.push({ id: 'creature', label: `🦖 生物のみ (${creatureCount})` });
+        if (itemCount > 0) chips.push({ id: 'item', label: `📦 設備・建材・アイテム (${itemCount})` });
+        if (cosmeticCount > 0) chips.push({ id: 'cosmetic', label: `✨ スキン (${cosmeticCount})` });
+      }
       if (pinnedCount > 0 || state.quickFilter === 'pinned') {
         chips.push({ id: 'pinned', label: `★ ピン留め (${pinnedCount})` });
       }
@@ -1360,17 +1386,18 @@
                 const itemKey = getItemKey(item);
                 const isPinned = state.pinnedKeys.has(itemKey);
                 const uncraftable = getUncraftableInfo(item);
+                const rowType = item._itemType || sheetType;
                 const col4Val =
-                  sheetType === 'creature'
-                    ? item.tamingMethod || '-'
-                    : sheetType === 'cosmetic'
-                    ? item.applyTarget || '-'
-                    : item.craftStation || item.tamingMethod || item.applyTarget || '-';
+                  rowType === 'creature'
+                    ? item.tamingMethod || item.craftStation || item.applyTarget || '-'
+                    : rowType === 'cosmetic'
+                    ? item.applyTarget || item.craftStation || '-'
+                    : item.craftStation || item.obtainMethod || item.tamingMethod || item.applyTarget || '-';
                 const col5Val =
-                  sheetType === 'creature'
-                    ? item.favoriteFood || '-'
-                    : sheetType === 'cosmetic'
-                    ? item.applyMethod || '-'
+                  rowType === 'creature'
+                    ? item.favoriteFood || item.materials || item.applyMethod || '-'
+                    : rowType === 'cosmetic'
+                    ? item.applyMethod || item.materials || '-'
                     : item.materials || item.favoriteFood || item.applyMethod || '-';
                 return `
               <tr data-global-index="${item._globalIndex}">
@@ -2468,9 +2495,15 @@
       }
       const chip = e.target.closest('[data-quick]');
       if (!chip) return;
+      const prevSheetType = getActiveSheetType();
       state.quickFilter = chip.dataset.quick;
       state.visibleLimit = PAGE_SIZE;
+      if (getActiveSheetType() !== prevSheetType) {
+        state.filter2 = '';
+        state.filter3 = '';
+      }
       renderQuickFilters();
+      rebuildFilterOptions();
       applyFiltersAndRender();
     });
 
@@ -2941,6 +2974,8 @@
         'primalitemstructure_wafabox',
         'primalitemconsumable_shibainucompanionconversiontreat',
         'brachyura',
+        'primalitemcostume_bonehatzeg',
+        'primalitemcostume_ghosthatzeg',
         'primalitemstructureskin_woodborn_30_petdisplay_fairy',
         'primalitemstructureskin_woodborn_31_petdisplay_birch',
         'primalitemstructureskin_woodborn_32_petdisplay_oldtree',
@@ -2986,11 +3021,25 @@
             item.usageType = item.specialAbility;
             item.specialAbility = '';
           }
-          if (!item.usageType) {
-            if (sType === 'creature') item.usageType = '生物・繁殖';
-            else if (sType === 'cosmetic') item.usageType = '見た目変更（スキン）';
-          }
           item._itemType = determineItemType(item, sType);
+          if (!item.usageType) {
+            if (item._itemType === 'creature') item.usageType = '生物・繁殖';
+            else if (item._itemType === 'cosmetic') item.usageType = '見た目変更（スキン）';
+          }
+          if (item._itemType === 'item' && item.specialAbility) {
+            if (!item.craftStation) {
+              const mStation = item.specialAbility.match(/【作る場所】([^\n]+)/);
+              if (mStation) item.craftStation = mStation[1].trim();
+            }
+            if (!item.materials) {
+              const mMat = item.specialAbility.match(/【必要素材】([^\n]+)/);
+              if (mMat) item.materials = mMat[1].trim();
+            }
+            if (!item.obtainMethod) {
+              const mObt = item.specialAbility.match(/【(?:解放レベル・入手方法|入手方法|解放レベル・必要EP)】([^\n]+)/);
+              if (mObt) item.obtainMethod = mObt[1].trim();
+            }
+          }
           item._isVanillaRef =
             !item.assetName && VANILLA_REF_EN_NAMES.has((item.enName || '').trim().toLowerCase());
           item._globalIndex = gIdx++;
