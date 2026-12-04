@@ -572,24 +572,50 @@
     return `最終更新: ${y}/${m}/${day} ${hh}:${mm}`;
   }
 
+  function sanitizeExternalUrl(url) {
+    if (typeof url !== 'string') return '';
+    const trimmed = url.trim();
+    if (!trimmed) return '';
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === 'https:') return parsed.href;
+    } catch {
+      return '';
+    }
+    return '';
+  }
+
+  function sanitizeImageUrl(url) {
+    if (typeof url !== 'string') return '';
+    const trimmed = url.trim();
+    if (!trimmed) return '';
+    if (/^https:\/\//i.test(trimmed)) {
+      return /drive\.google\.com/i.test(trimmed) ? '' : trimmed;
+    }
+    if (/^(?:\.\/)?(?:icons|assets)\//i.test(trimmed) && !trimmed.includes('..') && !/[\r\n]/.test(trimmed)) {
+      return trimmed;
+    }
+    return '';
+  }
+
   function resolveIconUrl(item) {
-    if (item.image && /^(\.?\/?icons\/|https?:\/\/)/i.test(item.image)) {
-      if (!/drive\.google\.com/i.test(item.image)) {
-        return item.image;
-      }
+    if (item.image) {
+      const safeImg = sanitizeImageUrl(item.image);
+      if (safeImg) return safeImg;
     }
     const modIcons = state.icons[item._modId];
     if (modIcons) {
       if (item.assetName) {
-        const found = modIcons[item.assetName.toLowerCase()];
+        const found = sanitizeImageUrl(modIcons[item.assetName.toLowerCase()]);
         if (found) return found;
       }
       if (item.enName) {
-        const byEn = modIcons[item.enName.toLowerCase()];
+        const byEn = sanitizeImageUrl(modIcons[item.enName.toLowerCase()]);
         if (byEn) return byEn;
       }
       if (modIcons._default) {
-        return modIcons._default;
+        const defUrl = sanitizeImageUrl(modIcons._default);
+        if (defUrl) return defUrl;
       }
     }
     return '';
@@ -1141,6 +1167,44 @@
     }
   }
 
+  function getFilterValue(item, prop) {
+    const raw = (item && item[prop] ? String(item[prop]) : '').trim();
+    if (!raw) return '';
+    if (prop === 'tamingMethod') {
+      const firstLine =
+        raw
+          .split('\n')
+          .map((l) => l.trim())
+          .find((l) => l && !l.startsWith('【')) || raw.split('\n')[0].trim();
+      if (/手渡しテイムまたは昏睡テイム|手渡し.*昏睡/.test(firstLine)) return '手渡し・昏睡両対応';
+      if (/拾い上げテイム/.test(firstLine)) return '拾い上げテイム';
+      if (/手渡しテイム/.test(firstLine)) return '手渡しテイム';
+      if (/昏睡テイム/.test(firstLine)) return '昏睡テイム';
+      if (/テイム不可/.test(firstLine)) return 'テイム不可';
+      const cleaned = firstLine.replace(/[（(][^）)]*[）)]/g, '').trim() || firstLine;
+      return cleaned.length > 24 ? `${cleaned.slice(0, 23)}…` : cleaned;
+    }
+    if (prop === 'obtainMethod') {
+      if (/^エングラム/.test(raw) || /エングラム解放/.test(raw)) return 'エングラム解放';
+      if (/エングラム不要/.test(raw)) return 'エングラム不要';
+      if (/作成不要/.test(raw)) return '作成不要';
+      if (/討伐ドロップ/.test(raw)) return '討伐ドロップ';
+      const cleaned = raw.replace(/[（(][^）)]*[）)]/g, '').trim() || raw;
+      return cleaned.length > 24 ? `${cleaned.slice(0, 23)}…` : cleaned;
+    }
+    if (
+      prop === 'habitat' ||
+      prop === 'craftStation' ||
+      prop === 'applyTarget' ||
+      prop === 'applyMethod'
+    ) {
+      const firstLine = raw.split('\n')[0].trim();
+      const cleaned = firstLine.replace(/[（(][^）)]*[）)]/g, '').trim() || firstLine;
+      return cleaned.length > 28 ? `${cleaned.slice(0, 27)}…` : cleaned;
+    }
+    return raw;
+  }
+
   function rebuildFilterOptions() {
     const items = getActiveSourceItems();
     const cfg = getFilterConfig();
@@ -1157,14 +1221,14 @@
 
     populateSelect(
       els.filterObtain,
-      items.map((i) => i[cfg.f2Prop]),
+      items.map((i) => getFilterValue(i, cfg.f2Prop)),
       state.filter2
     );
     state.filter2 = els.filterObtain.value;
 
     populateSelect(
       els.filterStation,
-      items.map((i) => i[cfg.f3Prop]),
+      items.map((i) => getFilterValue(i, cfg.f3Prop)),
       state.filter3
     );
     state.filter3 = els.filterStation.value;
@@ -1191,8 +1255,8 @@
         return false;
       }
       if (state.category && item.category !== state.category) return false;
-      if (state.filter2 && item[cfg.f2Prop] !== state.filter2) return false;
-      if (state.filter3 && item[cfg.f3Prop] !== state.filter3) return false;
+      if (state.filter2 && getFilterValue(item, cfg.f2Prop) !== state.filter2) return false;
+      if (state.filter3 && getFilterValue(item, cfg.f3Prop) !== state.filter3) return false;
       if (tokens.length > 0) {
         for (const tk of tokens) {
           if (!item._searchBlob.includes(tk)) return false;
@@ -1360,10 +1424,31 @@
         .join('');
     } else {
       els.itemsContainer.className = 'items-table-wrap';
-      const col4Header =
-        sheetType === 'creature' ? 'テイム方法' : sheetType === 'cosmetic' ? '適用対象' : '作る場所';
-      const col5Header =
-        sheetType === 'creature' ? '大好きなエサ' : sheetType === 'cosmetic' ? '適用方法' : '必要素材';
+      const shownTypes = new Set(shown.map((i) => i._itemType || sheetType));
+      const isMixedShown = shownTypes.size > 1;
+      const singleType = shownTypes.size === 1 ? [...shownTypes][0] : sheetType;
+      const col4Header = isMixedShown
+        ? 'テイム / 作る場所 / 対象'
+        : singleType === 'creature'
+        ? 'テイム方法'
+        : singleType === 'cosmetic'
+        ? '適用対象'
+        : '作る場所';
+      const col5Header = isMixedShown
+        ? 'エサ / 必要素材 / 適用方法'
+        : singleType === 'creature'
+        ? '大好きなエサ'
+        : singleType === 'cosmetic'
+        ? '適用方法'
+        : '必要素材';
+
+      const formatTableTaming = (item) => {
+        if (!item.tamingMethod) return '';
+        const mode = getFilterValue(item, 'tamingMethod');
+        const tempMatch = item.tamingMethod.match(/【野生の性格】([^\n（(]+)/);
+        const temp = tempMatch ? tempMatch[1].trim() : '';
+        return temp ? `${mode}（野生：${temp}）` : mode;
+      };
 
       els.itemsContainer.innerHTML = `
         <table class="items-table">
@@ -1387,10 +1472,10 @@
                 const rowType = item._itemType || sheetType;
                 const col4Val =
                   rowType === 'creature'
-                    ? item.tamingMethod || item.craftStation || item.applyTarget || '-'
+                    ? formatTableTaming(item) || item.craftStation || item.applyTarget || '-'
                     : rowType === 'cosmetic'
                     ? item.applyTarget || item.craftStation || '-'
-                    : item.craftStation || item.obtainMethod || item.tamingMethod || item.applyTarget || '-';
+                    : item.craftStation || item.obtainMethod || formatTableTaming(item) || item.applyTarget || '-';
                 const col5Val =
                   rowType === 'creature'
                     ? item.favoriteFood || item.materials || item.applyMethod || '-'
@@ -1512,6 +1597,7 @@
             jumpBtnHtml = `<button type="button" class="btn btn-primary jump-mod-btn" data-jump-tab="${escapeHtml(matchedSheet.id)}">一覧を見る（${matchedSheet.items.length}件）→</button>`;
           }
         }
+        const safeCfUrl = sanitizeExternalUrl(m.curseForgeUrl);
         return `
           <article class="mod-card">
             <div class="mod-card-head">
@@ -1522,8 +1608,8 @@
             <div class="mod-card-actions">
               ${jumpBtnHtml}
               ${
-                m.curseForgeUrl
-                  ? `<a class="cf-link" href="${escapeHtml(m.curseForgeUrl)}" target="_blank" rel="noopener noreferrer">CurseForge を開く ↗</a>`
+                safeCfUrl
+                  ? `<a class="cf-link" href="${escapeHtml(safeCfUrl)}" target="_blank" rel="noopener noreferrer">CurseForge を開く ↗</a>`
                   : ''
               }
             </div>
@@ -1713,7 +1799,7 @@
         '仰向けに寝たら近づいてお腹をなでる（Eキー）／二本足で威嚇したらすぐ伏せる（Xキー）を繰り返す。',
         'テイムゲージが100%に到達するとテイム完了。',
       ];
-      note = '※ボーラで拘束中はミニゲームおよび手渡しテイムができないため、テイム時は使用しないでください。';
+      note = '※ボーラで拘束中はミニゲーム・手渡しテイム不可のため、テイム時は使用しないでください。';
     } else if (/ランダム要求式の手渡しテイム/.test(firstLine)) {
       steps = [
         `4種の肉（羊肉・霜降り肉・生肉・腐った肉）を用意して近づく${lvNote}。`,
@@ -1766,7 +1852,7 @@
         ];
       }
       if (landBolaValid) {
-        note = '※ボーラで拘束中は手渡しテイムができないため、テイム時はボーラを使用しないでください。';
+        note = '※ボーラで拘束中は手渡しテイムができないため、テイム時は使用しないでください。';
       }
     } else if (/昏睡テイム/.test(firstLine)) {
       const isWater = /ハープーン/.test(firstLine);
@@ -1847,14 +1933,14 @@
     const van = (state.icons && state.icons._vanilla) || null;
     if (!van) return '';
     const trimmed = matName.trim();
-    const low = trimmed.toLowerCase();
-    if (van[low]) return van[low];
-    const base = trimmed.replace(/[（(][^）)]*[）)]/g, '').trim().toLowerCase();
-    if (base && van[base]) return van[base];
+    const low = trimmed.normalize('NFKC').toLowerCase();
+    if (van[low]) return sanitizeImageUrl(van[low]);
+    const base = trimmed.replace(/[（(][^）)]*[）)]/g, '').trim().normalize('NFKC').toLowerCase();
+    if (base && van[base]) return sanitizeImageUrl(van[base]);
     const parenMatch = trimmed.match(/[（(]([^）)]+)[）)]/);
     if (parenMatch) {
-      const inner = parenMatch[1].trim().toLowerCase();
-      if (van[inner]) return van[inner];
+      const inner = parenMatch[1].trim().normalize('NFKC').toLowerCase();
+      if (van[inner]) return sanitizeImageUrl(van[inner]);
     }
     return '';
   }
@@ -2396,6 +2482,13 @@
     renderSubPanels();
     els.detailModal.classList.add('hidden');
     document.body.style.overflow = '';
+    if (!isRestoringHistory && window.location.hash.startsWith('#item=')) {
+      history.replaceState(
+        { page: state.activeTab || 'ALL' },
+        '',
+        window.location.pathname + window.location.search
+      );
+    }
   }
 
   function buildShareUrl(item) {

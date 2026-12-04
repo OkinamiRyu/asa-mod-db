@@ -1252,13 +1252,14 @@ h3 {
 }
 
 .taming-steps-note {
-  padding: 7px 12px;
+  padding: 6px 10px;
   background: var(--amber-soft);
   border-top: 1px solid var(--amber-border);
   color: var(--amber-text);
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  line-height: 1.45;
+  letter-spacing: -0.015em;
+  line-height: 1.4;
 }
 
 .taming-details-text {
@@ -2804,6 +2805,7 @@ mark.search-hit {
 :root[data-theme="dark"] .ref-chip-mod:hover,
 :root[data-theme="dark"] .sub-nav-btn:hover,
 :root[data-theme="dark"] .sub-close-btn:hover,
+:root[data-theme="dark"] .saddle-wiki-sub-btn:hover,
 :root[data-theme="dark"] .faq-inline-link:hover,
 :root[data-theme="dark"] .scroll-top-btn:hover {
   color: #0b1210;
@@ -4361,18 +4363,4 @@ mark.search-hit {
 .mat-none-text {
   font-size: 0.85rem;
   color: var(--text-muted);
-}
-
-@media (max-width: 640px) {
-  .saddle-wiki-specs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .saddle-wiki-spec-station {
-    grid-column: 1 / -1;
-    border-right: none;
-    border-top: 1px solid var(--border);
-  }
-  .saddle-wiki-spec-cell:nth-child(2) {
-    border-right: none;
-  }
 }
