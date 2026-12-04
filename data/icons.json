@@ -1637,5 +1637,30 @@
     "primalitemconsumable_extinctprimealphacarrion": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemConsumable_PrimeAlphaCarrion.png",
     "primalitemcostume_bonehatzeg": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemCostume_BoneHatzeg.png",
     "primalitemcostume_ghosthatzeg": "icons/Xyphias' Creatures Hatzegopteryx/PrimalItemCostume_GhostHatzeg.png"
+  },
+  "Scifitest": {
+    "primalitemstructureskinscifitech": "icons/Scifitest/PrimalItemStructureSkinSCIFITech.png",
+    "_default": "icons/Scifitest/PrimalItemStructureSkinSCIFITech.png"
+  },
+  "WoodBornTribes : Structure Skin (WoodElf, Forest Fairy)": {
+    "primalitemstructureskin_woodborn_01_bigtree_basic": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_01_BigTree_Basic.png",
+    "primalitemstructureskin_woodborn_02_bigtree_branch": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_02_BigTree_Branch.png",
+    "primalitemstructureskin_woodborn_03_bigtree_root": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_03_BigTree_Root.png",
+    "primalitemstructureskin_woodborn_04_bigtree_woodelven": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_04_BigTree_WoodElven.png",
+    "primalitemstructureskin_woodborn_05_birch_basic": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_05_Birch_Basic.png",
+    "primalitemstructureskin_woodborn_06_birch_branch": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_06_Birch_Branch.png",
+    "primalitemstructureskin_woodborn_07_birch_root": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_07_Birch_Root.png",
+    "primalitemstructureskin_woodborn_08_birch_elven": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_08_Birch_Elven.png",
+    "primalitemstructureskin_woodborn_09_old_basic": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_09_Old_Basic.png",
+    "primalitemstructureskin_woodborn_10_old_branch": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_10_Old_Branch.png",
+    "primalitemstructureskin_woodborn_11_old_root": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_11_Old_Root.png",
+    "primalitemstructureskin_woodborn_12_old_dryad": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_12_Old_Dryad.png",
+    "primalitemstructureskin_woodborn_13_extra_bigtree": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_13_Extra_BigTree.png",
+    "primalitemstructureskin_woodborn_14_extra_birchtree": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_14_Extra_BirchTree.png",
+    "primalitemstructureskin_woodborn_15_extra_oldtree": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_15_Extra_OldTree.png",
+    "primalitemstructureskin_woodborn_30_petdisplay_fairy": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_30_PetDisplay_Fairy.png",
+    "primalitemstructureskin_woodborn_31_petdisplay_birch": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_31_PetDisplay_Birch.png",
+    "primalitemstructureskin_woodborn_32_petdisplay_oldtree": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_32_PetDisplay_OldTree.png",
+    "_default": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_01_BigTree_Basic.png"
   }
 }

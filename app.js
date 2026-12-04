@@ -2804,6 +2804,9 @@
         'primalitemstructure_wafabox',
         'primalitemconsumable_shibainucompanionconversiontreat',
         'brachyura',
+        'primalitemstructureskin_woodborn_30_petdisplay_fairy',
+        'primalitemstructureskin_woodborn_31_petdisplay_birch',
+        'primalitemstructureskin_woodborn_32_petdisplay_oldtree',
       ]);
       const USAGE_TYPE_VALUES = new Set([
         '実用（機能あり）',

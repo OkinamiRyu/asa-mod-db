@@ -30,7 +30,7 @@ const CONFIG = {
     'Hatzegopteryx Kukulkan',
     'Wall\'n\'Floor Decor',
   ],
-  // 公開DBサイトに含めない管理者専用・非公開アセット（小文字照合）
+  // 公開DBサイトに含めない管理者専用・非公開・有料DLC専用アセット（小文字照合）
   HIDDEN_PUBLIC_ASSETS: [
     'primalitem_admintool',
     'primalitemstructure_wafabox',
@@ -38,6 +38,9 @@ const CONFIG = {
     'brachyura',
     'primalitemcostume_bonehatzeg',
     'primalitemcostume_ghosthatzeg',
+    'primalitemstructureskin_woodborn_30_petdisplay_fairy',
+    'primalitemstructureskin_woodborn_31_petdisplay_birch',
+    'primalitemstructureskin_woodborn_32_petdisplay_oldtree',
   ],
   // DBサイトに含めない管理用シート名（先頭が「_」または「下書き」のシートも自動除外されます）
   EXCLUDED_SHEETS: ['AIへの指示', '導入中mod一覧', '鯖ルール・設定', 'アイテム一覧', '情報源'],
