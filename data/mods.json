@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T12:50:35.000Z",
+  "updatedAt": "2026-12-04T13:24:48.000Z",
   "installedMods": [
     {
       "name": "Super Spyglass Plus",
@@ -231,6 +231,20 @@
       "curseForgeId": "1463025",
       "curseForgeUrl": "https://www.curseforge.com/ark-survival-ascended/mods/woodborntribes-structure-skin-woodelf-forest-fairy",
       "notes": "ゲーム内表示名は .uplugin の FriendlyName による（CurseForge名: WoodBorn Tribes : Structure Skin (Wood Elf & Fairy & Tree) (TTEyes)）。VersionName: 18149C4E42B68875A83F5CBAEDF696ED / PvEサーバー向け・実アセット（.utoc/.ucas）および CurseForge 公式ページより確認。全18アセット中、バニラ建築対応15種を公開対象とし、Lost Colony DLC専用PetDisplay 3種は公開DB非表示。\nCurseForge: https://www.curseforge.com/ark-survival-ascended/mods/woodborntribes-structure-skin-woodelf-forest-fairy\nフォルダ: 1463025_9417210"
+    },
+    {
+      "name": "TEKLightCatalogue",
+      "description": "TEKライトや装飾ボックス（小・中・大）の外観を多彩な天井灯・壁掛けライト・水中ライトへ変更できる無料の照明カスタムコスメティックMODです（CurseForge名：Luminous Catalogue - Lamps & Lights Cosmetics）。\n適用後のメニューから17種の照明モデルと明るさ4段階（Low〜VeryHigh）・サイズ・回転・光色ペイントを切り替えられ、設定のコピー＆ペースト（PC：Ctrl／Alt、コントローラー：RB・R1／LB・L1）にも対応しています。",
+      "curseForgeId": "1543452",
+      "curseForgeUrl": "https://www.curseforge.com/ark-survival-ascended/mods/luminous-catalogue",
+      "notes": "ゲーム内表示名は .uplugin の FriendlyName（TEKLightCatalogue）による（CurseForge名: Luminous Catalogue - Lamps & Lights Cosmetics）。VersionName: 8DCCC5BC4E70E75ACCC1B0AF4BE25605 / 作者: Fernandess（Fernandes & Dani） / 実アセット（.utoc/.ucas）および CurseForge 公式ページより確認。全3アセット中、実用スキン2種を公開対象とし、適用不可のチュートリアルダミー枠1種（CopyPaste）は公開DB非表示。\nCurseForge: https://www.curseforge.com/ark-survival-ascended/mods/luminous-catalogue\nフォルダ: 1543452_9416997"
+    },
+    {
+      "name": "Botanist Catalogue - Custom Cosmetics",
+      "description": "壁掛け看板・すり鉢とすりこぎ・収納ボックス（小）・装飾ボックス（小・中・大）などに貼って、草木・花・ツタ・サボテン・キノコ・幻想的に光る発光植物・舞い落ちる落ち葉／花びら／ホタル／雪エフェクトを飾れる無料の植物カスタムコスメティックMODです（CurseForge名：Botanist Catalogue - Plants & Trees Custom Cosmetics）。\n全4種のスキン枠それぞれで設置後のメニューから豊富なバリエーション・サイズ・回転・反転を切り替えられ、スプレーペイントでの着色にも対応しています。",
+      "curseForgeId": "1247925",
+      "curseForgeUrl": "https://www.curseforge.com/ark-survival-ascended/mods/botanist-catalogue",
+      "notes": "ゲーム内表示名は .uplugin の FriendlyName（Botanist Catalogue - Custom Cosmetics）による（CurseForge名: Botanist Catalogue - Plants & Trees Custom Cosmetics）。VersionName: F59A02C84B81BE92A19A0DABD38989C2 / 作者: Fernandess（Fernandes & Dani） / 公式・非公式サーバー承認済み・収録スキン4種 / 実アセット（.utoc/.ucas）および CurseForge 公式ページより確認。\nCurseForge: https://www.curseforge.com/ark-survival-ascended/mods/botanist-catalogue\nフォルダ: 1247925_9558097"
     }
   ],
   "serverRules": [
@@ -5584,6 +5598,142 @@
           "usageType": "見た目変更（スキン）",
           "applyTarget": "基本建築パーツ全般（土台・天井・柵・柱・手すり・屋根・屋根コーナー・トライアングル屋根・階段・傾斜壁・壁・ドア枠・ドア）",
           "applyMethod": "インベントリのカスタムコスメティックタブから建築物へ適用"
+        }
+      ]
+    },
+    {
+      "id": "TEKLightCatalogue",
+      "name": "TEKLightCatalogue",
+      "sheetType": "cosmetic",
+      "itemCount": 2,
+      "items": [
+        {
+          "index": 1,
+          "image": "",
+          "enName": "Luminous Catalogue",
+          "jaName": "ルミナス・カタログ照明スキン(Luminous Catalogue)",
+          "description": "天井灯・壁掛け灯など17種のデザインと、4段階の明るさ（Low［TEKライト標準］ / Medium / High / VeryHigh）を切り替えられる照明スキン。TEKライト（TEKエングラム要）のほか、バニラの装飾ボックス（小・中・大）にも貼って使えるため序盤から活用可能。",
+          "category": "装飾スキン",
+          "obtainMethod": "",
+          "dinoName": "",
+          "craftStation": "",
+          "toolUsed": "",
+          "harvestSource": "",
+          "materials": "",
+          "enOriginal": "This skin needs to be equipped on TEK Lights, Decor Boxes and Ceiling & Wall Lights from Steampunk Bob\n\nHolding 'E' on the structure allows to change variants through a highly exclusive menu. You can also scale and rotate the skin.\n\nThere is a light intensity menu as well, with the Low being the default TEK Light lighting.\n\nThe light is paintable on the 2nd slot of the Spray/Brush!",
+          "notes": "アセット: Content/BPs/PrimalItemStructureSkin_TEKLight.uasset",
+          "assetName": "PrimalItemStructureSkin_TEKLight",
+          "usageType": "見た目変更（スキン）",
+          "applyTarget": "TEKライト（TEKエングラム要）・装飾ボックス（小・中・大） ※内部的には有料DLCスチームパンク天井灯／壁掛け灯にも対応",
+          "applyMethod": "インベントリのカスタムコスメティックタブから対象設備へ適用。適用後、設備を長押し（Eキー ／ コントローラー：△ / Y 長押し）して専用メニューから照明モデル（天井灯・壁掛け灯17種）・明るさ4段階（Low〜VeryHigh）・サイズ・回転を切替可能。ペイントブラシ／スプレーの2番スロットで光色変更可。コピペ機能：スキン選択状態で照準を合わせ Ctrl（コントローラー：RB / R1）でコピー、別設備に向けて Alt（コントローラー：LB / L1）でペースト。"
+        },
+        {
+          "index": 2,
+          "image": "",
+          "enName": "Luminous Catalogue - Underwater",
+          "jaName": "ルミナス・カタログ水中照明スキン(Luminous Catalogue - Underwater)",
+          "description": "水中拠点でも発光する水中対応版の照明スキン。通常版と同様にメニューから照明モデル・明るさ4段階（Low〜VeryHigh）・サイズ・回転・光色（2番スロット）を変更可能。TEKライトに適用する場合は電源供給が必要（本体が点灯しなくてもスキンは発光）。",
+          "category": "装飾スキン",
+          "obtainMethod": "",
+          "dinoName": "",
+          "craftStation": "",
+          "toolUsed": "",
+          "harvestSource": "",
+          "materials": "",
+          "enOriginal": "This skin needs to be equipped on TEK Lights and Decor Boxes.\n\nThis skin works underwater, the TEK Light needs to be powered though (Even though it won't turn on)!\n\nHolding 'E' on the structure allows to change variants through a highly exclusive menu. You can also scale and rotate the skin.\n\nThere is a light intensity menu as well, with the Low being the default TEK Light lighting.\n\nThe light is paintable on the 2nd slot of the Spray/Brush!",
+          "notes": "アセット: Content/BPs/PrimalItemStructureSkin_Underwater.uasset",
+          "assetName": "PrimalItemStructureSkin_Underwater",
+          "usageType": "見た目変更（スキン）",
+          "applyTarget": "TEKライト（要電源・TEKエングラム要）・装飾ボックス（小・中・大）",
+          "applyMethod": "インベントリのカスタムコスメティックタブから対象設備へ適用。適用後、設備を長押し（Eキー ／ コントローラー：△ / Y 長押し）して専用メニューから照明モデル（天井灯・壁掛け灯17種）・明るさ4段階（Low〜VeryHigh）・サイズ・回転を切替可能。ペイントブラシ／スプレーの2番スロットで光色変更可。コピペ機能：スキン選択状態で照準を合わせ Ctrl（コントローラー：RB / R1）でコピー、別設備に向けて Alt（コントローラー：LB / L1）でペースト。"
+        }
+      ]
+    },
+    {
+      "id": "Botanist Catalogue - Custom Cosmetics",
+      "name": "Botanist Catalogue - Custom Cosmetics",
+      "sheetType": "cosmetic",
+      "itemCount": 4,
+      "items": [
+        {
+          "index": 1,
+          "image": "",
+          "enName": "Normal Vegetation",
+          "jaName": "通常植物スキン(Normal Vegetation)",
+          "description": "樹木（23種）・低木（13種）・花（20種）・サボテン（10種）・壁面ツタ（16種）・天井植物（10種）・横向きツタ（9種）など、多彩な通常植物を飾れるスキン。サイズ変更・回転・反転・ペイントに対応。",
+          "category": "装飾スキン",
+          "obtainMethod": "",
+          "dinoName": "",
+          "craftStation": "",
+          "toolUsed": "",
+          "harvestSource": "",
+          "materials": "",
+          "enOriginal": "This skin can go on different structures:\n\n- Wall Signs  \n- Mortar  & Pestle\n- Small Storage Box\n- B+ Spawner\n- Plant Pot \n- Decor Boxes \n\nHolding 'E' on the structure allows to change variants through a highly exclusive menu. You can also scale and rotate the skin.\n\nUse Spray Paint to paint them!",
+          "notes": "アセット: Content/Blueprints/PrimalItemStructureSkin_NormalVegetation.uasset",
+          "assetName": "PrimalItemStructureSkin_NormalVegetation",
+          "usageType": "見た目変更（スキン）",
+          "applyTarget": "壁掛け看板・すり鉢とすりこぎ・収納ボックス（小）・装飾ボックス（小・中・大） ※植木鉢・B+ Spawnerにも対応",
+          "applyMethod": "インベントリのカスタムコスメティックタブから対象設備へ適用。適用後、設備を長押し（Eキー ／ コントローラー：△ / Y 長押し）して専用メニューから植物・エフェクトの種類・サイズ・回転・反転を切替可能。スプレーペイントで色変更も可。"
+        },
+        {
+          "index": 2,
+          "image": "",
+          "enName": "Bioluminescent Vegetation",
+          "jaName": "発光植物スキン(Bioluminescent Vegetation)",
+          "description": "アベレーション風の幻想的に光る発光ツリー・発光ツタ・発光サボテンなどの発光植物（Bioluminescent）を飾れるスキン。暗い拠点や洞窟拠点の彩りに最適で、サイズ変更・回転・反転・ペイントに対応。",
+          "category": "装飾スキン",
+          "obtainMethod": "",
+          "dinoName": "",
+          "craftStation": "",
+          "toolUsed": "",
+          "harvestSource": "",
+          "materials": "",
+          "enOriginal": "This skin can go on different structures:\n\n- Wall Signs  \n- Mortar  & Pestle\n- Small Storage Box\n- B+ Spawner\n- Plant Pot \n- Decor Boxes \n\nHolding 'E' on the structure allows to change variants through a highly exclusive menu. You can also scale and rotate the skin.\n\nUse Spray Paint to paint them!",
+          "notes": "アセット: Content/Blueprints/PrimalItemStructureSkin_BioluminescentVegetation.uasset",
+          "assetName": "PrimalItemStructureSkin_BioluminescentVegetation",
+          "usageType": "見た目変更（スキン）",
+          "applyTarget": "壁掛け看板・すり鉢とすりこぎ・収納ボックス（小）・装飾ボックス（小・中・大） ※植木鉢・B+ Spawnerにも対応",
+          "applyMethod": "インベントリのカスタムコスメティックタブから対象設備へ適用。適用後、設備を長押し（Eキー ／ コントローラー：△ / Y 長押し）して専用メニューから植物・エフェクトの種類・サイズ・回転・反転を切替可能。スプレーペイントで色変更も可。"
+        },
+        {
+          "index": 3,
+          "image": "",
+          "enName": "Special Flora",
+          "jaName": "特殊植物・キノコスキン(Special Flora)",
+          "description": "通常キノコ（10種）・発光キノコ（10種）・変異植物（10種）・特殊植物／睡蓮や食虫植物等（12種）を飾れる特殊フローラ枠スキン。ファンタジー風や幻想的な庭づくりに最適。",
+          "category": "装飾スキン",
+          "obtainMethod": "",
+          "dinoName": "",
+          "craftStation": "",
+          "toolUsed": "",
+          "harvestSource": "",
+          "materials": "",
+          "enOriginal": "This skin can go on different structures:\n\n- Wall Signs  \n- Mortar  & Pestle\n- Small Storage Box\n- B+ Spawner\n- Plant Pot \n- Decor Boxes \n\nHolding 'E' on the structure allows to change variants through a highly exclusive menu. You can also scale and rotate the skin.\n\nUse Spray Paint to paint them!",
+          "notes": "アセット: Content/Blueprints/PrimalItemStructureSkin_SpecialFlora.uasset",
+          "assetName": "PrimalItemStructureSkin_SpecialFlora",
+          "usageType": "見た目変更（スキン）",
+          "applyTarget": "壁掛け看板・すり鉢とすりこぎ・収納ボックス（小）・装飾ボックス（小・中・大） ※植木鉢・B+ Spawnerにも対応",
+          "applyMethod": "インベントリのカスタムコスメティックタブから対象設備へ適用。適用後、設備を長押し（Eキー ／ コントローラー：△ / Y 長押し）して専用メニューから植物・エフェクトの種類・サイズ・回転・反転を切替可能。スプレーペイントで色変更も可。"
+        },
+        {
+          "index": 4,
+          "image": "",
+          "enName": "Falling Leaves",
+          "jaName": "舞い落ちる葉・エフェクトスキン(Falling Leaves)",
+          "description": "拠点に舞い落ちる落ち葉・花びら・ホタル（発光虫）・舞い落ちる雪などのパーティクル演出（20種）を追加できるエフェクト用スキン。木々や庭園装飾と組み合わせると雰囲気を演出できる。",
+          "category": "装飾スキン",
+          "obtainMethod": "",
+          "dinoName": "",
+          "craftStation": "",
+          "toolUsed": "",
+          "harvestSource": "",
+          "materials": "",
+          "enOriginal": "This skin can go on different structures:\n\n- Wall Signs  \n- Mortar  & Pestle\n- Small Storage Box\n- B+ Spawner\n- Plant Pot \n- Decor Boxes \n\nHolding 'E' on the structure allows to change variants through a highly exclusive menu. You can also scale and rotate the skin.\n\nUse Spray Paint to paint them!",
+          "notes": "アセット: Content/Blueprints/PrimalItemStructureSkin_FallingLeaves.uasset",
+          "assetName": "PrimalItemStructureSkin_FallingLeaves",
+          "usageType": "見た目変更（スキン）",
+          "applyTarget": "壁掛け看板・すり鉢とすりこぎ・収納ボックス（小）・装飾ボックス（小・中・大） ※植木鉢・B+ Spawnerにも対応",
+          "applyMethod": "インベントリのカスタムコスメティックタブから対象設備へ適用。適用後、設備を長押し（Eキー ／ コントローラー：△ / Y 長押し）して専用メニューから植物・エフェクトの種類・サイズ・回転・反転を切替可能。スプレーペイントで色変更も可。"
         }
       ]
     }

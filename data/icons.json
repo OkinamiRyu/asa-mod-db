@@ -1662,5 +1662,18 @@
     "primalitemstructureskin_woodborn_31_petdisplay_birch": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_31_PetDisplay_Birch.png",
     "primalitemstructureskin_woodborn_32_petdisplay_oldtree": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_32_PetDisplay_OldTree.png",
     "_default": "icons/WoodBornTribes Structure Skin (WoodElf, Forest Fairy)/PrimalItemStructureSkin_WoodBorn_01_BigTree_Basic.png"
+  },
+  "TEKLightCatalogue": {
+    "primalitemstructureskin_teklight": "icons/TEKLightCatalogue/PrimalItemStructureSkin_TEKLight.png",
+    "primalitemstructureskin_underwater": "icons/TEKLightCatalogue/PrimalItemStructureSkin_Underwater.png",
+    "primalitemstructureskin_copypaste": "icons/TEKLightCatalogue/PrimalItemStructureSkin_CopyPaste.png",
+    "_default": "icons/TEKLightCatalogue/PrimalItemStructureSkin_TEKLight.png"
+  },
+  "Botanist Catalogue - Custom Cosmetics": {
+    "primalitemstructureskin_normalvegetation": "icons/Botanist Catalogue - Custom Cosmetics/PrimalItemStructureSkin_NormalVegetation.png",
+    "primalitemstructureskin_bioluminescentvegetation": "icons/Botanist Catalogue - Custom Cosmetics/PrimalItemStructureSkin_BioluminescentVegetation.png",
+    "primalitemstructureskin_specialflora": "icons/Botanist Catalogue - Custom Cosmetics/PrimalItemStructureSkin_SpecialFlora.png",
+    "primalitemstructureskin_fallingleaves": "icons/Botanist Catalogue - Custom Cosmetics/PrimalItemStructureSkin_FallingLeaves.png",
+    "_default": "icons/Botanist Catalogue - Custom Cosmetics/PrimalItemStructureSkin_NormalVegetation.png"
   }
 }
