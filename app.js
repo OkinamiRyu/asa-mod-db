@@ -1529,6 +1529,147 @@
     return `${base}${tag}`;
   }
 
+  function buildTamingSteps(item) {
+    const tm = String(item.tamingMethod || '').trim();
+    if (!tm || /^テイム不可|^採取|^交配/.test(tm)) return null;
+
+    const shortName = (item.jaName || item.enName || '').replace(/[（(][^）)]*[）)]/g, '').trim() || 'この生物';
+    const lines = tm.split(/\r?\n/);
+    const firstLine = lines[0] || '';
+    const bolaLine = lines.find((l) => l.includes('【ボーラ】')) || '';
+    const bolaHead = bolaLine.split('※')[0];
+    const landBolaValid = /ボーラ有効/.test(bolaHead) && !/使用不可|無効|不可/.test(bolaHead);
+    const trappingNetValid = /Trapping Net/.test(tm);
+    const lvMatch = tm.match(/プレイヤーLv(\d+)以上必要/);
+    const lvNote = lvMatch ? `（プレイヤーLv${lvMatch[1]}以上必要）` : '';
+
+    let steps = [];
+    let note = '';
+
+    if (/拾い上げテイム/.test(firstLine)) {
+      steps = [
+        `水中で野生の${shortName}に近づく（餌・麻酔不要）。`,
+        'インタラクト長押しメニューから「Grab Bubblefish」で拾い上げる。',
+        '拾い上げた時点で即座にテイム完了。',
+      ];
+    } else if (/ミニゲーム式の手渡しテイム/.test(firstLine)) {
+      steps = [
+        '専用エサ「プライマルスロップ(Primal Slop)」をショートバー右端（0キー／コントローラー：十字キー割当）に入れて手渡す。',
+        '仰向けに寝たら近づいてお腹をなでる（Eキー）／二本足で威嚇したらすぐ伏せる（Xキー）を繰り返す。',
+        'テイムゲージが100%に到達するとテイム完了。',
+      ];
+      note = '※ボーラで拘束中はミニゲームおよび手渡しテイムができないため、テイム時は使用しないでください。';
+    } else if (/ランダム要求式の手渡しテイム/.test(firstLine)) {
+      steps = [
+        `4種の肉（羊肉・霜降り肉・生肉・腐った肉）を用意して近づく${lvNote}。`,
+        '頭上に表示された要求エサをショートバー右端（0キー／コントローラー：十字キー割当）に入れて手渡す。',
+        'テイムゲージが100%に到達するとテイム完了。',
+      ];
+      note = '※ボーラで拘束中は手渡しテイムができないため、テイム時は使用しないでください。';
+    } else if (/信頼度（Trust）/.test(firstLine)) {
+      steps = [
+        '攻撃せずに群れの周囲を一緒に泳いで信頼度（Trust）を30%以上まで高める。',
+        '信頼度が溜まった状態でショートバー右端（0キー／コントローラー：十字キー割当）の餌を手渡す。',
+        '信頼度を維持しながら手渡しを繰り返し、テイムゲージが100%に到達するとテイム完了。',
+      ];
+    } else if (/死んだ魚の手渡しテイム/.test(firstLine)) {
+      steps = [
+        `${shortName}の周囲の安全を確保する（安全に手渡しできる場所へ誘導・移動）。`,
+        '倒した魚の死体を掴んで持ち、近づいて手渡す（大きな魚やサーモンほど効率が高い）。',
+        'テイムゲージが100%に到達するとテイム完了。',
+      ];
+      note = '※ボーラで拘束中は手渡しテイムができないため、テイム時は使用しないでください。';
+    } else if (/手渡しテイムまたは昏睡テイム/.test(firstLine)) {
+      steps = [
+        'ショートバー右端（0キー／コントローラー：十字キー割当）に餌を入れて近づき手渡す（または麻酔矢等で昏睡させてインベントリに餌を入れる）。',
+        'テイムゲージが100%に到達するとテイム完了。',
+      ];
+    } else if (/手渡しテイム/.test(firstLine)) {
+      if (/ギリースーツ.*しゃがみ|ギリー着用＋しゃがみ/.test(tm)) {
+        steps = [
+          `ギリースーツを着用し、しゃがみ状態で気づかれないように近づく${lvNote}。`,
+          'ショートバー右端（0キー／コントローラー：十字キー割当）にセットした餌を手渡す。',
+          'テイムゲージが100%に到達するとテイム完了。',
+        ];
+      } else if (/ギリー|サメよけペースト/.test(firstLine)) {
+        steps = [
+          `ギリースーツやサメよけペースト等を活用し、敵対されないよう慎重に近づく${lvNote}。`,
+          'ショートバー右端（0キー／コントローラー：十字キー割当）にセットした餌を手渡す。',
+          'テイムゲージが100%に到達するとテイム完了。',
+        ];
+      } else if (/しゃがみ接近/.test(firstLine)) {
+        steps = [
+          `逃げられないようしゃがみ状態でゆっくり近づく${lvNote}。`,
+          'ショートバー右端（0キー／コントローラー：十字キー割当）にセットした餌を手渡す。',
+          'テイムゲージが100%に到達するとテイム完了。',
+        ];
+      } else {
+        steps = [
+          `ショートバー右端（0キー／コントローラー：十字キー割当）に餌をセットして近づく${lvNote}。`,
+          '近づいて餌を手渡す。',
+          'テイムゲージが100%に到達するとテイム完了。',
+        ];
+      }
+      if (landBolaValid) {
+        note = '※ボーラで拘束中は手渡しテイムができないため、テイム時はボーラを使用しないでください。';
+      }
+    } else if (/昏睡テイム/.test(firstLine)) {
+      const isWater = /ハープーン/.test(firstLine);
+      const isLowHp = /棍棒|HPが非常に低い/.test(firstLine);
+      const isFuelTame = /テルミット/.test(firstLine);
+      if (landBolaValid) {
+        steps.push(`${shortName}をボーラで拘束する。`);
+      }
+      if (isWater) {
+        steps.push(
+          trappingNetValid
+            ? '麻酔矢やハープーン麻酔矢で昏睡させる（水中用ボーラ「Trapping Net」で足止め可）。'
+            : '麻酔矢やハープーン麻酔矢で昏睡させる。'
+        );
+      } else if (isLowHp) {
+        steps.push('棍棒・麻酔矢・麻酔弾などで慎重に昏睡させる。');
+      } else {
+        steps.push('クロスボウと麻酔矢（または麻酔弾）で昏睡させる。');
+      }
+      steps.push(
+        isFuelTame
+          ? `${shortName}のインベントリにテルミット・ガソリン・発火粉を入れる（※肉・キブルは不可）。`
+          : `${shortName}のインベントリに餌を入れる。`
+      );
+      steps.push('テイムゲージが100%に到達するとテイム完了。');
+    } else {
+      return null;
+    }
+
+    return {
+      title: `${shortName}のテイム手順`,
+      steps,
+      note,
+    };
+  }
+
+  function renderTamingMethodHtml(item) {
+    const rawHtml = `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(item.tamingMethod))}</div>`;
+    const plan = buildTamingSteps(item);
+    if (!plan) return rawHtml;
+
+    const stepsHtml = plan.steps
+      .map(
+        (step, idx) => `
+          <li class="taming-step-item">
+            <span class="taming-step-num" aria-hidden="true">${idx + 1}</span>
+            <span class="taming-step-text">${escapeHtml(step)}</span>
+          </li>`
+      )
+      .join('');
+
+    const noteHtml = plan.note
+      ? `<div class="taming-steps-note">${escapeHtml(plan.note)}</div>`
+      : '';
+
+    return `<div class="taming-steps-card"><div class="taming-steps-header">${escapeHtml(plan.title)}</div><ol class="taming-steps-list">${stepsHtml}</ol>${noteHtml}</div>${rawHtml}`;
+  }
+
   function buildDetailBodyHtml(item) {
     // [label, value, isFullWidth, enableRefLinks]
     const fields = [
@@ -1541,7 +1682,7 @@
       ['恐竜名', item.dinoName, false, true],
       ['必要素材', item.materials, true, true],
       // 生物系
-      ['テイム方法', item.tamingMethod, false, false],
+      ['テイム方法', item.tamingMethod, true, false],
       ['大好きなエサ', item.favoriteFood, false, true],
       ['必要数の目安', item.foodAmount, true, false],
       ['生息地・スポーン', item.habitat, false, false],
@@ -1584,7 +1725,12 @@
     if (fields.length) {
       bodyHtml += `<div class="detail-grid">${fields
         .map(([label, val, full, linkable]) => {
-          const valHtml = linkable ? renderReferenceChipsHtml(val, item) : escapeHtml(formatSentenceBreaks(val));
+          const valHtml =
+            label === 'テイム方法'
+              ? renderTamingMethodHtml(item)
+              : linkable
+              ? renderReferenceChipsHtml(val, item)
+              : escapeHtml(formatSentenceBreaks(val));
           return `
           <div class="detail-field ${full ? 'detail-field-full' : ''}">
             <div class="detail-label">${escapeHtml(label)}</div>
