@@ -1881,8 +1881,11 @@
     return out;
   }
 
-  function renderDetailDescHtml(descText) {
-    const raw = formatSentenceBreaks(descText || '');
+  function renderTextWithParenNoteHtml(rawText, opts = {}) {
+    const lineClass = opts.lineClass || 'detail-desc-line';
+    const noteClass = opts.noteClass || 'detail-desc-note';
+    const formatPad = Boolean(opts.formatPad);
+    const raw = formatSentenceBreaks(rawText || '');
     if (!raw) return '';
     const jpCharRe = /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/;
     const rows = [];
@@ -1937,12 +1940,151 @@
 
     const bodyHtml = rows
       .map((r) => {
-        const cls = r.isNote ? 'detail-desc-note' : 'detail-desc-line';
-        return `<div class="${cls}">${formatPadButtonsHtml(escapeHtml(r.text))}</div>`;
+        const cls = r.isNote ? noteClass : lineClass;
+        const inner = formatPad ? formatPadButtonsHtml(escapeHtml(r.text)) : escapeHtml(r.text);
+        return `<div class="${cls}">${inner}</div>`;
       })
       .join('');
-    const hasPad = bodyHtml.includes('data-pad-type="ps"');
-    return hasPad ? `${buildPadLegendHtml()}${bodyHtml}` : bodyHtml;
+    if (formatPad && bodyHtml.includes('data-pad-type="ps"')) {
+      return `${buildPadLegendHtml()}${bodyHtml}`;
+    }
+    return bodyHtml;
+  }
+
+  function renderDetailDescHtml(descText) {
+    return renderTextWithParenNoteHtml(descText, {
+      lineClass: 'detail-desc-line',
+      noteClass: 'detail-desc-note',
+      formatPad: true,
+    });
+  }
+
+  function renderHabitatHtml(habitatText) {
+    return renderTextWithParenNoteHtml(habitatText, {
+      lineClass: 'detail-sub-line',
+      noteClass: 'detail-sub-note',
+      formatPad: false,
+    });
+  }
+
+  const STRUCTURE_SKIN_TIER_MODS = new Set([
+    'Modern Structure Skin Compendium',
+    'DaniTech Concrete Style Structure Skin',
+    'Scifitest',
+    'WoodBornTribes : Structure Skin (WoodElf, Forest Fairy)',
+  ]);
+
+  function splitRespectingParensWithNakaguro(text) {
+    const out = [];
+    let buf = '';
+    let depth = 0;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '(' || ch === '（') {
+        depth++;
+        buf += ch;
+      } else if (ch === ')' || ch === '）') {
+        depth = Math.max(0, depth - 1);
+        buf += ch;
+      } else if (depth === 0 && (ch === '・' || ch === '、' || ch === ',' || ch === '\n' || ch === '／' || ch === '/')) {
+        if (buf.trim()) out.push(buf.trim());
+        buf = '';
+      } else {
+        buf += ch;
+      }
+    }
+    if (buf.trim()) out.push(buf.trim());
+    return out;
+  }
+
+  function parseApplyTargetData(rawText) {
+    const src = String(rawText || '').trim();
+    if (!src) return { parts: [], note: '', leadLabel: '' };
+
+    // Extract trailing ※ note if present
+    let main = src;
+    let note = '';
+    const noteIdx = main.indexOf('※');
+    if (noteIdx >= 0) {
+      note = main.slice(noteIdx).trim();
+      main = main.slice(0, noteIdx).trim();
+    }
+
+    // If wrapped like "バニラ建築パーツ全般（土台・天井・...）" where the first '(' closes at the very end, unwrap inner list
+    let leadLabel = '';
+    const openPos = main.search(/[（(]/);
+    if (openPos > 0 && (main.endsWith('）') || main.endsWith(')'))) {
+      const openCh = main[openPos];
+      const closeCh = openCh === '（' ? '）' : ')';
+      let depth = 0;
+      let matchingClose = -1;
+      for (let i = openPos; i < main.length; i++) {
+        if (main[i] === openCh) depth++;
+        else if (main[i] === closeCh) {
+          depth--;
+          if (depth === 0) {
+            matchingClose = i;
+            break;
+          }
+        }
+      }
+      if (matchingClose === main.length - 1) {
+        const inner = main.slice(openPos + 1, -1).trim();
+        if (inner.includes('・') && !/^(?:小|中|大|通常|正方形)/.test(inner)) {
+          leadLabel = main.slice(0, openPos).trim();
+          main = inner;
+        }
+      }
+    }
+
+    // Check if the entire main text is a known single-phrase vanilla target (e.g. "床・土台", "柱・梁", "家具・装飾", "屋根・スロープのみ")
+    const van = (state.icons && state.icons._vanilla) || {};
+    const mainLow = main.normalize('NFKC').toLowerCase();
+    const parts = van[mainLow] ? [main] : splitRespectingParensWithNakaguro(main);
+    return { parts, note, leadLabel };
+  }
+
+  function renderApplyTargetHtml(rawText, item) {
+    const { parts, note, leadLabel } = parseApplyTargetData(rawText);
+    if (parts.length === 0) return '-';
+
+    const showTierBar =
+      STRUCTURE_SKIN_TIER_MODS.has(item._modName || '') &&
+      !(parts.length === 1 && parts[0] === '家具・装飾');
+
+    let html = '';
+    if (showTierBar) {
+      html +=
+        '<div class="apply-target-tier-note">' +
+        '<span class="apply-target-tier-main">対応材質：わら / 木 / アドベ / 石 / 金属 / TEK</span>' +
+        '<span class="apply-target-tier-sub">※アイコンは代表例です</span>' +
+        '</div>';
+    }
+    if (leadLabel) {
+      html += `<div class="apply-target-lead">${escapeHtml(leadLabel)}</div>`;
+    }
+
+    const cardsHtml = parts
+      .map((part) => {
+        const iconUrl = resolveMaterialIcon(part, item._modId, item._globalIndex);
+        const wikiSearch = part.replace(/[（(][^）)]*[）)]/g, '').trim() || part;
+        const wikiUrl = sanitizeExternalUrl(buildWikiSearchUrl(wikiSearch));
+        const iconHtml = iconUrl
+          ? `<span class="apply-target-icon"><img src="${escapeHtml(iconUrl)}" alt="" loading="lazy" /></span>`
+          : '<span class="apply-target-icon apply-target-icon--empty" aria-hidden="true">🧩</span>';
+        const inner = `${iconHtml}<span class="apply-target-name">${escapeHtml(part)}</span>`;
+        if (wikiUrl) {
+          return `<a class="apply-target-chip" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(part)} をARK日本語Wikiで検索">${inner}<span class="apply-target-ext" aria-hidden="true">↗</span></a>`;
+        }
+        return `<span class="apply-target-chip">${inner}</span>`;
+      })
+      .join('');
+
+    html += `<div class="apply-target-grid">${cardsHtml}</div>`;
+    if (note) {
+      html += `<div class="detail-sub-note">${escapeHtml(formatSentenceBreaks(note))}</div>`;
+    }
+    return html;
   }
 
   function renderTamingMethodHtml(item) {
@@ -2239,6 +2381,10 @@
     const isStandaloneSaddle = item.category === 'サドル';
     const matchedCreatureSaddles = !isStandaloneSaddle ? findSaddlesForCreature(item) : [];
     const tamingMeta = parseCreatureTamingMeta(item);
+    const applyTargetPartsCount = item.applyTarget ? parseApplyTargetData(item.applyTarget).parts.length : 0;
+    const isApplyTargetWide =
+      applyTargetPartsCount >= 3 ||
+      (Boolean(item.applyTarget) && STRUCTURE_SKIN_TIER_MODS.has(item._modName || ''));
 
     // [label, value, isFullWidth, enableRefLinks]
     const fields = [
@@ -2258,7 +2404,7 @@
       ['生息地・スポーン', item.habitat, false, false],
       ['サドル・騎乗', item.saddleRide, matchedCreatureSaddles.length > 0, true],
       // コスメティック系
-      ['適用対象', item.applyTarget, false, true],
+      ['適用対象', item.applyTarget, isApplyTargetWide, false],
       ['適用方法', item.applyMethod, false, false],
     ].filter(([, val]) => Boolean(val));
 
@@ -2321,6 +2467,10 @@
             valHtml = renderTamingMethodHtml(item);
           } else if (label === '野生の性格') {
             valHtml = renderTemperamentFieldHtml(val);
+          } else if (label === '生息地・スポーン') {
+            valHtml = renderHabitatHtml(val);
+          } else if (label === '適用対象') {
+            valHtml = renderApplyTargetHtml(val, item);
           } else if (label === '必要素材') {
             valHtml = renderMaterialListHtml(val, item);
           } else if (label === 'サドル・騎乗' && matchedCreatureSaddles.length > 0) {
