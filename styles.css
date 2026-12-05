@@ -2109,7 +2109,22 @@ h3 {
   padding: 11px 13px;
   font-size: 0.9rem;
   color: var(--text);
-  white-space: pre-line;
+  white-space: normal;
+}
+
+.detail-desc-line {
+  line-height: 1.62;
+}
+
+.detail-desc-line + .detail-desc-line {
+  margin-top: 4px;
+}
+
+.detail-desc-note {
+  margin-top: 4px;
+  font-size: 0.83rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
 }
 
 .detail-grid {

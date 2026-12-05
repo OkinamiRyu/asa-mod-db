@@ -1881,6 +1881,70 @@
     return out;
   }
 
+  function renderDetailDescHtml(descText) {
+    const raw = formatSentenceBreaks(descText || '');
+    if (!raw) return '';
+    const jpCharRe = /[\u3040-\u309F\u30A0-\u30FF\u4E00-\u9FFF]/;
+    const rows = [];
+
+    for (const rawLine of raw.split('\n')) {
+      const line = rawLine.trim();
+      if (!line) continue;
+
+      let work = line;
+      let hasTrailingPeriod = false;
+      if (work.endsWith('。')) {
+        hasTrailingPeriod = true;
+        work = work.slice(0, -1).trimEnd();
+      }
+
+      let splitDone = false;
+      if (work.endsWith('）') || work.endsWith(')')) {
+        const closeCh = work[work.length - 1];
+        const openCh = closeCh === '）' ? '（' : '(';
+        let depth = 0;
+        let openIdx = -1;
+        for (let i = work.length - 1; i >= 0; i--) {
+          if (work[i] === closeCh) depth++;
+          else if (work[i] === openCh) {
+            depth--;
+            if (depth === 0) {
+              openIdx = i;
+              break;
+            }
+          }
+        }
+        if (openIdx > 0) {
+          const before = work.slice(0, openIdx).trimEnd();
+          const parenPart = work.slice(openIdx);
+          const inner = parenPart.slice(1, -1);
+          if (before && jpCharRe.test(inner)) {
+            const firstLine = hasTrailingPeriod && !before.endsWith('。') ? `${before}。` : before;
+            rows.push({ isNote: false, text: firstLine });
+            rows.push({ isNote: true, text: parenPart });
+            splitDone = true;
+          }
+        }
+      }
+
+      if (!splitDone) {
+        const isWholeNote =
+          (line.startsWith('（') && line.endsWith('）')) ||
+          (line.startsWith('(') && line.endsWith(')'));
+        rows.push({ isNote: isWholeNote, text: line });
+      }
+    }
+
+    const bodyHtml = rows
+      .map((r) => {
+        const cls = r.isNote ? 'detail-desc-note' : 'detail-desc-line';
+        return `<div class="${cls}">${formatPadButtonsHtml(escapeHtml(r.text))}</div>`;
+      })
+      .join('');
+    const hasPad = bodyHtml.includes('data-pad-type="ps"');
+    return hasPad ? `${buildPadLegendHtml()}${bodyHtml}` : bodyHtml;
+  }
+
   function renderTamingMethodHtml(item) {
     const rawText = (item.tamingMethod || '').trim();
     const isCreature = (item._itemType || item._sheetType) === 'creature';
@@ -2244,7 +2308,7 @@
         </details>`;
     }
     if (item.description) {
-      bodyHtml += `<div class="detail-desc-box">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(item.description)), { withLegend: true })}</div>`;
+      bodyHtml += `<div class="detail-desc-box">${renderDetailDescHtml(item.description)}</div>`;
     }
     if (isStandaloneSaddle) {
       bodyHtml += renderSaddleWikiCardHtml(item, { showSubLink: false });
