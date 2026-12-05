@@ -20,7 +20,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261205-13" />
+  <link rel="stylesheet" href="styles.css?v=20261205-14" />
 </head>
 <body>
   <header class="site-header">
@@ -49,20 +49,21 @@
     <!-- 初心者向け使い方ガイド（折りたたみ可） -->
     <!-- トップ（ポータル）ビュー -->
     <section id="homeSection" class="view-section" aria-label="トップ・スタートガイド">
-      <!-- ウェルカム アイキャッチ帯 -->
-      <div class="home-hero-banner">
-        <div class="home-hero-left">
-          <div class="home-hero-emblem" aria-hidden="true">
-            <img src="assets/asa-logo.png" alt="" class="home-hero-logo" />
+      <!-- 公式キーアート ＆ 公式ロゴ ヒーローバナー -->
+      <div class="home-hero">
+        <div class="home-hero-inner">
+          <div class="home-hero-left">
+            <img src="assets/asa-official-logo.png" alt="ARK 公式ロゴ" class="home-hero-official-logo" />
+            <div class="home-hero-copy">
+              <p class="home-hero-eyebrow">ARK: Survival Ascended</p>
+              <h2 class="home-hero-title">導入MOD 日本語図鑑 ＆ 初参加スタートガイド</h2>
+              <p class="home-hero-desc">起動前の必須設定から導入MODの日本語検索・テイム手順・便利技・Q&amp;Aまでひとまとめ。</p>
+            </div>
           </div>
-          <div class="home-hero-copy">
-            <h2 class="home-hero-title">ASA_MOD_データベース ポータル</h2>
-            <p class="home-hero-desc">起動前の必須設定から導入MODの日本語図鑑・便利技・Q&amp;Aまで、この1ページからすぐ辿れます。</p>
+          <div class="home-hero-meta">
+            <span id="homeHeroStats" class="home-hero-stat">読み込み中…</span>
+            <span id="homeHeroUpdated" class="home-hero-updated"></span>
           </div>
-        </div>
-        <div class="home-hero-meta">
-          <span id="homeHeroStats" class="home-hero-stat">読み込み中…</span>
-          <span id="homeHeroUpdated" class="home-hero-updated"></span>
         </div>
       </div>
 
@@ -306,7 +307,26 @@
         </div>
       </div>
 
-      <!-- ブロック④：このDBサイトの使い方・見方（旧 #beginnerGuide を移設） -->
+      <!-- ブロック④：配信サムネイル・ロゴ素材（ARK公式プレスキット）案内カード -->
+      <div class="home-presskit-card">
+        <div class="home-presskit-left">
+          <div class="home-presskit-preview" aria-hidden="true">
+            <img src="assets/asa-official-logo.png" alt="" loading="lazy" />
+          </div>
+          <div class="home-presskit-body">
+            <h2 class="home-presskit-title">🎨 配信サムネイル・待機画面用のARK公式ロゴ・画像素材</h2>
+            <p class="home-presskit-desc">配信サムネイルや告知画像には、公式が公開しているプレスキット（透過ロゴ・キーアート・高画質スクリーンショット等）をダウンロードして利用できます。</p>
+          </div>
+        </div>
+        <a
+          href="https://drive.google.com/drive/folders/1M5qxArhAqPXXl1DmiR5qdvKG-ncRNQ_k"
+          class="btn btn-primary home-presskit-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+        >公式プレスキット（Googleドライブ）を開く ↗</a>
+      </div>
+
+      <!-- ブロック⑤：このDBサイトの使い方・見方（旧 #beginnerGuide を移設） -->
       <details class="guide-card" id="beginnerGuide" open>
         <summary class="guide-summary">
           <span>💡 はじめての方へ：このサイトの使い方・見方</span>
@@ -1680,6 +1700,24 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <p class="faq-guide-note">※建築スキンや収納スキンも同じ「カスタム装飾品」一覧から、設置済みの建材や収納箱に適用できます。</p>
             </div>
           </details>
+
+          <details class="faq-item" id="faq-official-logo">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">配信のサムネイルなどに使えるARKの公式ロゴや画像はありますか？</span>
+            </summary>
+            <div class="faq-answer">
+              <p>はい、ARK公式が公開しているプレスキット（Googleドライブ）から、透過済みの公式ロゴ（Logo）・キーアート（Key Art）・スクリーンショット（Screenshots）などをダウンロードして利用できます。</p>
+              <p class="faq-link-row">
+                <a
+                  href="https://drive.google.com/drive/folders/1M5qxArhAqPXXl1DmiR5qdvKG-ncRNQ_k"
+                  class="faq-inline-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >🎨 公式プレスキット（Googleドライブ）を開く ↗</a>
+              </p>
+            </div>
+          </details>
         </div>
 
         <!-- カテゴリ②：音・画面・トラブル解決 -->
@@ -1909,9 +1947,10 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     <div class="container footer-inner">
       <span>ASA_MOD_データベース</span>
       <span>キーボードの <kbd>/</kbd> キーで検索欄にすぐ移動できます</span>
+      <span class="footer-credit">ARK: Survival Ascended official logos &amp; artwork © Studio Wildcard.</span>
     </div>
   </footer>
 
-  <script src="app.js?v=20261205-13"></script>
+  <script src="app.js?v=20261205-14"></script>
 </body>
 </html>
