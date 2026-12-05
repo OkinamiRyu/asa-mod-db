@@ -20,7 +20,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261205-14" />
+  <link rel="stylesheet" href="styles.css?v=20261206-3" />
 </head>
 <body>
   <header class="site-header">
@@ -79,27 +79,15 @@
           <div class="home-step-card home-step-card--1">
             <div class="home-step-head">
               <span class="home-step-num">STEP 1</span>
-              <span class="home-step-badge home-step-badge--amber">起動前に実施</span>
+              <span class="home-step-badge home-step-badge--amber">事前確認</span>
             </div>
-            <h3 class="home-step-title">ゲーム起動前（ARKを閉じた状態で確認！）</h3>
+            <h3 class="home-step-title">参加・起動前の確認</h3>
             <ul class="home-step-links">
               <li>
-                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-engine-ini">
-                  <span class="home-step-thumb home-step-thumb--img" aria-hidden="true">
-                    <img src="icons/guide_steam_local_files.png" alt="" loading="lazy" />
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</span>
-                    <span class="home-step-btn-desc">※起動中だと上書きされるため必ず起動前に設定</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-mod-dl">
+                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-dlc,faq-mod-dl">
                   <span class="home-step-thumb home-step-thumb--amber" aria-hidden="true">🌐</span>
                   <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">有料DLC・MODの事前ダウンロードは不要</span>
+                    <span class="home-step-btn-title">有料DLC・MODの購入およびダウンロードは不要</span>
                     <span class="home-step-btn-desc">本体のみで参加OK・接続時に自動DL</span>
                   </span>
                   <span class="home-step-chevron" aria-hidden="true">›</span>
@@ -156,6 +144,18 @@
                   <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
               </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-engine-ini">
+                  <span class="home-step-thumb home-step-thumb--img" aria-hidden="true">
+                    <img src="icons/guide_steam_local_files.png" alt="" loading="lazy" />
+                  </span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</span>
+                    <span class="home-step-btn-desc">※初回起動後、一度ARKを閉じた状態で設定</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
+                </button>
+              </li>
             </ul>
           </div>
 
@@ -168,22 +168,28 @@
             <h3 class="home-step-title">キャラ作成〜ワールド参加直後</h3>
             <ul class="home-step-links">
               <li>
-                <div class="home-step-split">
-                  <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-char-skin">
-                    <span class="home-step-thumb home-step-thumb--img" aria-hidden="true">
-                      <img src="icons/guide_char_create_skin.png" alt="" loading="lazy" />
-                    </span>
-                    <span class="home-step-btn-body">
-                      <span class="home-step-btn-title">着ぐるみ・MODスキンの着方（作成時／参加後）</span>
-                      <span class="home-step-btn-desc">画像＆ループアニメで手順を確認</span>
-                    </span>
-                    <span class="home-step-chevron" aria-hidden="true">›</span>
-                  </button>
-                  <div class="home-step-sublinks">
-                    <button type="button" class="home-sub-chip" data-jump-tab="FAQ" data-jump-target="faq-char-skin">作成時の着方 →</button>
-                    <button type="button" class="home-sub-chip" data-jump-tab="FAQ" data-jump-target="faq-ingame-skin">参加後の変更・着脱 →</button>
-                  </div>
-                </div>
+                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-char-skin">
+                  <span class="home-step-thumb home-step-thumb--img" aria-hidden="true">
+                    <img src="icons/guide_char_create_skin.png" alt="" loading="lazy" />
+                  </span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">着ぐるみ・MODスキンの着方（キャラ作成時）</span>
+                    <span class="home-step-btn-desc">「装飾品」タブから選んでスタート</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-ingame-skin">
+                  <span class="home-step-thumb home-step-thumb--img" aria-hidden="true">
+                    <img src="icons/guide_ingame_skin.png" alt="" loading="lazy" />
+                  </span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">着ぐるみ・MODスキンの変更・着脱（作成後）</span>
+                    <span class="home-step-btn-desc">参加後にインベントリからいつでも着替えOK</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
+                </button>
               </li>
               <li>
                 <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-lilys-auto">
@@ -245,14 +251,17 @@
         <div id="homeUserBar" class="home-user-bar hidden" aria-label="ピン留め・最近見たアイテム"></div>
       </div>
 
-      <!-- ブロック②-B：注目の追加生物・便利アイテム ピックアップ（6枚ミニ図鑑） -->
+      <!-- ブロック②-B：注目の追加生物・便利アイテム ピックアップ（ランダム6枚ミニ図鑑） -->
       <div id="homeFeaturedSection" class="home-block hidden">
         <div class="home-block-head home-block-head--row">
           <div>
             <h2 class="home-block-title">🐾 注目の追加生物・便利アイテム ピックアップ</h2>
-            <p class="home-block-sub">初めての方に人気の追加生物・便利ツール・着ぐるみスキン（クリックで詳細・テイム手順・レシピをすぐ確認できます）。</p>
+            <p class="home-block-sub">導入MODの生物・便利ツール・スキンから毎回ランダムで6件を表示しています（クリックで詳細・テイム手順・レシピを確認できます）。</p>
           </div>
-          <button type="button" class="home-toc-open-btn" data-jump-tab="ALL">全アイテム一覧へ →</button>
+          <div class="home-featured-actions">
+            <button type="button" id="shuffleFeaturedBtn" class="home-toc-open-btn">🎲 別の6件を見る</button>
+            <button type="button" class="home-toc-open-btn" data-jump-tab="ALL">全アイテム一覧へ →</button>
+          </div>
         </div>
         <div id="homeFeaturedGrid" class="home-featured-grid"></div>
       </div>
@@ -497,23 +506,6 @@
         </nav>
 
         <!-- 参考動画バナー（将来サーバー独自の紹介動画へ差し替える場合はここのURL・タイトル・チャンネル名を変更） -->
-        <div class="tips-video-banner" role="note" aria-label="参考動画の案内">
-          <div class="tips-video-banner-body">
-            <div class="tips-video-banner-title">
-              <span class="tips-video-badge">🎬 参考動画</span>
-              <strong>【ASAゆっくり解説】ASA買ったらまず設定する項目まとめ！</strong>
-              <span class="tips-video-channel">（寝落ち 氏）</span>
-            </div>
-            <p class="tips-video-banner-desc">各設定・コマンド横の <strong>▶ 時間</strong> を押すと、YouTube動画の該当箇所からそのまま再生できます。</p>
-          </div>
-          <a
-            href="https://www.youtube.com/watch?v=yyCDNcANbvU"
-            class="tips-video-open-btn"
-            target="_blank"
-            rel="noopener noreferrer"
-          >動画トップを開く ↗</a>
-        </div>
-
         <p class="tips-default-note" role="note">
           ※ASAのデフォルト操作の一例です（設定「設定 → キーボード（<code>KEYBOARD</code>）／ゲームパッド（<code>GAMEPAD</code>）」の変更、画面状態、キーボード配列、大型アップデートによる設定リセット等により異なる場合があります）。
         </p>
@@ -530,9 +522,10 @@
             <div class="tips-item-box tips-item-wide" id="tips-engine-ini">
               <h4 class="tips-item-title">🔊 裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</h4>
               <p class="tips-item-text">初期設定だと別ウィンドウをクリックした際にゲーム音が消えます。以下の手順で常に音が鳴るようにできます。</p>
-              <p class="tips-item-tip" role="note">
-                ※必ず <strong>ARKを終了した状態</strong> で行ってください（起動中だと終了時に上書きされて戻ることがあります）。
-              </p>
+              <div class="tips-warning-box" role="note">
+                <p class="tips-warning-title">⚠️ 必ず「ARKを終了した状態（起動していない状態）」で設定してください</p>
+                <p class="tips-warning-text">ゲーム起動中に書き換えても反映されず、<strong>ARK終了時に設定が上書きされて元に戻ってしまいます。</strong>初回起動で初期設定を済ませたあと、一度ゲームを閉じてから編集・保存してください。</p>
+              </div>
               <ol class="tips-steps tips-guide-steps">
                 <li>
                   <p class="tips-guide-step-text">Steamのライブラリで『ARK: Survival Ascended』を右クリック → <strong>「管理」→「ローカルファイルを閲覧」</strong> をクリックします。</p>
@@ -540,6 +533,7 @@
                 </li>
                 <li>
                   <p class="tips-guide-step-text">開いたフォルダから <code>ShooterGame\Saved\Config\Windows</code> と進み、<code>Engine.ini</code>（拡張子非表示の場合は <code>Engine</code>） をダブルクリックし、開きます。</p>
+                  <p class="tips-guide-note">※インストール直後でまだ一度もARKを起動していない場合、<code>Saved</code> フォルダ（<code>Engine.ini</code>）はまだ作成されていません。先に一度だけ起動して終了すると自動作成されます。</p>
                   <img src="icons/guide_engine_ini_folder.png" alt="Windowsフォルダ内のEngine.ini（拡張子非表示の場合はEngine）を示す画面" class="tips-guide-img" loading="lazy" />
                   <p class="tips-guide-note">※ <strong>「アプリを選択して .ini ファイルを開く」</strong> が表示された場合、<strong>「メモ帳」</strong> を選択し、<strong>「常に使う」</strong> または <strong>「一度だけ」</strong> のいずれかをクリックします。</p>
                   <img src="icons/guide_ini_open_with_notepad.png" alt="アプリを選択して .ini ファイルを開く画面でメモ帳を選択する手順" class="tips-guide-img tips-guide-img--dialog" loading="lazy" />
@@ -581,11 +575,9 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                       </li>
                       <li>
                         <strong>Max Frame Rate（最重要）</strong>：基本 <strong>60</strong> ／ バランス <strong>40</strong> ／ 軽量 <strong>30</strong> を目安に設定
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=9s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:09</a>
                       </li>
                       <li>
                         <strong>草木・水面インタラクション4項目</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=38s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:38</a>
                         <ul class="tips-sub-list">
                           <li><code>Enable Foliage &amp; Fluid Interaction</code>：<strong>オン</strong></li>
                           <li><code>Foliage Interaction Distance Multiplier</code>：<strong>0.02</strong></li>
@@ -595,7 +587,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                       </li>
                       <li>
                         <strong>コスパ重視の品質プリセット目安</strong>：<code>Textures</code> <strong>最高</strong> ／ <code>Advanced Graphics</code>・<code>View Distance</code>・<code>Foliage Quality</code> <strong>高</strong> ／ その他 <strong>ノーマル</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=42s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:42</a>
                       </li>
                     </ul>
                   </li>
@@ -625,31 +616,24 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <ul class="tips-list">
                       <li>
                         <strong>ビデオ（<code>VIDEO</code>）</strong>：モーションブラー（<code>Motion Blur</code>）<strong>OFF</strong> ／ ライトブルーム（<code>Light Bloom</code>）・ライトシャフト（<code>Light Shafts</code>）<strong>OFF</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=25s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:25</a>
                       </li>
                       <li>
                         <strong>UI</strong>：近接カメラアニメーション（<code>Melee Camera Animation</code>）<strong>OFF（重要）</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=98s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:38</a>
                       </li>
                       <li>
                         <strong>カメラ（<code>CAMERA</code>）</strong>：行動時のカメラ振動を有効化（<code>Camera View Bob</code>）<strong>OFF（重要）</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=147s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:27</a>
                       </li>
                       <li>
-                        <strong>カメラの振動幅（<code>Camera Shake Scale</code>）</strong>：<strong>0〜20（動画推奨 15／酔いやすい方は 0）</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=190s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:10</a>
+                        <strong>カメラの振動幅（<code>Camera Shake Scale</code>）</strong>：<strong>0〜20（推奨 15／酔いやすい方は 0）</strong>
                       </li>
                       <li>
                         <strong>TPVカメラの側方オフセット</strong>：お好みで調整（三人称でキャラを左右にずらし正面を見やすくする）
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=133s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:13</a>
                       </li>
                       <li>
                         <strong>恐竜カメラモード</strong>：<strong>OFF</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=154s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:34</a>
                       </li>
                       <li>
                         <strong>カメラの視野角</strong>：<strong>90前後を推奨</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=165s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 02:45</a>
                       </li>
                     </ul>
                   </li>
@@ -679,33 +663,25 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <ul class="tips-list">
                       <li>
                         <strong>UI：拡張HUD情報切替（<code>Toggle Extended HUD Info</code>）</strong>：<strong>オン</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=111s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:51</a>
                       </li>
                       <li>
                         <strong>UI：アイテム通知設定</strong>：<strong>デフォルト</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=62s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:02</a>
                       </li>
                       <li>
                         <strong>UI：マルチユーステキストを常に表示</strong>：<strong>オン</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=73s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:13</a>
                       </li>
                       <li>
                         <strong>UI：ツールチップ遅延なし</strong>：<strong>オン</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=93s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:33</a>
                       </li>
                       <li>
                         <strong>UI：サーバー情報の非表示</strong>：配信者向け任意
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=87s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 01:27</a>
                         ／ <strong>UIアイテムスロットの大きさ</strong>：お好み
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=56s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 00:56</a>
                       </li>
                       <li>
                         <strong>詳細：コンソールアクセス（<code>Console Access</code>）</strong>：<strong>オン（必須）</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=202s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:22</a>
                       </li>
                       <li>
                         <strong>詳細：閉じた際に探検家の記録音声を停止</strong>：<strong>オン</strong>
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=219s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:39</a>
                       </li>
                     </ul>
                   </li>
@@ -735,21 +711,18 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <ul class="tips-list">
                       <li>
                         <strong>「命令：積極的に攻撃（全員）」「命令：追従（全員）」を割り当て解除（最重要）</strong>：変更欄をクリックし、別キーを被せるか <kbd>PrintScreen</kbd> キーを押して解除
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=254s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 04:14</a>
                       </li>
                       <li>
-                        <strong>アイテムをドロップ</strong>：押しやすいキーへ変更推奨（動画例：<kbd>Z</kbd>）
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=235s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 03:55</a>
+                        <strong>アイテムをドロップ</strong>：押しやすいキーへ変更推奨（例：<kbd>Z</kbd>）
                       </li>
                       <li>
                         <strong>インベントリを表示</strong>：初期の <kbd>I</kbd> は遠いため <kbd>Tab</kbd> など押しやすいキーへ変更推奨
-                        <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=241s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 04:01</a>
                       </li>
                     </ul>
                   </li>
                   <li>
                     <p class="tips-step-head"><strong>3. 理由・つまずき防止のポイント</strong></p>
-                    <p class="tips-step-desc">全員追従・全員攻撃の誤爆は拠点の恐竜配置が総崩れになる定番事故のため、最初に解除しておくと安心です。<strong>大型アップデート後にキー設定が初期値へ戻ることがある</strong>ため、アプデ後は再確認をおすすめします。また、インベントリ画面で <kbd>Q</kbd> キーを押すとアイコン上のアイテム名表示を切り替えられます。<a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=378s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 06:18</a></p>
+                    <p class="tips-step-desc">全員追従・全員攻撃の誤爆は拠点の恐竜配置が総崩れになる定番事故のため、最初に解除しておくと安心です。<strong>大型アップデート後にキー設定が初期値へ戻ることがある</strong>ため、アプデ後は再確認をおすすめします。また、インベントリ画面で <kbd>Q</kbd> キーを押すとアイコン上のアイテム名表示を切り替えられます。</p>
                   </li>
                 </ol>
                 <!-- TODO: 画像追加位置 -->
@@ -762,7 +735,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
         <article id="tips-commands" class="tips-section-card">
           <div class="tips-section-head">
             <h3 class="tips-section-title">② ☁️ 軽量化・視界改善コンソールコマンド</h3>
-            <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=283s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 使い方 04:43</a>
           </div>
 
           <div class="tips-acc-list">
@@ -826,7 +798,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <div class="tips-acc-body">
                 <p class="tips-item-text">
                   <strong>効果</strong>：空の雲を消去し、描画負荷を大幅に軽減しながら空や遠景の視界をくっきり見やすくします。まず最初に入れる定番コマンドです。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=307s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:07</a>
                 </p>
                 <!-- TODO: 画像追加位置 -->
               </div>
@@ -842,7 +813,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <div class="tips-acc-body">
                 <p class="tips-item-text">
                   <strong>効果</strong>：地上や海中の霧による視界不良を解消します。洞窟の雰囲気を楽しみたいときは <code>r.fog 1</code> を入力すると元に戻せます。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=329s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:29</a>
                 </p>
                 <!-- TODO: 画像追加位置 -->
               </div>
@@ -858,7 +828,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <div class="tips-acc-body">
                 <p class="tips-item-text">
                   <strong>効果</strong>：夜や洞窟などの暗所を見やすくします。初期値は <code>2.2</code>。定番の <code>3</code> は昼間に白飛びしやすいため、まずは <strong><code>2.8</code></strong> がおすすめです。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=339s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:39</a>
                 </p>
                 <!-- TODO: 画像追加位置 -->
               </div>
@@ -874,7 +843,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <div class="tips-acc-body">
                 <p class="tips-item-text">
                   <strong>効果（低〜中スペック向け）</strong>：草木の描画を簡素化し、FPSが約10〜20%向上します（見た目は低下します。デフォルトに戻す場合は <code>1</code>）。
-                  <a href="https://www.youtube.com/watch?v=yyCDNcANbvU&t=353s" class="tips-video-chip" target="_blank" rel="noopener noreferrer">▶ 05:53</a>
                 </p>
                 <!-- TODO: 画像追加位置 -->
               </div>
@@ -1658,7 +1626,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <span class="faq-q-text">MOD追加生物は繁殖（ブリーディング）できますか？</span>
             </summary>
             <div class="faq-answer">
-              <p>各生物の詳細画面にある「テイム方法」欄に、<strong>【繁殖・ブリーディング】の可否（卵生［適正孵化温度］・胎生・幼体の育成餌）</strong>を記載しています。</p>
+              <p>各生物の詳細画面にある<strong>「繁殖・ブリーディング」欄</strong>に、繁殖の可否（卵生［適正孵化温度等］・胎生・幼体の育成餌）を記載しています。</p>
               <p class="faq-link-row"><button type="button" class="faq-inline-link" data-jump-tab="ALL">🔍 アイテム検索で生物を調べる</button></p>
             </div>
           </details>
@@ -1951,6 +1919,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261205-14"></script>
+  <script src="app.js?v=20261206-3"></script>
 </body>
 </html>

@@ -65,6 +65,7 @@
     mainItem: null,
     sub1Item: null,
     sub2Stack: [],
+    lastFeaturedIds: new Set(),
   };
 
   let isRestoringHistory = false;
@@ -86,6 +87,7 @@
     homeUserBar: document.getElementById('homeUserBar'),
     homeFeaturedSection: document.getElementById('homeFeaturedSection'),
     homeFeaturedGrid: document.getElementById('homeFeaturedGrid'),
+    shuffleFeaturedBtn: document.getElementById('shuffleFeaturedBtn'),
     homeStatsSummary: document.getElementById('homeStatsSummary'),
     homeRulesJumpBtn: document.getElementById('homeRulesJumpBtn'),
     itemsSection: document.getElementById('itemsSection'),
@@ -1710,11 +1712,72 @@
     };
   }
 
+  function parseCreatureTamingMeta(item) {
+    if (!item || (item._itemType || item._sheetType) !== 'creature') {
+      return { temperament: '', breeding: '' };
+    }
+    const rawText = (item.tamingMethod || '').trim();
+    if (!rawText) return { temperament: '', breeding: '' };
+    const firstHeadingIdx = rawText.search(/^\s*【/m);
+    if (firstHeadingIdx < 0) return { temperament: '', breeding: '' };
+    const blocks = rawText
+      .slice(firstHeadingIdx)
+      .split(/(?=^\s*【)/m)
+      .map((b) => b.trim())
+      .filter(Boolean);
+    let temperament = '';
+    let breeding = '';
+    for (const b of blocks) {
+      if (/^【野生の性格】/.test(b)) {
+        temperament = b.replace(/^【野生の性格】\s*/, '').trim();
+      } else if (/^【繁殖・ブリーディング】/.test(b)) {
+        breeding = b.replace(/^【繁殖・ブリーディング】\s*/, '').trim();
+      }
+    }
+    return { temperament, breeding };
+  }
+
+  function renderTemperamentFieldHtml(tempText) {
+    const tv = (tempText || '').trim();
+    let badgeHtml = '';
+    if (tv.startsWith('攻撃的')) {
+      badgeHtml = '<span class="tag tag-temp-aggro">野生：攻撃的</span>';
+    } else if (tv.startsWith('中立')) {
+      badgeHtml = '<span class="tag tag-temp-neutral">野生：中立</span>';
+    } else if (tv.startsWith('臆病')) {
+      badgeHtml = '<span class="tag tag-temp-skittish">野生：臆病</span>';
+    } else if (tv.startsWith('非攻撃的')) {
+      badgeHtml = '<span class="tag tag-temp-passive">野生：非攻撃的</span>';
+    }
+    return `<div class="detail-temp-wrap">${badgeHtml}<div>${escapeHtml(formatSentenceBreaks(tv))}</div></div>`;
+  }
+
   function renderTamingMethodHtml(item) {
     const rawText = (item.tamingMethod || '').trim();
+    const isCreature = (item._itemType || item._sheetType) === 'creature';
+    const excludedHeadingRe = isCreature
+      ? /^【(?:ボーラ|野生の性格|繁殖・ブリーディング)】/
+      : /^【ボーラ】/;
     const plan = buildTamingSteps(item);
     if (!plan) {
-      return `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(rawText))}</div>`;
+      if (!isCreature) {
+        return `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(rawText))}</div>`;
+      }
+      const firstHeadingIdx = rawText.search(/^\s*【/m);
+      if (firstHeadingIdx < 0) {
+        return `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(rawText))}</div>`;
+      }
+      const lead = rawText.slice(0, firstHeadingIdx).trim();
+      const keptBlocks = rawText
+        .slice(firstHeadingIdx)
+        .split(/(?=^\s*【)/m)
+        .map((b) => b.trim())
+        .filter((b) => b && !excludedHeadingRe.test(b));
+      const parts = [];
+      if (lead) parts.push(lead);
+      if (keptBlocks.length > 0) parts.push(keptBlocks.join('\n'));
+      const display = parts.join('\n') || rawText;
+      return `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(display))}</div>`;
     }
 
     const stepsHtml = plan.steps
@@ -1735,7 +1798,7 @@
         .slice(firstHeadingIdx)
         .split(/(?=^\s*【)/m)
         .map((b) => b.trim())
-        .filter((b) => b && !/^【ボーラ】/.test(b));
+        .filter((b) => b && !excludedHeadingRe.test(b));
       if (blocks.length > 0) {
         extraDetailsHtml = `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(blocks.join('\n')))}</div>`;
       }
@@ -1980,6 +2043,7 @@
   function buildDetailBodyHtml(item) {
     const isStandaloneSaddle = item.category === 'サドル';
     const matchedCreatureSaddles = !isStandaloneSaddle ? findSaddlesForCreature(item) : [];
+    const tamingMeta = parseCreatureTamingMeta(item);
 
     // [label, value, isFullWidth, enableRefLinks]
     const fields = [
@@ -1993,6 +2057,8 @@
       ['必要素材', isStandaloneSaddle ? '' : item.materials, true, true],
       // 生物系
       ['テイム方法', item.tamingMethod, true, false],
+      ['野生の性格', tamingMeta.temperament, false, false],
+      ['繁殖・ブリーディング', tamingMeta.breeding, false, false],
       ['大好きなエサ', item.favoriteFood, false, true],
       ['生息地・スポーン', item.habitat, false, false],
       ['サドル・騎乗', item.saddleRide, matchedCreatureSaddles.length > 0, true],
@@ -2058,6 +2124,8 @@
           let valHtml;
           if (label === 'テイム方法') {
             valHtml = renderTamingMethodHtml(item);
+          } else if (label === '野生の性格') {
+            valHtml = renderTemperamentFieldHtml(val);
           } else if (label === '必要素材') {
             valHtml = renderMaterialListHtml(val, item);
           } else if (label === 'サドル・騎乗' && matchedCreatureSaddles.length > 0) {
@@ -2383,16 +2451,29 @@
       els.faqSearchInput.value = '';
       applyFaqFilter();
     }
-    const targetEl = targetId ? document.getElementById(targetId) : null;
-    if (!targetEl) {
+    const ids = String(targetId || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    if (ids.length === 0) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    const targetDetails = targetEl.tagName === 'DETAILS' ? targetEl : targetEl.closest('details.faq-item');
-    if (targetDetails) {
-      targetDetails.open = true;
+    let firstValidEl = null;
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      if (!firstValidEl) firstValidEl = el;
+      const details = el.tagName === 'DETAILS' ? el : el.closest('details.faq-item');
+      if (details) {
+        details.open = true;
+      }
     }
-    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (firstValidEl) {
+      firstValidEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   function openItemFromHash() {
@@ -2605,80 +2686,118 @@
         .join('');
     }
 
-    // 3. Featured 6 Mini Encyclopedia Cards
-    if (els.homeFeaturedSection && els.homeFeaturedGrid) {
-      const specs = [
-        {
-          match: (it) => /bubblefish/i.test(it.enName || '') || /bubblefish/i.test(it.assetName || ''),
-          point: '餌不要で拾うだけの水中酸素＆視界クリアペット',
-        },
-        {
-          match: (it) => /^red panda$/i.test(it.enName || '') || /^redpanda_character_bp$/i.test(it.assetName || ''),
-          point: '防寒・防暑アップ＆拠点の荷物整理に大活躍',
-        },
-        {
-          match: (it) => /^hatzegopteryx$/i.test(it.enName || '') || /^hatzegopteryx_character_bp$/i.test(it.assetName || ''),
-          point: '大型生物も掴んで運べる空の主力マウント',
-        },
-        {
-          match: (it) => /rotisserie/i.test(it.enName || '') || (it.jaName || '').includes('ロティサリー'),
-          point: 'たき火の6倍速で肉を焼ける序盤の定番設備',
-        },
-        {
-          match: (it) => /^super spyglass plus$/i.test(it.enName || '') || /weapon_superspyglassplus/i.test(it.assetName || ''),
-          point: '野生恐竜のステータスやテイム餌をひと目で確認',
-        },
-        {
-          match: (it) => /spino costume skin/i.test(it.enName || '') || /spinocostumeskin/i.test(it.assetName || ''),
-          point: '装飾品タブから素材消費なしでいつでも着替えOK',
-        },
-      ];
-
-      const picked = [];
-      const usedIdx = new Set();
-      for (const spec of specs) {
-        const hit = findWithIcon((it) => !usedIdx.has(it._globalIndex) && spec.match(it));
-        if (hit) {
-          picked.push({ item: hit, point: spec.point });
-          usedIdx.add(hit._globalIndex);
-        }
-      }
-      // Safe fallback to fill 6 cards if any preferred asset wasn't matched
-      if (picked.length < 6) {
-        for (const it of allItems) {
-          if (picked.length >= 6) break;
-          if (!usedIdx.has(it._globalIndex) && getSafeIcon(it)) {
-            const fallbackPoint = (it.description || it.category || it._modName || '').replace(/\s+/g, ' ').trim();
-            picked.push({ item: it, point: fallbackPoint.slice(0, 34) });
-            usedIdx.add(it._globalIndex);
-          }
-        }
-      }
-
-      if (picked.length > 0) {
-        els.homeFeaturedGrid.innerHTML = picked
-          .map(({ item, point }) => {
-            const iconUrl = getSafeIcon(item);
-            const title = getDisplayJaName(item) || item.enName || '';
-            return `
-              <button type="button" class="home-featured-card" data-home-item-idx="${item._globalIndex}">
-                <span class="home-featured-thumb">
-                  <img src="${escapeHtml(iconUrl)}" alt="${escapeHtml(title)}" loading="lazy" />
-                </span>
-                <span class="home-featured-body">
-                  <span class="home-featured-name">${escapeHtml(title)}</span>
-                  <span class="home-featured-mod">${escapeHtml(item._modName || '')}</span>
-                  <span class="home-featured-point">${escapeHtml(point)}</span>
-                </span>
-              </button>`;
-          })
-          .join('');
-        els.homeFeaturedSection.classList.remove('hidden');
-      }
-    }
+    // 3. Random Featured 6 Mini Encyclopedia Cards
+    renderRandomFeatured();
 
     // 4. Pinned & Recent User Bar
     renderHomeUserBar();
+  }
+
+  function shuffleArray(list) {
+    const arr = [...list];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function renderRandomFeatured() {
+    if (!state.data || !els.homeFeaturedSection || !els.homeFeaturedGrid) return;
+    const allItems = [...state.allItemsByGlobalIndex.values()];
+    const getSafeIcon = (item) => sanitizeImageUrl(resolveIconUrl(item) || '');
+
+    const eligible = allItems.filter(
+      (it) =>
+        !it._isVanillaRef &&
+        !/^widget/i.test(it.assetName || '') &&
+        Boolean(getSafeIcon(it))
+    );
+    if (eligible.length === 0) return;
+
+    const prevIds = state.lastFeaturedIds || new Set();
+    const chosen = [];
+    const usedIdx = new Set();
+    const usedMods = new Set();
+
+    const pickFromBucket = (typeKey, quota) => {
+      const bucket = shuffleArray(
+        eligible.filter((it) => (it._itemType || it._sheetType) === typeKey)
+      );
+      const passes = [
+        (it) => !usedIdx.has(it._globalIndex) && !usedMods.has(it._modId) && !prevIds.has(it._globalIndex),
+        (it) => !usedIdx.has(it._globalIndex) && !usedMods.has(it._modId),
+        (it) => !usedIdx.has(it._globalIndex) && !prevIds.has(it._globalIndex),
+        (it) => !usedIdx.has(it._globalIndex),
+      ];
+      let pickedCount = 0;
+      for (const pred of passes) {
+        if (pickedCount >= quota) break;
+        for (const it of bucket) {
+          if (pickedCount >= quota) break;
+          if (pred(it)) {
+            chosen.push(it);
+            usedIdx.add(it._globalIndex);
+            usedMods.add(it._modId);
+            pickedCount++;
+          }
+        }
+      }
+    };
+
+    // 生物 3枠 + アイテム・設備・サドル 2枠 + スキン 1枠
+    pickFromBucket('creature', 3);
+    pickFromBucket('item', 2);
+    pickFromBucket('cosmetic', 1);
+
+    // 万一6件未満の場合は全体から補完
+    if (chosen.length < 6) {
+      for (const it of shuffleArray(eligible)) {
+        if (chosen.length >= 6) break;
+        if (!usedIdx.has(it._globalIndex)) {
+          chosen.push(it);
+          usedIdx.add(it._globalIndex);
+        }
+      }
+    }
+
+    const finalSix = shuffleArray(chosen);
+    state.lastFeaturedIds = new Set(finalSix.map((it) => it._globalIndex));
+
+    const typeMetaMap = {
+      creature: { label: '生物', cls: 'home-featured-type--creature' },
+      item: { label: 'アイテム', cls: 'home-featured-type--item' },
+      cosmetic: { label: 'スキン', cls: 'home-featured-type--cosmetic' },
+    };
+
+    els.homeFeaturedGrid.innerHTML = finalSix
+      .map((item) => {
+        const iconUrl = getSafeIcon(item);
+        const title = getDisplayJaName(item) || item.enName || '';
+        const tKey = item._itemType || item._sheetType || 'item';
+        const tMeta = typeMetaMap[tKey] || typeMetaMap.item;
+        const rawPoint = (item.description || item.specialAbility || item.category || item._modName || '')
+          .replace(/【[^】]+】/g, '')
+          .replace(/\s+/g, ' ')
+          .trim();
+        const point = rawPoint.length > 42 ? `${rawPoint.slice(0, 41)}…` : rawPoint;
+        return `
+          <button type="button" class="home-featured-card" data-home-item-idx="${item._globalIndex}">
+            <span class="home-featured-thumb">
+              <img src="${escapeHtml(iconUrl)}" alt="${escapeHtml(title)}" loading="lazy" />
+            </span>
+            <span class="home-featured-body">
+              <span class="home-featured-name">${escapeHtml(title)}</span>
+              <span class="home-featured-badges">
+                <span class="home-featured-type ${tMeta.cls}">${escapeHtml(tMeta.label)}</span>
+                <span class="home-featured-mod">${escapeHtml(item._modName || '')}</span>
+              </span>
+              <span class="home-featured-point">${escapeHtml(point)}</span>
+            </span>
+          </button>`;
+      })
+      .join('');
+    els.homeFeaturedSection.classList.remove('hidden');
   }
 
   function renderServerRules() {
@@ -2755,6 +2874,12 @@
     const isRules = target === 'RULES';
     const isTips = target === 'TIPS';
     const isFaq = target === 'FAQ';
+    if (els.shuffleFeaturedBtn) {
+      els.shuffleFeaturedBtn.addEventListener('click', () => {
+        renderRandomFeatured();
+      });
+    }
+
     if (els.homeSection) {
       els.homeSection.classList.toggle('hidden', !isHome);
     }
@@ -2876,6 +3001,12 @@
         state.visibleLimit = PAGE_SIZE;
         switchTab('ALL');
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    if (els.shuffleFeaturedBtn) {
+      els.shuffleFeaturedBtn.addEventListener('click', () => {
+        renderRandomFeatured();
       });
     }
 
@@ -3641,7 +3772,7 @@
         els.homeHeroStats.textContent = statsLabel;
       }
       if (els.homeHeroUpdated) {
-        els.homeHeroUpdated.textContent = updatedLabel ? `最終更新: ${updatedLabel}` : '';
+        els.homeHeroUpdated.textContent = updatedLabel;
       }
       if (els.homeStatsSummary) {
         els.homeStatsSummary.textContent = statsLabel;
