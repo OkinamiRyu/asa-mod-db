@@ -77,8 +77,15 @@
     updatedBadge: document.getElementById('updatedBadge'),
     tabList: document.getElementById('tabList'),
     homeSection: document.getElementById('homeSection'),
+    homeHeroStats: document.getElementById('homeHeroStats'),
+    homeHeroUpdated: document.getElementById('homeHeroUpdated'),
+    homeGraveThumb: document.getElementById('homeGraveThumb'),
     homeSearchForm: document.getElementById('homeSearchForm'),
     homeSearchInput: document.getElementById('homeSearchInput'),
+    homeCategoryCards: document.getElementById('homeCategoryCards'),
+    homeUserBar: document.getElementById('homeUserBar'),
+    homeFeaturedSection: document.getElementById('homeFeaturedSection'),
+    homeFeaturedGrid: document.getElementById('homeFeaturedGrid'),
     homeStatsSummary: document.getElementById('homeStatsSummary'),
     homeRulesJumpBtn: document.getElementById('homeRulesJumpBtn'),
     itemsSection: document.getElementById('itemsSection'),
@@ -374,6 +381,7 @@
     }
     saveStoredArray(PIN_STORAGE_KEY, [...state.pinnedKeys]);
     renderQuickFilters();
+    renderHomeUserBar();
     if (state.quickFilter === 'pinned') {
       applyFiltersAndRender();
       syncAllPinButtons();
@@ -387,7 +395,9 @@
     if (!key) return;
     state.recentKeys = [key, ...state.recentKeys.filter((k) => k !== key)].slice(0, MAX_RECENT);
     saveStoredArray(RECENT_STORAGE_KEY, state.recentKeys);
+    renderHomeUserBar();
     if (
+      state.activeTab !== 'HOME' &&
       state.activeTab !== 'INSTALLED' &&
       state.activeTab !== 'RULES' &&
       state.activeTab !== 'TIPS' &&
@@ -2426,6 +2436,251 @@
     openDetailModal(item);
   }
 
+  function renderHomeUserBar() {
+    if (!els.homeUserBar || !state.data) return;
+    const pinnedItems = [...state.pinnedKeys]
+      .map((k) => state.itemByKey.get(k))
+      .filter(Boolean)
+      .slice(0, 6);
+    const recentItems = (state.recentKeys || [])
+      .map((k) => state.itemByKey.get(k))
+      .filter(Boolean)
+      .slice(0, 6);
+
+    if (pinnedItems.length === 0 && recentItems.length === 0) {
+      els.homeUserBar.innerHTML = '';
+      els.homeUserBar.classList.add('hidden');
+      return;
+    }
+
+    const renderChip = (item) => {
+      const iconUrl = sanitizeImageUrl(resolveIconUrl(item) || '');
+      const name = getDisplayJaName(item) || item.enName || '';
+      return `
+        <button type="button" class="home-user-chip" data-home-item-idx="${item._globalIndex}" title="${escapeHtml(name)}">
+          ${iconUrl ? `<img src="${escapeHtml(iconUrl)}" alt="" class="home-user-chip-icon" loading="lazy" />` : ''}
+          <span class="home-user-chip-name">${escapeHtml(name)}</span>
+        </button>`;
+    };
+
+    const rows = [];
+    if (pinnedItems.length > 0) {
+      rows.push(`
+        <div class="home-user-row">
+          <span class="home-user-label">★ ピン留め</span>
+          ${pinnedItems.map(renderChip).join('')}
+        </div>`);
+    }
+    if (recentItems.length > 0) {
+      rows.push(`
+        <div class="home-user-row">
+          <span class="home-user-label">🕒 最近見た</span>
+          ${recentItems.map(renderChip).join('')}
+        </div>`);
+    }
+    els.homeUserBar.innerHTML = rows.join('');
+    els.homeUserBar.classList.remove('hidden');
+  }
+
+  function renderHomeVisuals() {
+    if (!state.data) return;
+    const allItems = [...state.allItemsByGlobalIndex.values()];
+    const getSafeIcon = (item) => sanitizeImageUrl(resolveIconUrl(item) || '');
+    const findWithIcon = (predicate) => allItems.find((it) => getSafeIcon(it) && predicate(it));
+
+    // 1. STEP 3: A Personal Grave real MOD icon
+    if (els.homeGraveThumb) {
+      const graveItem = findWithIcon(
+        (it) =>
+          /personal\s*grave/i.test(it.enName || '') ||
+          /grave/i.test(it.assetName || '') ||
+          (it.jaName || '').includes('個人用の墓石')
+      );
+      const graveIcon = graveItem ? getSafeIcon(graveItem) : '';
+      if (graveIcon) {
+        els.homeGraveThumb.className = 'home-step-thumb home-step-thumb--icon';
+        els.homeGraveThumb.innerHTML = `<img src="${escapeHtml(graveIcon)}" alt="" loading="lazy" />`;
+      }
+    }
+
+    // 2. 3-Category Visual Cards (4 real MOD icons each)
+    if (els.homeCategoryCards) {
+      const pickFourIcons = (typeKey, preferredMatchers) => {
+        const pool = allItems.filter((it) => (it._itemType || it._sheetType) === typeKey && getSafeIcon(it));
+        const chosen = [];
+        const usedIdx = new Set();
+        const usedMods = new Set();
+
+        for (const matcher of preferredMatchers) {
+          const hit = pool.find((it) => !usedIdx.has(it._globalIndex) && matcher(it));
+          if (hit) {
+            chosen.push(hit);
+            usedIdx.add(hit._globalIndex);
+            usedMods.add(hit._modId);
+          }
+          if (chosen.length >= 4) break;
+        }
+        // Prefer distinct MODs when filling remaining slots
+        for (const it of pool) {
+          if (chosen.length >= 4) break;
+          if (!usedIdx.has(it._globalIndex) && !usedMods.has(it._modId)) {
+            chosen.push(it);
+            usedIdx.add(it._globalIndex);
+            usedMods.add(it._modId);
+          }
+        }
+        for (const it of pool) {
+          if (chosen.length >= 4) break;
+          if (!usedIdx.has(it._globalIndex)) {
+            chosen.push(it);
+            usedIdx.add(it._globalIndex);
+          }
+        }
+        return chosen;
+      };
+
+      const categories = [
+        {
+          typeKey: 'creature',
+          quick: 'GROUP:creature',
+          cls: 'home-cat-card--creature',
+          title: '🦖 生物追加MOD',
+          desc: '肩乗せペット・水中酸素・大型空輸マウントなど',
+          matchers: [
+            (it) => /^red panda$/i.test(it.enName || '') || /redpanda_character/i.test(it.assetName || ''),
+            (it) => /bubblefish/i.test(it.enName || '') || /bubblefish/i.test(it.assetName || ''),
+            (it) => /hatzegopteryx/i.test(it.enName || '') && !/saddle/i.test(it.enName || ''),
+            (it) => /otter/i.test(it.enName || '') && /character/i.test(it.assetName || ''),
+          ],
+        },
+        {
+          typeKey: 'item',
+          quick: 'GROUP:item',
+          cls: 'home-cat-card--item',
+          title: '📦 アイテム・便利ツール',
+          desc: '高性能望遠鏡・荷物回収の墓石・調理設備・拡張マップなど',
+          matchers: [
+            (it) => /super spyglass plus$/i.test(it.enName || '') || /superspyglassplus/i.test(it.assetName || ''),
+            (it) => /personal\s*grave/i.test(it.enName || '') || /grave/i.test(it.assetName || ''),
+            (it) => /rotisserie/i.test(it.enName || '') || (it.jaName || '').includes('ロティサリー'),
+            (it) => /coral/i.test(it.enName || '') || /ama\s*map/i.test(it.enName || ''),
+          ],
+        },
+        {
+          typeKey: 'cosmetic',
+          quick: 'GROUP:cosmetic',
+          cls: 'home-cat-card--cosmetic',
+          title: '✨ スキン・着ぐるみ',
+          desc: '着ぐるみコスチューム・グライダー・建築＆収納スキンなど',
+          matchers: [
+            (it) => /spino/i.test(it.enName || '') || /spino/i.test(it.assetName || ''),
+            (it) => /bear skin/i.test(it.enName || '') || /bearskin/i.test(it.assetName || ''),
+            (it) => /otter\s*suit/i.test(it.enName || '') || /otter_suit/i.test(it.assetName || ''),
+            (it) => /glider/i.test(it.enName || '') || /maewing/i.test(it.enName || ''),
+          ],
+        },
+      ];
+
+      els.homeCategoryCards.innerHTML = categories
+        .map((cat) => {
+          const totalInCat = allItems.filter((it) => (it._itemType || it._sheetType) === cat.typeKey).length;
+          const icons4 = pickFourIcons(cat.typeKey, cat.matchers);
+          const iconsHtml = icons4
+            .map((it) => {
+              const url = getSafeIcon(it);
+              const alt = getDisplayJaName(it) || it.enName || '';
+              return `<span class="home-cat-icon-box" title="${escapeHtml(alt)}"><img src="${escapeHtml(url)}" alt="${escapeHtml(alt)}" loading="lazy" /></span>`;
+            })
+            .join('');
+          return `
+            <button type="button" class="home-cat-card ${cat.cls}" data-home-quick="${escapeHtml(cat.quick)}">
+              <div class="home-cat-head">
+                <span class="home-cat-title">${escapeHtml(cat.title)}</span>
+                <span class="home-cat-count">${totalInCat}件</span>
+              </div>
+              <div class="home-cat-icons">${iconsHtml}</div>
+              <span class="home-cat-desc">${escapeHtml(cat.desc)}</span>
+            </button>`;
+        })
+        .join('');
+    }
+
+    // 3. Featured 6 Mini Encyclopedia Cards
+    if (els.homeFeaturedSection && els.homeFeaturedGrid) {
+      const specs = [
+        {
+          match: (it) => /bubblefish/i.test(it.enName || '') || /bubblefish/i.test(it.assetName || ''),
+          point: '餌不要で拾うだけの水中酸素＆視界クリアペット',
+        },
+        {
+          match: (it) => /^red panda$/i.test(it.enName || '') || /^redpanda_character_bp$/i.test(it.assetName || ''),
+          point: '防寒・防暑アップ＆拠点の荷物整理に大活躍',
+        },
+        {
+          match: (it) => /^hatzegopteryx$/i.test(it.enName || '') || /^hatzegopteryx_character_bp$/i.test(it.assetName || ''),
+          point: '大型生物も掴んで運べる空の主力マウント',
+        },
+        {
+          match: (it) => /rotisserie/i.test(it.enName || '') || (it.jaName || '').includes('ロティサリー'),
+          point: 'たき火の6倍速で肉を焼ける序盤の定番設備',
+        },
+        {
+          match: (it) => /^super spyglass plus$/i.test(it.enName || '') || /weapon_superspyglassplus/i.test(it.assetName || ''),
+          point: '野生恐竜のステータスやテイム餌をひと目で確認',
+        },
+        {
+          match: (it) => /spino costume skin/i.test(it.enName || '') || /spinocostumeskin/i.test(it.assetName || ''),
+          point: '装飾品タブから素材消費なしでいつでも着替えOK',
+        },
+      ];
+
+      const picked = [];
+      const usedIdx = new Set();
+      for (const spec of specs) {
+        const hit = findWithIcon((it) => !usedIdx.has(it._globalIndex) && spec.match(it));
+        if (hit) {
+          picked.push({ item: hit, point: spec.point });
+          usedIdx.add(hit._globalIndex);
+        }
+      }
+      // Safe fallback to fill 6 cards if any preferred asset wasn't matched
+      if (picked.length < 6) {
+        for (const it of allItems) {
+          if (picked.length >= 6) break;
+          if (!usedIdx.has(it._globalIndex) && getSafeIcon(it)) {
+            const fallbackPoint = (it.description || it.category || it._modName || '').replace(/\s+/g, ' ').trim();
+            picked.push({ item: it, point: fallbackPoint.slice(0, 34) });
+            usedIdx.add(it._globalIndex);
+          }
+        }
+      }
+
+      if (picked.length > 0) {
+        els.homeFeaturedGrid.innerHTML = picked
+          .map(({ item, point }) => {
+            const iconUrl = getSafeIcon(item);
+            const title = getDisplayJaName(item) || item.enName || '';
+            return `
+              <button type="button" class="home-featured-card" data-home-item-idx="${item._globalIndex}">
+                <span class="home-featured-thumb">
+                  <img src="${escapeHtml(iconUrl)}" alt="${escapeHtml(title)}" loading="lazy" />
+                </span>
+                <span class="home-featured-body">
+                  <span class="home-featured-name">${escapeHtml(title)}</span>
+                  <span class="home-featured-mod">${escapeHtml(item._modName || '')}</span>
+                  <span class="home-featured-point">${escapeHtml(point)}</span>
+                </span>
+              </button>`;
+          })
+          .join('');
+        els.homeFeaturedSection.classList.remove('hidden');
+      }
+    }
+
+    // 4. Pinned & Recent User Bar
+    renderHomeUserBar();
+  }
+
   function renderServerRules() {
     const rules = state.data.serverRules || [];
     const groups = new Map();
@@ -2515,6 +2770,7 @@
 
     if (isHome) {
       els.typeTipBanner.classList.add('hidden');
+      renderHomeUserBar();
     } else if (isInstalled) {
       els.typeTipBanner.classList.add('hidden');
       renderInstalledMods();
@@ -2625,6 +2881,15 @@
 
     if (els.homeSection) {
       els.homeSection.addEventListener('click', (e) => {
+        const itemBtn = e.target.closest('[data-home-item-idx]');
+        if (itemBtn) {
+          const idx = Number(itemBtn.dataset.homeItemIdx);
+          const item = state.allItemsByGlobalIndex.get(idx);
+          if (item) {
+            openDetailModal(item);
+          }
+          return;
+        }
         const quickBtn = e.target.closest('[data-home-quick]');
         if (quickBtn) {
           const val = quickBtn.dataset.homeQuick || '';
@@ -3368,10 +3633,18 @@
 
       const modCount = (data.installedMods || []).length;
       const itemCount = allMap.size;
-      els.statBadge.textContent = `導入MOD ${modCount}件 / 収録 ${itemCount}件`;
-      els.updatedBadge.textContent = formatDate(data.updatedAt);
+      const statsLabel = `導入MOD ${modCount}件 / 収録 ${itemCount}件`;
+      const updatedLabel = formatDate(data.updatedAt);
+      els.statBadge.textContent = statsLabel;
+      els.updatedBadge.textContent = updatedLabel;
+      if (els.homeHeroStats) {
+        els.homeHeroStats.textContent = statsLabel;
+      }
+      if (els.homeHeroUpdated) {
+        els.homeHeroUpdated.textContent = updatedLabel ? `最終更新: ${updatedLabel}` : '';
+      }
       if (els.homeStatsSummary) {
-        els.homeStatsSummary.textContent = `導入MOD ${modCount}件 / 収録 ${itemCount}件`;
+        els.homeStatsSummary.textContent = statsLabel;
       }
       if (els.homeRulesJumpBtn) {
         els.homeRulesJumpBtn.classList.toggle('hidden', (data.serverRules || []).length === 0);
@@ -3379,6 +3652,7 @@
 
       buildTabs();
       buildModSelector();
+      renderHomeVisuals();
       switchTab('HOME', { skipHistory: true });
       openItemFromHash();
       history.replaceState({ page: state.activeTab }, '', window.location.href);

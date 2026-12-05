@@ -20,7 +20,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261205-12" />
+  <link rel="stylesheet" href="styles.css?v=20261205-13" />
 </head>
 <body>
   <header class="site-header">
@@ -49,16 +49,33 @@
     <!-- 初心者向け使い方ガイド（折りたたみ可） -->
     <!-- トップ（ポータル）ビュー -->
     <section id="homeSection" class="view-section" aria-label="トップ・スタートガイド">
+      <!-- ウェルカム アイキャッチ帯 -->
+      <div class="home-hero-banner">
+        <div class="home-hero-left">
+          <div class="home-hero-emblem" aria-hidden="true">
+            <img src="assets/asa-logo.png" alt="" class="home-hero-logo" />
+          </div>
+          <div class="home-hero-copy">
+            <h2 class="home-hero-title">ASA_MOD_データベース ポータル</h2>
+            <p class="home-hero-desc">起動前の必須設定から導入MODの日本語図鑑・便利技・Q&amp;Aまで、この1ページからすぐ辿れます。</p>
+          </div>
+        </div>
+        <div class="home-hero-meta">
+          <span id="homeHeroStats" class="home-hero-stat">読み込み中…</span>
+          <span id="homeHeroUpdated" class="home-hero-updated"></span>
+        </div>
+      </div>
+
       <!-- ブロック①：初参加スタートガイド（起動前〜参加直後の3ステップ） -->
       <div class="home-block">
         <div class="home-block-head">
           <h2 class="home-block-title">🚀 初参加スタートガイド</h2>
-          <p class="home-block-sub">初めて参加する方は、上から順番にチェックするとトラブルを防げます（各項目クリックで手順へ直行します）。</p>
+          <p class="home-block-sub">初めて参加する方は、上から順番にチェックするとトラブルを防げます（各項目クリックで手順へ直行＆自動展開します）。</p>
         </div>
 
         <div class="home-steps-grid">
           <!-- STEP 1 -->
-          <div class="home-step-card">
+          <div class="home-step-card home-step-card--1">
             <div class="home-step-head">
               <span class="home-step-num">STEP 1</span>
               <span class="home-step-badge home-step-badge--amber">起動前に実施</span>
@@ -67,21 +84,31 @@
             <ul class="home-step-links">
               <li>
                 <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-engine-ini">
-                  <span class="home-step-btn-title">🔊 裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</span>
-                  <span class="home-step-btn-desc">※起動中だと上書きされるため必ず起動前に設定</span>
+                  <span class="home-step-thumb home-step-thumb--img" aria-hidden="true">
+                    <img src="icons/guide_steam_local_files.png" alt="" loading="lazy" />
+                  </span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</span>
+                    <span class="home-step-btn-desc">※起動中だと上書きされるため必ず起動前に設定</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
               </li>
               <li>
                 <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-mod-dl">
-                  <span class="home-step-btn-title">🌐 有料DLC・MODの事前ダウンロードは不要</span>
-                  <span class="home-step-btn-desc">本体のみで参加OK・接続時に自動DL</span>
+                  <span class="home-step-thumb home-step-thumb--amber" aria-hidden="true">🌐</span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">有料DLC・MODの事前ダウンロードは不要</span>
+                    <span class="home-step-btn-desc">本体のみで参加OK・接続時に自動DL</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
               </li>
             </ul>
           </div>
 
           <!-- STEP 2 -->
-          <div class="home-step-card">
+          <div class="home-step-card home-step-card--2">
             <div class="home-step-head">
               <span class="home-step-num">STEP 2</span>
               <span class="home-step-badge home-step-badge--accent">プレイ前設定</span>
@@ -90,33 +117,49 @@
             <ul class="home-step-links">
               <li>
                 <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-video">
-                  <span class="home-step-btn-title">⚡ 疑似フルスクリーン ＆ FPS上限60設定</span>
-                  <span class="home-step-btn-desc">配信中の暗転・クラッシュ＆PC高負荷を防止</span>
+                  <span class="home-step-thumb home-step-thumb--accent" aria-hidden="true">⚡</span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">疑似フルスクリーン ＆ FPS上限60設定</span>
+                    <span class="home-step-btn-desc">配信中の暗転・クラッシュ＆PC高負荷を防止</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
               </li>
               <li>
                 <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-camera">
-                  <span class="home-step-btn-title">👀 画面酔い・まぶしさ対策 ＆ カメラ設定</span>
-                  <span class="home-step-btn-desc">モーションブラー・カメラ振動をOFF</span>
+                  <span class="home-step-thumb home-step-thumb--accent" aria-hidden="true">👀</span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">画面酔い・まぶしさ対策 ＆ カメラ設定</span>
+                    <span class="home-step-btn-desc">モーションブラー・カメラ振動をOFF</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
               </li>
               <li>
                 <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-ui">
-                  <span class="home-step-btn-title">📊 拡張HUD常時表示 ＆ コンソールアクセスON</span>
-                  <span class="home-step-btn-desc">気温・数値表示と軽量化コマンドの準備</span>
+                  <span class="home-step-thumb home-step-thumb--accent" aria-hidden="true">📊</span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">拡張HUD常時表示 ＆ コンソールアクセスON</span>
+                    <span class="home-step-btn-desc">気温・数値表示と軽量化コマンドの準備</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
               </li>
               <li>
                 <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-keybind">
-                  <span class="home-step-btn-title">⌨️ 「全員追従・全員攻撃」キーの解除（キーマウ必須）</span>
-                  <span class="home-step-btn-desc">拠点ペット総崩れの大事故を予防</span>
+                  <span class="home-step-thumb home-step-thumb--accent" aria-hidden="true">⌨️</span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">「全員追従・全員攻撃」キーの解除（キーマウ必須）</span>
+                    <span class="home-step-btn-desc">拠点ペット総崩れの大事故を予防</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
               </li>
             </ul>
           </div>
 
           <!-- STEP 3 -->
-          <div class="home-step-card">
+          <div class="home-step-card home-step-card--3">
             <div class="home-step-head">
               <span class="home-step-num">STEP 3</span>
               <span class="home-step-badge home-step-badge--blue">参加したら</span>
@@ -126,8 +169,14 @@
               <li>
                 <div class="home-step-split">
                   <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-char-skin">
-                    <span class="home-step-btn-title">✨ 着ぐるみ・MODスキンの着方（作成時／参加後）</span>
-                    <span class="home-step-btn-desc">画像＆ループアニメで手順を確認</span>
+                    <span class="home-step-thumb home-step-thumb--img" aria-hidden="true">
+                      <img src="icons/guide_char_create_skin.png" alt="" loading="lazy" />
+                    </span>
+                    <span class="home-step-btn-body">
+                      <span class="home-step-btn-title">着ぐるみ・MODスキンの着方（作成時／参加後）</span>
+                      <span class="home-step-btn-desc">画像＆ループアニメで手順を確認</span>
+                    </span>
+                    <span class="home-step-chevron" aria-hidden="true">›</span>
                   </button>
                   <div class="home-step-sublinks">
                     <button type="button" class="home-sub-chip" data-jump-tab="FAQ" data-jump-target="faq-char-skin">作成時の着方 →</button>
@@ -137,14 +186,22 @@
               </li>
               <li>
                 <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-lilys-auto">
-                  <span class="home-step-btn-title">☁️ 雲・霧消しの自動実行登録（Lily's Tweaker）</span>
-                  <span class="home-step-btn-desc">ログイン時の毎回の手入力を自動化</span>
+                  <span class="home-step-thumb home-step-thumb--blue" aria-hidden="true">☁️</span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">雲・霧消しの自動実行登録（Lily's Tweaker）</span>
+                    <span class="home-step-btn-desc">ログイン時の毎回の手入力を自動化</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
               </li>
               <li>
                 <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-death-recovery">
-                  <span class="home-step-btn-title">🪦 個人用の墓石（A Personal Grave）を拠点に設置</span>
-                  <span class="home-step-btn-desc">死ぬ前に1個置いて荷物ロストを防止</span>
+                  <span class="home-step-thumb home-step-thumb--blue" id="homeGraveThumb" aria-hidden="true">🪦</span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">個人用の墓石（A Personal Grave）を拠点に設置</span>
+                    <span class="home-step-btn-desc">死ぬ前に1個置いて荷物ロストを防止</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
               </li>
             </ul>
@@ -152,7 +209,7 @@
         </div>
       </div>
 
-      <!-- ブロック②：クイック図鑑検索 ＆ カテゴリ直行バー -->
+      <!-- ブロック②：クイック図鑑検索 ＆ 実物アイコン4連つき3大カテゴリカード -->
       <div class="controls-card home-search-card">
         <div class="home-search-head">
           <h2 class="home-search-title">🔍 MOD図鑑クイック検索</h2>
@@ -174,12 +231,29 @@
           </div>
           <button type="submit" class="btn btn-primary home-search-submit">検索</button>
         </form>
-        <div class="home-quick-links">
-          <button type="button" class="home-quick-btn" data-home-quick="GROUP:creature">🦖 生物追加MODを見る</button>
-          <button type="button" class="home-quick-btn" data-home-quick="GROUP:item">📦 アイテム・便利ツールを見る</button>
-          <button type="button" class="home-quick-btn" data-home-quick="GROUP:cosmetic">✨ スキン・着ぐるみを見る</button>
-          <button type="button" class="home-quick-btn home-quick-btn--accent" data-jump-tab="TIPS" data-jump-target="tips-mod-creatures">🐾 目的別おすすめ生物＆アイテム早見表</button>
+
+        <!-- 3大カテゴリビジュアルカード（JSで実物アイコン4連＆件数を自動描画） -->
+        <div id="homeCategoryCards" class="home-cat-grid" aria-label="MODカテゴリ一覧"></div>
+
+        <!-- 目的別おすすめ早見表への直行バー -->
+        <div class="home-recommend-bar">
+          <button type="button" class="home-quick-btn home-quick-btn--accent" data-jump-tab="TIPS" data-jump-target="tips-mod-creatures">🐾 目的別おすすめ生物＆アイテム早見表を見る →</button>
         </div>
+
+        <!-- ピン留め・最近見たアイテム（1件以上あるときのみ表示） -->
+        <div id="homeUserBar" class="home-user-bar hidden" aria-label="ピン留め・最近見たアイテム"></div>
+      </div>
+
+      <!-- ブロック②-B：注目の追加生物・便利アイテム ピックアップ（6枚ミニ図鑑） -->
+      <div id="homeFeaturedSection" class="home-block hidden">
+        <div class="home-block-head home-block-head--row">
+          <div>
+            <h2 class="home-block-title">🐾 注目の追加生物・便利アイテム ピックアップ</h2>
+            <p class="home-block-sub">初めての方に人気の追加生物・便利ツール・着ぐるみスキン（クリックで詳細・テイム手順・レシピをすぐ確認できます）。</p>
+          </div>
+          <button type="button" class="home-toc-open-btn" data-jump-tab="ALL">全アイテム一覧へ →</button>
+        </div>
+        <div id="homeFeaturedGrid" class="home-featured-grid"></div>
       </div>
 
       <!-- ブロック③：サイト全体のもくじ（セクション一覧・2列グリッド） -->
@@ -1838,6 +1912,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261205-12"></script>
+  <script src="app.js?v=20261205-13"></script>
 </body>
 </html>

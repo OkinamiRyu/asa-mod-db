@@ -4267,6 +4267,99 @@ mark.search-hit {
   gap: 18px;
 }
 
+/* Home Hero Eyecatch Banner (Subtle 1px Encyclopedia Dot Texture, Flat 1px Border) */
+.home-hero-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.home-hero-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1 1 320px;
+}
+
+.home-hero-emblem {
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+}
+
+.home-hero-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.home-hero-copy {
+  min-width: 0;
+}
+
+.home-hero-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.home-hero-desc {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.home-hero-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.home-hero-stat {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.home-hero-updated {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
 .home-block {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -4276,6 +4369,14 @@ mark.search-hit {
 
 .home-block-head {
   margin-bottom: 14px;
+}
+
+.home-block-head--row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
 }
 
 .home-block-title {
@@ -4307,8 +4408,21 @@ mark.search-hit {
   min-width: 0;
   background: var(--surface-subtle);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--border-strong);
   border-radius: var(--radius);
   padding: 12px 13px;
+}
+
+.home-step-card--1 {
+  border-top-color: var(--amber-text);
+}
+
+.home-step-card--2 {
+  border-top-color: var(--accent);
+}
+
+.home-step-card--3 {
+  border-top-color: var(--blue);
 }
 
 .home-step-head {
@@ -4380,10 +4494,10 @@ mark.search-hit {
 .home-step-btn {
   width: 100%;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  padding: 9px 10px;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
   text-align: left;
   font-family: inherit;
   background: var(--surface);
@@ -4397,6 +4511,87 @@ mark.search-hit {
 .home-step-btn:hover {
   border-color: var(--accent);
   background: var(--card-hover);
+}
+
+.home-step-thumb {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.home-step-thumb--amber {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber-text);
+}
+
+.home-step-thumb--accent {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.home-step-thumb--blue {
+  background: var(--blue-soft);
+  border-color: var(--blue-border);
+  color: var(--blue);
+}
+
+.home-step-thumb--img {
+  padding: 0;
+  background: var(--bg);
+  border-color: var(--border-strong);
+}
+
+.home-step-thumb--img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-step-thumb--icon {
+  padding: 3px;
+  background: var(--surface-subtle);
+  border-color: var(--blue-border);
+}
+
+.home-step-thumb--icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.home-step-btn-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.home-step-chevron {
+  flex: 0 0 auto;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  line-height: 1;
+  transition: transform 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+.home-step-btn:hover .home-step-chevron {
+  color: var(--accent);
+  transform: translateX(2px);
 }
 
 .home-step-btn-title {
@@ -4524,6 +4719,301 @@ mark.search-hit {
   background: var(--card-hover);
 }
 
+/* 3-Category Visual Cards (4 Real MOD Icons Each) */
+.home-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.home-cat-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+  padding: 12px 13px;
+  text-align: left;
+  font-family: inherit;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--border-strong);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.home-cat-card:hover {
+  background: var(--card-hover);
+}
+
+.home-cat-card--creature {
+  border-top-color: var(--creature-bar);
+}
+
+.home-cat-card--creature:hover {
+  border-color: var(--creature-border);
+  border-top-color: var(--creature-bar);
+}
+
+.home-cat-card--item {
+  border-top-color: var(--blue);
+}
+
+.home-cat-card--item:hover {
+  border-color: var(--blue-border);
+  border-top-color: var(--blue);
+}
+
+.home-cat-card--cosmetic {
+  border-top-color: var(--amber-text);
+}
+
+.home-cat-card--cosmetic:hover {
+  border-color: var(--amber-border);
+  border-top-color: var(--amber-text);
+}
+
+.home-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.home-cat-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.home-cat-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.home-cat-card--creature .home-cat-count {
+  background: var(--creature-soft);
+  color: var(--creature-text);
+  border: 1px solid var(--creature-border);
+}
+
+.home-cat-card--item .home-cat-count {
+  background: var(--blue-soft);
+  color: var(--blue);
+  border: 1px solid var(--blue-border);
+}
+
+.home-cat-card--cosmetic .home-cat-count {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  border: 1px solid var(--amber-border);
+}
+
+.home-cat-icons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.home-cat-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+
+.home-cat-icon-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.home-cat-desc {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.home-recommend-bar {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Home User Pinned / Recent Compact Icon Chips */
+.home-user-bar {
+  margin-top: 12px;
+  padding-top: 11px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home-user-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.home-user-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  margin-right: 2px;
+}
+
+.home-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  padding: 3px 8px 3px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.home-user-chip:hover {
+  border-color: var(--accent);
+  background: var(--card-hover);
+}
+
+.home-user-chip-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  object-fit: contain;
+  flex: 0 0 auto;
+  padding: 1px;
+}
+
+.home-user-chip-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Featured 6 Mini Encyclopedia Cards */
+.home-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.home-featured-card {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 10px 11px;
+  text-align: left;
+  font-family: inherit;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out);
+}
+
+.home-featured-card:hover {
+  border-color: var(--accent);
+  background: var(--card-hover);
+}
+
+.home-featured-thumb {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.home-featured-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.home-featured-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.home-featured-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-featured-mod {
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-featured-point {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Site-wide TOC Cards */
 .home-toc-grid {
   display: grid;
@@ -4646,16 +5136,24 @@ mark.search-hit {
 }
 
 @media (max-width: 980px) {
-  .home-steps-grid {
+  .home-steps-grid,
+  .home-cat-grid {
     grid-template-columns: 1fr;
+  }
+  .home-featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
+  .home-hero-banner {
+    padding: 12px 13px;
+  }
   .home-block {
     padding: 13px 12px;
   }
-  .home-toc-grid {
+  .home-toc-grid,
+  .home-featured-grid {
     grid-template-columns: 1fr;
   }
   .home-search-form {
