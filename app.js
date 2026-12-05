@@ -272,9 +272,18 @@
     updateThemeButton();
   }
 
-  function applyTipsDevice(device, persist) {
-    const normalized = device === 'ps5' ? 'pad' : device;
-    const validDevice = normalized === 'pc' || normalized === 'pad' ? normalized : 'all';
+  function normalizeTipsDevice(device) {
+    if (device === 'pc' || device === 'pad-ps' || device === 'pad-xb' || device === 'all') {
+      return device;
+    }
+    if (device === 'ps5' || device === 'pad') {
+      return 'pad-ps';
+    }
+    return 'all';
+  }
+
+  function applyTipsDevice(device, persist, notify = false) {
+    const validDevice = normalizeTipsDevice(device);
     if (els.tipsSection) els.tipsSection.dataset.deviceFilter = validDevice;
     if (els.tipsContent) els.tipsContent.dataset.deviceFilter = validDevice;
     if (els.tipsDeviceBar) {
@@ -291,18 +300,26 @@
         // Ignore storage errors
       }
     }
+    if (notify) {
+      const labelMap = {
+        all: 'すべて表示に切り替えました',
+        pc: 'キーマウ表示に切り替えました',
+        'pad-ps': '白コン表示に切り替えました',
+        'pad-xb': '黒コン表示に切り替えました',
+      };
+      showToast(labelMap[validDevice] || '表示を切り替えました');
+    }
   }
 
   function loadUserPreferences() {
     let savedTipsDevice = 'all';
     try {
       const td = localStorage.getItem(TIPS_DEVICE_STORAGE_KEY);
-      if (td === 'ps5') savedTipsDevice = 'pad';
-      else if (td === 'all' || td === 'pc' || td === 'pad') savedTipsDevice = td;
+      if (td) savedTipsDevice = normalizeTipsDevice(td);
     } catch {
       // Ignore storage errors
     }
-    applyTipsDevice(savedTipsDevice, false);
+    applyTipsDevice(savedTipsDevice, false, false);
   }
 
   function updateScrollTopButton() {
@@ -1752,6 +1769,57 @@
     return `<div class="detail-temp-wrap">${badgeHtml}<div>${escapeHtml(formatSentenceBreaks(tv))}</div></div>`;
   }
 
+  function buildPadPairHtml(psInnerHtml, xbInnerHtml) {
+    const psIcon = sanitizeImageUrl('icons/icon_pad_ps.png');
+    const xbIcon = sanitizeImageUrl('icons/icon_pad_xb.png');
+    return (
+      `<span class="pad-group" data-pad-type="ps"><img src="${escapeHtml(psIcon)}" alt="" class="pad-img-icon pad-img-icon--ps" aria-hidden="true" />${psInnerHtml}</span>` +
+      `<span class="pad-sep" data-pad-sep>／</span>` +
+      `<span class="pad-group" data-pad-type="xb"><img src="${escapeHtml(xbIcon)}" alt="" class="pad-img-icon pad-img-icon--xb" aria-hidden="true" />${xbInnerHtml}</span>`
+    );
+  }
+
+  function formatPadButtonsHtml(escapedHtml) {
+    if (!escapedHtml) return '';
+    let out = String(escapedHtml);
+
+    // Compound controller combinations first
+    out = out.replace(
+      /L1\s*[＋+]\s*L2\s*\/\s*LB\s*[＋+]\s*LT/g,
+      () =>
+        buildPadPairHtml(
+          '<span class="ps-btn ps-shoulder">L1</span>+<span class="ps-btn ps-shoulder">L2</span>',
+          '<span class="xb-btn xb-shoulder">LB</span>+<span class="xb-btn xb-shoulder">LT</span>'
+        )
+    );
+    out = out.replace(
+      /L1\s*\/\s*LB\s*[＋+]\s*R3\s*\/\s*RS/g,
+      () =>
+        buildPadPairHtml(
+          '<span class="ps-btn ps-shoulder">L1</span>+<span class="ps-btn ps-shoulder">R3</span>',
+          '<span class="xb-btn xb-shoulder">LB</span>+<span class="xb-btn xb-shoulder">RS</span>'
+        )
+    );
+
+    // Simple button pairs (supports both PS/XB and XB/PS order)
+    const pairs = [
+      [/△\s*\/\s*Y/g, '<span class="ps-btn ps-triangle">△</span>', '<span class="xb-btn xb-y">Y</span>'],
+      [/○\s*\/\s*B/g, '<span class="ps-btn ps-circle">○</span>', '<span class="xb-btn xb-b">B</span>'],
+      [/×\s*\/\s*A/g, '<span class="ps-btn ps-cross">×</span>', '<span class="xb-btn xb-a">A</span>'],
+      [/□\s*\/\s*X/g, '<span class="ps-btn ps-square">□</span>', '<span class="xb-btn xb-x">X</span>'],
+      [/(?:L1\s*\/\s*LB|LB\s*\/\s*L1)/g, '<span class="ps-btn ps-shoulder">L1</span>', '<span class="xb-btn xb-shoulder">LB</span>'],
+      [/(?:R1\s*\/\s*RB|RB\s*\/\s*R1)/g, '<span class="ps-btn ps-shoulder">R1</span>', '<span class="xb-btn xb-shoulder">RB</span>'],
+      [/(?:L2\s*\/\s*LT|LT\s*\/\s*L2)/g, '<span class="ps-btn ps-shoulder">L2</span>', '<span class="xb-btn xb-shoulder">LT</span>'],
+      [/(?:R2\s*\/\s*RT|RT\s*\/\s*R2)/g, '<span class="ps-btn ps-shoulder">R2</span>', '<span class="xb-btn xb-shoulder">RT</span>'],
+      [/(?:R3\s*\/\s*RS|RS\s*\/\s*R3)/g, '<span class="ps-btn ps-shoulder">R3</span>', '<span class="xb-btn xb-shoulder">RS</span>'],
+      [/(?:L3\s*\/\s*LS|LS\s*\/\s*L3)/g, '<span class="ps-btn ps-shoulder">L3</span>', '<span class="xb-btn xb-shoulder">LS</span>'],
+    ];
+    for (const [re, psBtn, xbBtn] of pairs) {
+      out = out.replace(re, () => buildPadPairHtml(psBtn, xbBtn));
+    }
+    return out;
+  }
+
   function renderTamingMethodHtml(item) {
     const rawText = (item.tamingMethod || '').trim();
     const isCreature = (item._itemType || item._sheetType) === 'creature';
@@ -1761,11 +1829,11 @@
     const plan = buildTamingSteps(item);
     if (!plan) {
       if (!isCreature) {
-        return `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(rawText))}</div>`;
+        return `<div class="taming-details-text">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(rawText)))}</div>`;
       }
       const firstHeadingIdx = rawText.search(/^\s*【/m);
       if (firstHeadingIdx < 0) {
-        return `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(rawText))}</div>`;
+        return `<div class="taming-details-text">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(rawText)))}</div>`;
       }
       const lead = rawText.slice(0, firstHeadingIdx).trim();
       const keptBlocks = rawText
@@ -1777,13 +1845,13 @@
       if (lead) parts.push(lead);
       if (keptBlocks.length > 0) parts.push(keptBlocks.join('\n'));
       const display = parts.join('\n') || rawText;
-      return `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(display))}</div>`;
+      return `<div class="taming-details-text">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(display)))}</div>`;
     }
 
     const stepsHtml = plan.steps
       .map(
         (step, idx) =>
-          `<li class="taming-step-item"><span class="taming-step-num" aria-hidden="true">${idx + 1}</span><span class="taming-step-text">${escapeHtml(step)}</span></li>`
+          `<li class="taming-step-item"><span class="taming-step-num" aria-hidden="true">${idx + 1}</span><span class="taming-step-text">${formatPadButtonsHtml(escapeHtml(step))}</span></li>`
       )
       .join('');
 
@@ -1800,7 +1868,7 @@
         .map((b) => b.trim())
         .filter((b) => b && !excludedHeadingRe.test(b));
       if (blocks.length > 0) {
-        extraDetailsHtml = `<div class="taming-details-text">${escapeHtml(formatSentenceBreaks(blocks.join('\n')))}</div>`;
+        extraDetailsHtml = `<div class="taming-details-text">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(blocks.join('\n'))))}</div>`;
       }
     }
 
@@ -2109,11 +2177,11 @@
           <summary class="detail-ability-summary">
             <span class="detail-ability-title">${escapeHtml(abilityTitle)}</span>
           </summary>
-          <div class="detail-ability-content">${escapeHtml(formatSentenceBreaks(item.specialAbility))}</div>
+          <div class="detail-ability-content">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(item.specialAbility)))}</div>
         </details>`;
     }
     if (item.description) {
-      bodyHtml += `<div class="detail-desc-box">${escapeHtml(formatSentenceBreaks(item.description))}</div>`;
+      bodyHtml += `<div class="detail-desc-box">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(item.description)))}</div>`;
     }
     if (isStandaloneSaddle) {
       bodyHtml += renderSaddleWikiCardHtml(item, { showSubLink: false });
@@ -2130,7 +2198,7 @@
             valHtml = renderMaterialListHtml(val, item);
           } else if (label === 'サドル・騎乗' && matchedCreatureSaddles.length > 0) {
             const summaryText = omitListedEnParens(val, matchedCreatureSaddles);
-            const noteHtml = `<div class="saddle-ride-summary">${escapeHtml(formatSentenceBreaks(summaryText))}</div>`;
+            const noteHtml = `<div class="saddle-ride-summary">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(summaryText)))}</div>`;
             const cardsHtml = matchedCreatureSaddles
               .map((sItem) => renderSaddleWikiCardHtml(sItem, { showSubLink: true }))
               .join('');
@@ -2138,7 +2206,7 @@
           } else if (linkable) {
             valHtml = renderReferenceChipsHtml(val, item);
           } else {
-            valHtml = escapeHtml(formatSentenceBreaks(val));
+            valHtml = formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(val)));
           }
           return `<div class="detail-field ${full ? 'detail-field-full' : ''}"><div class="detail-label">${escapeHtml(label)}</div><div class="detail-value">${valHtml}</div></div>`;
         })
@@ -2431,12 +2499,12 @@
       const deviceHolder = targetEl.closest('.tips-section-card[data-device-only], [data-device-only]') || targetEl;
       const reqDevice = deviceHolder.dataset ? deviceHolder.dataset.deviceOnly : '';
       const currentFilter = els.tipsContent.dataset.deviceFilter || 'all';
+      const isPadFilter = currentFilter === 'pad' || currentFilter === 'pad-ps' || currentFilter === 'pad-xb';
       if (
-        (reqDevice === 'pc' || reqDevice === 'pad') &&
-        currentFilter !== 'all' &&
-        currentFilter !== reqDevice
+        (reqDevice === 'pc' && currentFilter !== 'all' && currentFilter !== 'pc') ||
+        (reqDevice === 'pad' && currentFilter !== 'all' && !isPadFilter)
       ) {
-        applyTipsDevice('all', false);
+        applyTipsDevice('all', false, false);
       }
     }
     const targetDetails = targetEl.tagName === 'DETAILS' ? targetEl : targetEl.closest('details');
@@ -3402,7 +3470,7 @@
       els.tipsDeviceBar.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-device]');
         if (!btn) return;
-        applyTipsDevice(btn.dataset.device || 'all', true);
+        applyTipsDevice(btn.dataset.device || 'all', true, true);
       });
     }
 
