@@ -5058,6 +5058,23 @@ mark.search-hit {
   gap: 6px;
 }
 
+.detail-temp-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.detail-temp-body {
+  color: var(--text);
+  line-height: 1.58;
+}
+
+.detail-temp-note {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
 .home-featured-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

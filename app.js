@@ -1795,7 +1795,17 @@
     if (!rest) {
       return `<div class="detail-temp-wrap">${badgeHtml}</div>`;
     }
-    return `<div class="detail-temp-wrap">${badgeHtml}<div>${escapeHtml(formatSentenceBreaks(rest))}</div></div>`;
+    const formattedRest = rest.replace(/([^\n（(])[ \t\u3000]*※/g, '$1\n※');
+    const linesHtml = formattedRest
+      .split(/\n+/)
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const cls = line.startsWith('※') ? 'detail-temp-note' : 'detail-temp-body';
+        return `<div class="${cls}">${escapeHtml(formatSentenceBreaks(line))}</div>`;
+      })
+      .join('');
+    return `<div class="detail-temp-wrap">${badgeHtml}<div class="detail-temp-lines">${linesHtml}</div></div>`;
   }
 
   function buildPadLegendHtml() {
