@@ -1798,35 +1798,54 @@
     return `<div class="detail-temp-wrap">${badgeHtml}<div>${escapeHtml(formatSentenceBreaks(rest))}</div></div>`;
   }
 
-  function buildPadPairHtml(psInnerHtml, xbInnerHtml) {
+  function buildPadLegendHtml() {
     const psIcon = sanitizeImageUrl('icons/icon_pad_ps.png');
     const xbIcon = sanitizeImageUrl('icons/icon_pad_xb.png');
     return (
-      `<span class="pad-group" data-pad-type="ps"><img src="${escapeHtml(psIcon)}" alt="" class="pad-img-icon pad-img-icon--ps" aria-hidden="true" />${psInnerHtml}</span>` +
-      `<span class="pad-sep" data-pad-sep>／</span>` +
-      `<span class="pad-group" data-pad-type="xb"><img src="${escapeHtml(xbIcon)}" alt="" class="pad-img-icon pad-img-icon--xb" aria-hidden="true" />${xbInnerHtml}</span>`
+      '<div class="pad-legend" aria-label="コントローラー表記の見方">' +
+      `<span class="pad-legend-item"><img src="${escapeHtml(psIcon)}" alt="" class="pad-img-icon pad-img-icon--ps" aria-hidden="true" /> 左側</span>` +
+      '<span class="pad-legend-sep">／</span>' +
+      `<span class="pad-legend-item"><img src="${escapeHtml(xbIcon)}" alt="" class="pad-img-icon pad-img-icon--xb" aria-hidden="true" /> 右側</span>` +
+      '</div>'
     );
   }
 
-  function formatPadButtonsHtml(escapedHtml) {
+  function buildPadPairHtml(psInnerHtml, xbInnerHtml) {
+    return (
+      `<span class="pad-group" data-pad-type="ps">${psInnerHtml}</span>` +
+      `<span class="pad-sep" data-pad-sep>／</span>` +
+      `<span class="pad-group" data-pad-type="xb">${xbInnerHtml}</span>`
+    );
+  }
+
+  function formatPadButtonsHtml(escapedHtml, opts = {}) {
     if (!escapedHtml) return '';
     let out = String(escapedHtml);
+    let converted = 0;
+    const track = (html) => {
+      converted++;
+      return html;
+    };
 
     // Compound controller combinations first
     out = out.replace(
       /L1\s*[＋+]\s*L2\s*\/\s*LB\s*[＋+]\s*LT/g,
       () =>
-        buildPadPairHtml(
-          '<span class="ps-btn ps-shoulder">L1</span>+<span class="ps-btn ps-shoulder">L2</span>',
-          '<span class="xb-btn xb-shoulder">LB</span>+<span class="xb-btn xb-shoulder">LT</span>'
+        track(
+          buildPadPairHtml(
+            '<span class="ps-btn ps-shoulder">L1</span>+<span class="ps-btn ps-shoulder">L2</span>',
+            '<span class="xb-btn xb-shoulder">LB</span>+<span class="xb-btn xb-shoulder">LT</span>'
+          )
         )
     );
     out = out.replace(
       /L1\s*\/\s*LB\s*[＋+]\s*R3\s*\/\s*RS/g,
       () =>
-        buildPadPairHtml(
-          '<span class="ps-btn ps-shoulder">L1</span>+<span class="ps-btn ps-shoulder">R3</span>',
-          '<span class="xb-btn xb-shoulder">LB</span>+<span class="xb-btn xb-shoulder">RS</span>'
+        track(
+          buildPadPairHtml(
+            '<span class="ps-btn ps-shoulder">L1</span>+<span class="ps-btn ps-shoulder">R3</span>',
+            '<span class="xb-btn xb-shoulder">LB</span>+<span class="xb-btn xb-shoulder">RS</span>'
+          )
         )
     );
 
@@ -1844,7 +1863,10 @@
       [/(?:L3\s*\/\s*LS|LS\s*\/\s*L3)/g, '<span class="ps-btn ps-shoulder">L3</span>', '<span class="xb-btn xb-shoulder">LS</span>'],
     ];
     for (const [re, psBtn, xbBtn] of pairs) {
-      out = out.replace(re, () => buildPadPairHtml(psBtn, xbBtn));
+      out = out.replace(re, () => track(buildPadPairHtml(psBtn, xbBtn)));
+    }
+    if (opts.withLegend && converted > 0) {
+      return `${buildPadLegendHtml()}<div>${out}</div>`;
     }
     return out;
   }
@@ -1858,11 +1880,11 @@
     const plan = buildTamingSteps(item);
     if (!plan) {
       if (!isCreature) {
-        return `<div class="taming-details-text">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(rawText)))}</div>`;
+        return `<div class="taming-details-text">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(rawText)), { withLegend: true })}</div>`;
       }
       const firstHeadingIdx = rawText.search(/^\s*【/m);
       if (firstHeadingIdx < 0) {
-        return `<div class="taming-details-text">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(rawText)))}</div>`;
+        return `<div class="taming-details-text">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(rawText)), { withLegend: true })}</div>`;
       }
       const lead = rawText.slice(0, firstHeadingIdx).trim();
       const keptBlocks = rawText
@@ -1874,7 +1896,7 @@
       if (lead) parts.push(lead);
       if (keptBlocks.length > 0) parts.push(keptBlocks.join('\n'));
       const display = parts.join('\n') || rawText;
-      return `<div class="taming-details-text">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(display)))}</div>`;
+      return `<div class="taming-details-text">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(display)), { withLegend: true })}</div>`;
     }
 
     const stepsHtml = plan.steps
@@ -1901,7 +1923,9 @@
       }
     }
 
-    return `<div class="taming-steps-card"><div class="taming-steps-header">${escapeHtml(plan.title)}</div><ol class="taming-steps-list">${stepsHtml}</ol>${noteHtml}</div>${extraDetailsHtml}`.trim();
+    const combined = `<div class="taming-steps-card"><div class="taming-steps-header">${escapeHtml(plan.title)}</div><ol class="taming-steps-list">${stepsHtml}</ol>${noteHtml}</div>${extraDetailsHtml}`.trim();
+    const hasPad = combined.includes('data-pad-type="ps"');
+    return hasPad ? `${buildPadLegendHtml()}${combined}` : combined;
   }
 
   function resolveMaterialIcon(matName, modId, excludeGlobalIndex) {
@@ -2206,11 +2230,11 @@
           <summary class="detail-ability-summary">
             <span class="detail-ability-title">${escapeHtml(abilityTitle)}</span>
           </summary>
-          <div class="detail-ability-content">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(item.specialAbility)))}</div>
+          <div class="detail-ability-content">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(item.specialAbility)), { withLegend: true })}</div>
         </details>`;
     }
     if (item.description) {
-      bodyHtml += `<div class="detail-desc-box">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(item.description)))}</div>`;
+      bodyHtml += `<div class="detail-desc-box">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(item.description)), { withLegend: true })}</div>`;
     }
     if (isStandaloneSaddle) {
       bodyHtml += renderSaddleWikiCardHtml(item, { showSubLink: false });
@@ -2227,7 +2251,7 @@
             valHtml = renderMaterialListHtml(val, item);
           } else if (label === 'サドル・騎乗' && matchedCreatureSaddles.length > 0) {
             const summaryText = omitListedEnParens(val, matchedCreatureSaddles);
-            const noteHtml = `<div class="saddle-ride-summary">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(summaryText)))}</div>`;
+            const noteHtml = `<div class="saddle-ride-summary">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(summaryText)), { withLegend: true })}</div>`;
             const cardsHtml = matchedCreatureSaddles
               .map((sItem) => renderSaddleWikiCardHtml(sItem, { showSubLink: true }))
               .join('');
@@ -2235,7 +2259,7 @@
           } else if (linkable) {
             valHtml = renderReferenceChipsHtml(val, item);
           } else {
-            valHtml = formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(val)));
+            valHtml = formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(val)), { withLegend: true });
           }
           return `<div class="detail-field ${full ? 'detail-field-full' : ''}"><div class="detail-label">${escapeHtml(label)}</div><div class="detail-value">${valHtml}</div></div>`;
         })

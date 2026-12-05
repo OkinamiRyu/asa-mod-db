@@ -2827,6 +2827,10 @@ mark.search-hit {
   padding: 10px;
 }
 
+#tipsSection:not([data-device-filter="all"]) .pad-legend {
+  display: none !important;
+}
+
 /* Flat section structure (eliminates card-inside-card nesting) */
 .tips-section-card {
   background: transparent;
@@ -3475,6 +3479,36 @@ mark.search-hit {
   border: 1px solid var(--border-strong);
   border-bottom-width: 2px;
   border-radius: 4px;
+}
+
+.pad-legend {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 3px 9px;
+  margin-bottom: 8px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.tips-hero-card .pad-legend {
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+.pad-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pad-legend-sep {
+  color: var(--border-strong);
 }
 
 .pad-group {
