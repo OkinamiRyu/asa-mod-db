@@ -20,7 +20,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261205-11" />
+  <link rel="stylesheet" href="styles.css?v=20261205-12" />
 </head>
 <body>
   <header class="site-header">
@@ -47,29 +47,216 @@
 
   <main class="container main-content">
     <!-- 初心者向け使い方ガイド（折りたたみ可） -->
-    <details class="guide-card" id="beginnerGuide">
-      <summary class="guide-summary">
-        <span>💡 はじめての方へ：このサイトの使い方・見方</span>
-        <span class="guide-toggle-hint">クリックで開閉</span>
-      </summary>
-      <div class="guide-grid">
-        <div class="guide-step">
-          <div class="guide-step-title">① 英語名・日本語どちらでも検索OK</div>
-          <p class="guide-step-text">ゲーム内で見かけた英語名や「望遠鏡」「カワウソ」「収納」などの日本語で検索できます。<br />詳細画面の <strong>英語名コピー</strong> でコピーし、ゲーム内のエングラム検索に貼るとすぐ見つかります。</p>
+    <!-- トップ（ポータル）ビュー -->
+    <section id="homeSection" class="view-section" aria-label="トップ・スタートガイド">
+      <!-- ブロック①：初参加スタートガイド（起動前〜参加直後の3ステップ） -->
+      <div class="home-block">
+        <div class="home-block-head">
+          <h2 class="home-block-title">🚀 初参加スタートガイド</h2>
+          <p class="home-block-sub">初めて参加する方は、上から順番にチェックするとトラブルを防げます（各項目クリックで手順へ直行します）。</p>
         </div>
-        <div class="guide-step">
-          <div class="guide-step-title">② 緑ボタン・青ボタンの見方</div>
-          <p class="guide-step-text">素材や作る場所の <span class="guide-chip-mod">MOD詳細</span> を押すと、今の画面を閉じずに<strong>最大2枚まで横にサブ画面</strong>が開きます。<br /><span class="guide-chip-wiki">Wiki ↗</span> を押すと ARK 公式日本語 Wiki が開きます。</p>
-        </div>
-        <div class="guide-step">
-          <div class="guide-step-title">③ 絞り込み・ピン留め・表示切替</div>
-          <p class="guide-step-text">「<strong>対象MOD</strong>」や <strong>⚙ 実用のみ</strong> / <strong>🦖 生物系</strong> / <strong>✨ スキン系</strong> で素早く絞り込めます。<br />よく使う項目は <strong>★ ピン留め</strong> や <strong>🕒 最近見た</strong> からすぐ呼び出せ、右上のボタンで <strong>☀️ ライト / 🌙 ダーク表示</strong> を切替できます。</p>
+
+        <div class="home-steps-grid">
+          <!-- STEP 1 -->
+          <div class="home-step-card">
+            <div class="home-step-head">
+              <span class="home-step-num">STEP 1</span>
+              <span class="home-step-badge home-step-badge--amber">起動前に実施</span>
+            </div>
+            <h3 class="home-step-title">ゲーム起動前（ARKを閉じた状態で確認！）</h3>
+            <ul class="home-step-links">
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-engine-ini">
+                  <span class="home-step-btn-title">🔊 裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</span>
+                  <span class="home-step-btn-desc">※起動中だと上書きされるため必ず起動前に設定</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-mod-dl">
+                  <span class="home-step-btn-title">🌐 有料DLC・MODの事前ダウンロードは不要</span>
+                  <span class="home-step-btn-desc">本体のみで参加OK・接続時に自動DL</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="home-step-card">
+            <div class="home-step-head">
+              <span class="home-step-num">STEP 2</span>
+              <span class="home-step-badge home-step-badge--accent">プレイ前設定</span>
+            </div>
+            <h3 class="home-step-title">初回起動後（サーバー接続前の初期設定）</h3>
+            <ul class="home-step-links">
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-video">
+                  <span class="home-step-btn-title">⚡ 疑似フルスクリーン ＆ FPS上限60設定</span>
+                  <span class="home-step-btn-desc">配信中の暗転・クラッシュ＆PC高負荷を防止</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-camera">
+                  <span class="home-step-btn-title">👀 画面酔い・まぶしさ対策 ＆ カメラ設定</span>
+                  <span class="home-step-btn-desc">モーションブラー・カメラ振動をOFF</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-ui">
+                  <span class="home-step-btn-title">📊 拡張HUD常時表示 ＆ コンソールアクセスON</span>
+                  <span class="home-step-btn-desc">気温・数値表示と軽量化コマンドの準備</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-keybind">
+                  <span class="home-step-btn-title">⌨️ 「全員追従・全員攻撃」キーの解除（キーマウ必須）</span>
+                  <span class="home-step-btn-desc">拠点ペット総崩れの大事故を予防</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="home-step-card">
+            <div class="home-step-head">
+              <span class="home-step-num">STEP 3</span>
+              <span class="home-step-badge home-step-badge--blue">参加したら</span>
+            </div>
+            <h3 class="home-step-title">キャラ作成〜ワールド参加直後</h3>
+            <ul class="home-step-links">
+              <li>
+                <div class="home-step-split">
+                  <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-char-skin">
+                    <span class="home-step-btn-title">✨ 着ぐるみ・MODスキンの着方（作成時／参加後）</span>
+                    <span class="home-step-btn-desc">画像＆ループアニメで手順を確認</span>
+                  </button>
+                  <div class="home-step-sublinks">
+                    <button type="button" class="home-sub-chip" data-jump-tab="FAQ" data-jump-target="faq-char-skin">作成時の着方 →</button>
+                    <button type="button" class="home-sub-chip" data-jump-tab="FAQ" data-jump-target="faq-ingame-skin">参加後の変更・着脱 →</button>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-lilys-auto">
+                  <span class="home-step-btn-title">☁️ 雲・霧消しの自動実行登録（Lily's Tweaker）</span>
+                  <span class="home-step-btn-desc">ログイン時の毎回の手入力を自動化</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-death-recovery">
+                  <span class="home-step-btn-title">🪦 個人用の墓石（A Personal Grave）を拠点に設置</span>
+                  <span class="home-step-btn-desc">死ぬ前に1個置いて荷物ロストを防止</span>
+                </button>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
-    </details>
+
+      <!-- ブロック②：クイック図鑑検索 ＆ カテゴリ直行バー -->
+      <div class="controls-card home-search-card">
+        <div class="home-search-head">
+          <h2 class="home-search-title">🔍 MOD図鑑クイック検索</h2>
+          <span class="home-search-hint">日本語名・英語名・作る場所・必要素材で検索できます</span>
+        </div>
+        <form id="homeSearchForm" class="home-search-form" role="search">
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="homeSearchInput"
+              class="search-input"
+              placeholder="例：カワウソ / 墓石 / 望遠鏡 / Spyglass / サドル（Enterで検索）"
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary home-search-submit">検索</button>
+        </form>
+        <div class="home-quick-links">
+          <button type="button" class="home-quick-btn" data-home-quick="GROUP:creature">🦖 生物追加MODを見る</button>
+          <button type="button" class="home-quick-btn" data-home-quick="GROUP:item">📦 アイテム・便利ツールを見る</button>
+          <button type="button" class="home-quick-btn" data-home-quick="GROUP:cosmetic">✨ スキン・着ぐるみを見る</button>
+          <button type="button" class="home-quick-btn home-quick-btn--accent" data-jump-tab="TIPS" data-jump-target="tips-mod-creatures">🐾 目的別おすすめ生物＆アイテム早見表</button>
+        </div>
+      </div>
+
+      <!-- ブロック③：サイト全体のもくじ（セクション一覧・2列グリッド） -->
+      <div class="home-block">
+        <div class="home-block-head">
+          <h2 class="home-block-title">📑 サイト全体のもくじ</h2>
+          <p class="home-block-sub">知りたいカテゴリや章へ直接移動できます。</p>
+        </div>
+
+        <div class="home-toc-grid">
+          <div class="home-toc-card">
+            <div class="home-toc-card-head">
+              <h3 class="home-toc-card-title">📖 初心者設定・便利技（全7章）</h3>
+              <button type="button" class="home-toc-open-btn" data-jump-tab="TIPS">すべて開く →</button>
+            </div>
+            <div class="home-toc-chips">
+              <button type="button" class="home-toc-chip" data-jump-tab="TIPS" data-jump-target="tips-pc">① 初期設定</button>
+              <button type="button" class="home-toc-chip" data-jump-tab="TIPS" data-jump-target="tips-commands">② 軽量化・視界コマンド</button>
+              <button type="button" class="home-toc-chip" data-jump-tab="TIPS" data-jump-target="tips-map">③ マップ・ピン</button>
+              <button type="button" class="home-toc-chip" data-jump-tab="TIPS" data-jump-target="tips-build">④ 建築・回収</button>
+              <button type="button" class="home-toc-chip" data-jump-tab="TIPS" data-jump-target="tips-controls">⑤ 基本・ペット操作</button>
+              <button type="button" class="home-toc-chip" data-jump-tab="TIPS" data-jump-target="tips-dino">⑥ 恐竜指示・放浪対策</button>
+              <button type="button" class="home-toc-chip" data-jump-tab="TIPS" data-jump-target="tips-mods">⑦ 導入MOD操作＆おすすめ早見表</button>
+            </div>
+          </div>
+
+          <div class="home-toc-card">
+            <div class="home-toc-card-head">
+              <h3 class="home-toc-card-title">❓ よくある質問（Q&amp;A）</h3>
+              <button type="button" class="home-toc-open-btn" data-jump-tab="FAQ">すべて開く →</button>
+            </div>
+            <div class="home-toc-chips">
+              <button type="button" class="home-toc-chip" data-jump-tab="FAQ" data-jump-target="faq-cat-mod">🌐 サーバー参加・DLC・スキン関連</button>
+              <button type="button" class="home-toc-chip" data-jump-tab="FAQ" data-jump-target="faq-cat-trouble">🔧 音・画面・重さトラブル解決</button>
+              <button type="button" class="home-toc-chip" data-jump-tab="FAQ" data-jump-target="faq-cat-dino">🦖 恐竜・建築のギモン</button>
+            </div>
+          </div>
+
+          <div class="home-toc-card home-toc-card--wide">
+            <div class="home-toc-card-head">
+              <h3 class="home-toc-card-title">🔍 アイテム検索 ＆ 📋 導入中MOD一覧</h3>
+              <span id="homeStatsSummary" class="home-toc-stat">読み込み中…</span>
+            </div>
+            <div class="home-toc-actions">
+              <button type="button" class="home-toc-action-btn" data-jump-tab="ALL">🔍 全アイテム一覧を開く</button>
+              <button type="button" class="home-toc-action-btn" data-jump-tab="INSTALLED">📋 導入中MOD一覧（CurseForgeリンク）を開く</button>
+              <button type="button" id="homeRulesJumpBtn" class="home-toc-action-btn hidden" data-jump-tab="RULES">📜 鯖ルール・設定を開く</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ブロック④：このDBサイトの使い方・見方（旧 #beginnerGuide を移設） -->
+      <details class="guide-card" id="beginnerGuide" open>
+        <summary class="guide-summary">
+          <span>💡 はじめての方へ：このサイトの使い方・見方</span>
+          <span class="guide-toggle-hint">クリックで開閉</span>
+        </summary>
+        <div class="guide-grid">
+          <div class="guide-step">
+            <div class="guide-step-title">① 英語名・日本語どちらでも検索OK</div>
+            <p class="guide-step-text">ゲーム内で見かけた英語名や「望遠鏡」「カワウソ」「収納」などの日本語で検索できます。<br />詳細画面の <strong>英語名コピー</strong> でコピーし、ゲーム内のエングラム検索に貼るとすぐ見つかります。</p>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title">② 緑ボタン・青ボタンの見方</div>
+            <p class="guide-step-text">素材や作る場所の <span class="guide-chip-mod">MOD詳細</span> を押すと、今の画面を閉じずに<strong>最大2枚まで横にサブ画面</strong>が開きます。<br /><span class="guide-chip-wiki">Wiki ↗</span> を押すと ARK 公式日本語 Wiki が開きます。</p>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title">③ 絞り込み・ピン留め・表示切替</div>
+            <p class="guide-step-text">「<strong>対象MOD</strong>」や <strong>⚙ 実用のみ</strong> / <strong>🦖 生物系</strong> / <strong>✨ スキン系</strong> で素早く絞り込めます。<br />よく使う項目は <strong>★ ピン留め</strong> や <strong>🕒 最近見た</strong> からすぐ呼び出せ、右上のボタンで <strong>☀️ ライト / 🌙 ダーク表示</strong> を切替できます。</p>
+          </div>
+        </div>
+      </details>
+    </section>
 
     <!-- アイテム検索ビュー -->
-    <section id="itemsSection" class="view-section">
+    <section id="itemsSection" class="view-section hidden">
       <!-- タイプ別の初心者ワンポイント案内 -->
       <div id="typeTipBanner" class="type-tip-banner hidden"></div>
 
@@ -246,7 +433,7 @@
           </div>
           <div class="tips-cards-grid">
             <!-- Engine.ini -->
-            <div class="tips-item-box tips-item-wide">
+            <div class="tips-item-box tips-item-wide" id="tips-engine-ini">
               <h4 class="tips-item-title">🔊 裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</h4>
               <p class="tips-item-text">初期設定だと別ウィンドウをクリックした際にゲーム音が消えます。以下の手順で常に音が鳴るようにできます。</p>
               <p class="tips-item-tip" role="note">
@@ -281,7 +468,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
 
           <div class="tips-acc-list">
             <!-- ビデオ・グラフィック負荷対策 -->
-            <details class="tips-acc-item">
+            <details class="tips-acc-item" id="tips-acc-video">
               <summary class="tips-acc-summary">
                 <span class="tips-acc-title">⚡ ビデオ・グラフィック負荷対策</span>
                 <span class="tips-acc-meta">4項目</span>
@@ -328,7 +515,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             </details>
 
             <!-- 画面酔い・まぶしさ・カメラ設定 -->
-            <details class="tips-acc-item">
+            <details class="tips-acc-item" id="tips-acc-camera">
               <summary class="tips-acc-summary">
                 <span class="tips-acc-title">👀 画面酔い・まぶしさ対策＆カメラ設定</span>
                 <span class="tips-acc-meta">7項目</span>
@@ -382,7 +569,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             </details>
 
             <!-- UI・詳細タブの必須設定 -->
-            <details class="tips-acc-item">
+            <details class="tips-acc-item" id="tips-acc-ui">
               <summary class="tips-acc-summary">
                 <span class="tips-acc-title">📊 UI・詳細タブの必須設定</span>
                 <span class="tips-acc-meta">7項目</span>
@@ -438,7 +625,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             </details>
 
             <!-- キーバインド変更・誤爆防止 -->
-            <details class="tips-acc-item" data-device-only="pc">
+            <details class="tips-acc-item" id="tips-acc-keybind" data-device-only="pc">
               <summary class="tips-acc-summary">
                 <span class="tips-acc-title">⌨️ キーバインド変更・誤爆防止</span>
                 <span class="tips-acc-meta">キーマウ向け</span>
@@ -1110,7 +1297,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               </div>
             </details>
 
-            <details class="tips-acc-item">
+            <details class="tips-acc-item" id="tips-death-recovery">
               <summary class="tips-acc-summary">
                 <span class="tips-acc-title">🪦 Death Recovery Mod（荷物回収の墓石）</span>
                 <span class="tips-acc-meta">当鯖ルールあり</span>
@@ -1315,9 +1502,9 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
       <div id="faqList" class="faq-groups">
         <!-- カテゴリ①：サーバー参加・DLC・MOD検索まわり -->
         <div class="faq-group" data-faq-group>
-          <h3 class="faq-group-title">🌐 サーバー参加・DLC・MODまわり</h3>
+          <h3 class="faq-group-title" id="faq-cat-mod">🌐 サーバー参加・DLC・MODまわり</h3>
 
-          <details class="faq-item">
+          <details class="faq-item" id="faq-dlc">
             <summary class="faq-question">
               <span class="faq-q-badge">Q</span>
               <span class="faq-q-text">このサーバーで遊ぶのにSteamの有料DLC（Tides of Fortune や Bob's Tall Tales など）は必要ですか？</span>
@@ -1328,7 +1515,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             </div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" id="faq-mod-dl">
             <summary class="faq-question">
               <span class="faq-q-badge">Q</span>
               <span class="faq-q-text">導入MODは事前に自分でダウンロードしておく必要がありますか？</span>
@@ -1393,7 +1580,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             </div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" id="faq-char-skin">
             <summary class="faq-question">
               <span class="faq-q-badge">Q</span>
               <span class="faq-q-text">キャラ作成時に着ぐるみなどのMODスキンはどうやって着ますか？</span>
@@ -1405,7 +1592,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             </div>
           </details>
 
-          <details class="faq-item">
+          <details class="faq-item" id="faq-ingame-skin">
             <summary class="faq-question">
               <span class="faq-q-badge">Q</span>
               <span class="faq-q-text">ゲーム中（ワールド参加後）にMODスキンを変更・着脱するにはどうすればいいですか？</span>
@@ -1423,7 +1610,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
 
         <!-- カテゴリ②：音・画面・トラブル解決 -->
         <div class="faq-group" data-faq-group>
-          <h3 class="faq-group-title">🔧 音・画面・トラブル解決</h3>
+          <h3 class="faq-group-title" id="faq-cat-trouble">🔧 音・画面・トラブル解決</h3>
 
           <details class="faq-item">
             <summary class="faq-question">
@@ -1495,7 +1682,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
 
         <!-- カテゴリ③：恐竜・建築のギモン -->
         <div class="faq-group" data-faq-group>
-          <h3 class="faq-group-title">🦖 恐竜・建築のギモン</h3>
+          <h3 class="faq-group-title" id="faq-cat-dino">🦖 恐竜・建築のギモン</h3>
 
           <details class="faq-item">
             <summary class="faq-question">
@@ -1651,6 +1838,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261205-11"></script>
+  <script src="app.js?v=20261205-12"></script>
 </body>
 </html>

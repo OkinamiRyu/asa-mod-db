@@ -76,6 +76,11 @@
     statBadge: document.getElementById('statBadge'),
     updatedBadge: document.getElementById('updatedBadge'),
     tabList: document.getElementById('tabList'),
+    homeSection: document.getElementById('homeSection'),
+    homeSearchForm: document.getElementById('homeSearchForm'),
+    homeSearchInput: document.getElementById('homeSearchInput'),
+    homeStatsSummary: document.getElementById('homeStatsSummary'),
+    homeRulesJumpBtn: document.getElementById('homeRulesJumpBtn'),
     itemsSection: document.getElementById('itemsSection'),
     modsSection: document.getElementById('modsSection'),
     rulesSection: document.getElementById('rulesSection'),
@@ -870,6 +875,7 @@
     const totalItems = sheets.reduce((sum, s) => sum + s.items.length, 0);
 
     const tabs = [
+      { id: 'HOME', label: '🏠 トップ', count: null },
       { id: 'SEARCH', label: '🔍 アイテム検索', count: totalItems },
       { id: 'INSTALLED', label: '📋 導入中MOD一覧', count: installedCount },
       { id: 'TIPS', label: '📖 初心者設定・便利技', count: null },
@@ -880,6 +886,7 @@
     }
 
     const activeTop =
+      state.activeTab === 'HOME' ||
       state.activeTab === 'INSTALLED' ||
       state.activeTab === 'RULES' ||
       state.activeTab === 'TIPS' ||
@@ -2361,6 +2368,23 @@
     targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function scrollToFaqTarget(targetId) {
+    if (els.faqSearchInput && els.faqSearchInput.value) {
+      els.faqSearchInput.value = '';
+      applyFaqFilter();
+    }
+    const targetEl = targetId ? document.getElementById(targetId) : null;
+    if (!targetEl) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    const targetDetails = targetEl.tagName === 'DETAILS' ? targetEl : targetEl.closest('details.faq-item');
+    if (targetDetails) {
+      targetDetails.open = true;
+    }
+    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function openItemFromHash() {
     const hash = window.location.hash || '';
     if (hash === '#guide' || hash === '#tips') {
@@ -2377,6 +2401,12 @@
     if (hash === '#faq') {
       switchTab('FAQ', { skipHistory: true });
       history.replaceState({ page: state.activeTab }, '', window.location.href);
+      return;
+    }
+    if (hash.startsWith('#faq-')) {
+      switchTab('FAQ', { skipHistory: true });
+      history.replaceState({ page: state.activeTab }, '', window.location.href);
+      scrollToFaqTarget(hash.slice(1));
       return;
     }
     if (!hash.startsWith('#item=')) return;
@@ -2437,6 +2467,7 @@
     }
     const modTypeParsed = parseModTypeTab(target);
     if (
+      target !== 'HOME' &&
       target !== 'ALL' &&
       target !== 'INSTALLED' &&
       target !== 'RULES' &&
@@ -2449,7 +2480,7 @@
     ) {
       target = 'ALL';
     }
-    if (target !== 'INSTALLED' && target !== 'RULES' && target !== 'TIPS' && target !== 'FAQ') {
+    if (target !== 'HOME' && target !== 'INSTALLED' && target !== 'RULES' && target !== 'TIPS' && target !== 'FAQ') {
       state.lastModTab = target;
     }
 
@@ -2464,11 +2495,15 @@
 
     buildTabs();
 
+    const isHome = target === 'HOME';
     const isInstalled = target === 'INSTALLED';
     const isRules = target === 'RULES';
     const isTips = target === 'TIPS';
     const isFaq = target === 'FAQ';
-    els.itemsSection.classList.toggle('hidden', isInstalled || isRules || isTips || isFaq);
+    if (els.homeSection) {
+      els.homeSection.classList.toggle('hidden', !isHome);
+    }
+    els.itemsSection.classList.toggle('hidden', isHome || isInstalled || isRules || isTips || isFaq);
     els.modsSection.classList.toggle('hidden', !isInstalled);
     els.rulesSection.classList.toggle('hidden', !isRules);
     if (els.tipsSection) {
@@ -2478,7 +2513,9 @@
       els.faqSection.classList.toggle('hidden', !isFaq);
     }
 
-    if (isInstalled) {
+    if (isHome) {
+      els.typeTipBanner.classList.add('hidden');
+    } else if (isInstalled) {
       els.typeTipBanner.classList.add('hidden');
       renderInstalledMods();
     } else if (isRules) {
@@ -2563,11 +2600,74 @@
           applyFaqFilter();
         }
         state.visibleLimit = PAGE_SIZE;
-        switchTab('ALL');
+        switchTab('HOME');
         if (window.location.hash) {
-          history.replaceState({ page: 'ALL' }, '', window.location.pathname + window.location.search);
+          history.replaceState({ page: 'HOME' }, '', window.location.pathname + window.location.search);
         }
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    if (els.homeSearchForm && els.homeSearchInput) {
+      els.homeSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const q = (els.homeSearchInput.value || '').trim();
+        state.lastModTab = 'ALL';
+        state.searchQuery = q;
+        els.itemSearchInput.value = q;
+        els.clearSearchBtn.classList.toggle('hidden', !q);
+        state.quickFilter = '';
+        state.visibleLimit = PAGE_SIZE;
+        switchTab('ALL');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    if (els.homeSection) {
+      els.homeSection.addEventListener('click', (e) => {
+        const quickBtn = e.target.closest('[data-home-quick]');
+        if (quickBtn) {
+          const val = quickBtn.dataset.homeQuick || '';
+          state.searchQuery = '';
+          els.itemSearchInput.value = '';
+          els.clearSearchBtn.classList.add('hidden');
+          state.visibleLimit = PAGE_SIZE;
+          if (isGroupTab(val)) {
+            switchTab(val);
+          } else {
+            switchTab('ALL');
+            if (val) {
+              state.quickFilter = val;
+              renderQuickFilters();
+              applyFiltersAndRender();
+            }
+          }
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const jumpBtn = e.target.closest('[data-jump-tab]');
+        if (jumpBtn) {
+          const jumpTab = jumpBtn.dataset.jumpTab;
+          const targetId = jumpBtn.dataset.jumpTarget;
+          if (jumpTab === 'ALL') {
+            state.lastModTab = 'ALL';
+            state.searchQuery = '';
+            els.itemSearchInput.value = '';
+            els.clearSearchBtn.classList.add('hidden');
+          }
+          switchTab(jumpTab);
+          if (jumpTab === 'TIPS' && targetId) {
+            scrollToTipsTarget(targetId);
+          } else if (jumpTab === 'FAQ' && targetId) {
+            scrollToFaqTarget(targetId);
+          } else if (targetId) {
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }
       });
     }
 
@@ -3022,11 +3122,12 @@
           hash === '#tips' ||
           hash.startsWith('#tips-') ||
           hash === '#faq' ||
+          hash.startsWith('#faq-') ||
           hash.startsWith('#item=')
         ) {
           openItemFromHash();
         } else {
-          const targetPage = e.state && e.state.page ? e.state.page : 'ALL';
+          const targetPage = e.state && e.state.page ? e.state.page : 'HOME';
           switchTab(targetPage, { skipHistory: true });
         }
       } finally {
@@ -3054,7 +3155,9 @@
         els.detailModal.classList.contains('hidden')
       ) {
         e.preventDefault();
-        if (state.activeTab === 'INSTALLED') {
+        if (state.activeTab === 'HOME' && els.homeSearchInput) {
+          els.homeSearchInput.focus();
+        } else if (state.activeTab === 'INSTALLED') {
           els.modSearchInput.focus();
         } else if (state.activeTab === 'FAQ' && els.faqSearchInput) {
           els.faqSearchInput.focus();
@@ -3267,10 +3370,16 @@
       const itemCount = allMap.size;
       els.statBadge.textContent = `導入MOD ${modCount}件 / 収録 ${itemCount}件`;
       els.updatedBadge.textContent = formatDate(data.updatedAt);
+      if (els.homeStatsSummary) {
+        els.homeStatsSummary.textContent = `導入MOD ${modCount}件 / 収録 ${itemCount}件`;
+      }
+      if (els.homeRulesJumpBtn) {
+        els.homeRulesJumpBtn.classList.toggle('hidden', (data.serverRules || []).length === 0);
+      }
 
       buildTabs();
       buildModSelector();
-      switchTab('ALL', { skipHistory: true });
+      switchTab('HOME', { skipHistory: true });
       openItemFromHash();
       history.replaceState({ page: state.activeTab }, '', window.location.href);
       historyInitialized = true;
