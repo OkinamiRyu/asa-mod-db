@@ -1756,17 +1756,46 @@
 
   function renderTemperamentFieldHtml(tempText) {
     const tv = (tempText || '').trim();
-    let badgeHtml = '';
-    if (tv.startsWith('攻撃的')) {
-      badgeHtml = '<span class="tag tag-temp-aggro">野生：攻撃的</span>';
-    } else if (tv.startsWith('中立')) {
-      badgeHtml = '<span class="tag tag-temp-neutral">野生：中立</span>';
-    } else if (tv.startsWith('臆病')) {
-      badgeHtml = '<span class="tag tag-temp-skittish">野生：臆病</span>';
-    } else if (tv.startsWith('非攻撃的')) {
-      badgeHtml = '<span class="tag tag-temp-passive">野生：非攻撃的</span>';
+    const specs = [
+      { label: '攻撃的', cls: 'tag-temp-aggro' },
+      { label: '中立', cls: 'tag-temp-neutral' },
+      { label: '臆病', cls: 'tag-temp-skittish' },
+      { label: '非攻撃的', cls: 'tag-temp-passive' },
+    ];
+    const matched = specs.find((s) => tv.startsWith(s.label));
+    if (!matched) {
+      return `<div class="detail-temp-wrap"><div>${escapeHtml(formatSentenceBreaks(tv))}</div></div>`;
     }
-    return `<div class="detail-temp-wrap">${badgeHtml}<div>${escapeHtml(formatSentenceBreaks(tv))}</div></div>`;
+
+    const badgeHtml = `<span class="tag ${matched.cls}">${escapeHtml(matched.label)}</span>`;
+    let rest = tv.slice(matched.label.length).trim();
+
+    if (rest.startsWith('（') || rest.startsWith('(')) {
+      const openCh = rest[0];
+      const closeCh = openCh === '（' ? '）' : ')';
+      let depth = 0;
+      let closeIdx = -1;
+      for (let i = 0; i < rest.length; i++) {
+        if (rest[i] === openCh) depth++;
+        else if (rest[i] === closeCh) {
+          depth--;
+          if (depth === 0) {
+            closeIdx = i;
+            break;
+          }
+        }
+      }
+      if (closeIdx > 0) {
+        const inner = rest.slice(1, closeIdx).trim();
+        const after = rest.slice(closeIdx + 1).trim();
+        rest = after ? `${inner}\n${after}` : inner;
+      }
+    }
+
+    if (!rest) {
+      return `<div class="detail-temp-wrap">${badgeHtml}</div>`;
+    }
+    return `<div class="detail-temp-wrap">${badgeHtml}<div>${escapeHtml(formatSentenceBreaks(rest))}</div></div>`;
   }
 
   function buildPadPairHtml(psInnerHtml, xbInnerHtml) {
@@ -2942,12 +2971,6 @@
     const isRules = target === 'RULES';
     const isTips = target === 'TIPS';
     const isFaq = target === 'FAQ';
-    if (els.shuffleFeaturedBtn) {
-      els.shuffleFeaturedBtn.addEventListener('click', () => {
-        renderRandomFeatured();
-      });
-    }
-
     if (els.homeSection) {
       els.homeSection.classList.toggle('hidden', !isHome);
     }
