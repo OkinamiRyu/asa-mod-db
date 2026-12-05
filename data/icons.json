@@ -1870,5 +1870,9 @@
     "麻酔薬": "icons/vanilla/narcotic.png",
     "黒曜石": "icons/vanilla/obsidian.png",
     "黒真珠": "icons/vanilla/black_pearl.png"
+  },
+  "Lily's Tweaker": {
+    "widgetconfigureautoruncommands": "icons/LilysTweaker/WidgetConfigureAutoRunCommands.png",
+    "_default": "icons/LilysTweaker/WidgetConfigureAutoRunCommands.png"
   }
 }

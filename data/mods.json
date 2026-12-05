@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T17:09:04.000Z",
+  "updatedAt": "2026-12-05T00:31:11.000Z",
   "installedMods": [
     {
       "name": "Super Spyglass Plus",
@@ -245,6 +245,13 @@
       "curseForgeId": "1247925",
       "curseForgeUrl": "https://www.curseforge.com/ark-survival-ascended/mods/botanist-catalogue",
       "notes": "ゲーム内表示名は .uplugin の FriendlyName（Botanist Catalogue - Custom Cosmetics）による（CurseForge名: Botanist Catalogue - Plants & Trees Custom Cosmetics）。VersionName: F59A02C84B81BE92A19A0DABD38989C2 / 作者: Fernandess（Fernandes & Dani） / 公式・非公式サーバー承認済み・収録スキン4種 / 実アセット（.utoc/.ucas）および CurseForge 公式ページより確認。\nCurseForge: https://www.curseforge.com/ark-survival-ascended/mods/botanist-catalogue\nフォルダ: 1247925_9558097"
+    },
+    {
+      "name": "Lily's Tweaker",
+      "description": "サーバー参加時やシングルプレイ読み込み時に、設定済みのクライアント側コンソールコマンドを自動実行できる軽量化・FPS改善ユーティリティMODです（アイテム作成不要・クロスプレイ対応）。\nゲーム内設定UI（キーマウ：F5 ※変更可 ／ コントローラー：△ / Y 2回押し）から、雲・霧の非表示などの描画軽量化コマンドをCSV形式で登録・保存でき、自動実行（Auto Run）と手動実行プロファイル（Manual 1〜4）を切り替えて使えます（※管理者・チートコマンドの権限は付与されません）。",
+      "curseForgeId": "939688",
+      "curseForgeUrl": "https://www.curseforge.com/ark-survival-ascended/mods/lilys-tweaker",
+      "notes": "ゲーム内表示名は .uplugin の FriendlyName（Lily's Tweaker）による。VersionName: A9BCDA144FD5EB96CFA12FBDD94F8C05 / 作者: DelilahEve / クロスプレイ対応 / 実アセット（Manifest_UFSFiles・.utoc/.ucas）および CurseForge 公式ページより確認。\nCurseForge: https://www.curseforge.com/ark-survival-ascended/mods/lilys-tweaker\nフォルダ: 939688_9417761"
     }
   ],
   "modSheets": [
@@ -5952,6 +5959,33 @@
           "specialAbility": "見た目変更（スキン）",
           "applyTarget": "壁掛け看板・すり鉢とすりこぎ・収納ボックス（小）・装飾ボックス（小・中・大） ※植木鉢・B+ Spawnerにも対応",
           "applyMethod": "インベントリのカスタムコスメティックタブから対象設備へ適用。適用後、設備を長押し（Eキー ／ コントローラー：△ / Y 長押し）して専用メニューから植物・エフェクトの種類・サイズ・回転・反転を切替可能。スプレーペイントで色変更も可。"
+        }
+      ]
+    },
+    {
+      "id": "Lily's Tweaker",
+      "name": "Lily's Tweaker",
+      "sheetType": "item",
+      "itemCount": 1,
+      "items": [
+        {
+          "index": 1,
+          "image": "",
+          "enName": "Lily's Tweaker",
+          "jaName": "自動コマンド設定UI(Lily's Tweaker)",
+          "description": "サーバー参加時やシングルプレイ読み込み時に、登録しておいたクライアント側コンソールコマンド（雲・霧のオフなどの描画軽量化・FPS改善コマンド）を自動実行できるユーティリティUI。\nアイテムやエングラムの作成は不要で、導入サーバーに参加すると自動で有効化されます（※管理者コマンドやチートコマンドの権限は付与されません）。",
+          "category": "ツール",
+          "obtainMethod": "作成不要（サーバー参加時に自動有効化）",
+          "dinoName": "",
+          "craftStation": "",
+          "toolUsed": "",
+          "harvestSource": "",
+          "materials": "",
+          "enOriginal": "Auto run commands. Improve FPS. Allows clients to run commands automatically when joining a server with the mod enabled, or having loaded a single-player session.",
+          "notes": "アセット: Content/Assets/WidgetConfigureAutoRunCommands.uasset / BuffLilysTweaker.uasset / CommandProfiles.uasset / SaveStateAutoRunCommands.uasset / SuggestedCommands.uasset（キーマウ：F5 ※変更可 ／ コントローラー：△ / Y 2回押し）",
+          "assetName": "WidgetConfigureAutoRunCommands",
+          "usageType": "実用（機能あり）",
+          "specialAbility": "【設定UIの開き方】\n・キーマウ：F5 キー（設定画面からキー変更可能）\n・コントローラー：△ / Y 2回押し（※ボタン変更不可）\n・その他：選択メニュー（ラジアルメニュー）経由の利用や、HUD上のバフアイコン非表示にも対応\n\n【主な機能】\n・自動実行（Auto Run）：サーバー参加時・マップ読込時に、CSV形式（カンマ区切り）で登録したコマンドを自動実行\n・プロファイル切替：Auto Run に加え、手動実行用の Manual 1〜4 プロファイルを切替可能\n・重要注意：管理者コマンドやチートコマンドの権限を付与するMODではありません（描画・軽量化などクライアント向けコマンド専用）\n\n【公式紹介のFPS改善コマンド例】\n※まず試すなら「r.VolumetricCloud 0,r.VolumetricFog 0」（体積雲・体積霧オフ）だけでも大きなFPS改善が見込めます。\n・r.VolumetricCloud 0（雲オフ）\n・r.VolumetricFog 0（霧オフ）\n・r.EyeAdaptationQuality 0\n・foliage.MaxTrianglesToRender 300000\n・r.Streaming.PoolSize 0\n・r.Nanite.MaxPixelsPerEdge 4\n・r.DynamicGlobalIlluminationMethod 0\n・r.Lumen.ScreenProbeGather.RadianceCache.ProbeResolution 16\n・r.Water.SingleLayer.Reflection 0\n・r.grass.DensityQualityLevel 0\n・Grass.enable 0"
         }
       ]
     }
