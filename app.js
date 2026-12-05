@@ -5,7 +5,6 @@
   const THEME_STORAGE_KEY = 'asa_mod_db_theme_v2';
   const PIN_STORAGE_KEY = 'asa_mod_db_pins';
   const RECENT_STORAGE_KEY = 'asa_mod_db_recent';
-  const VIEW_MODE_STORAGE_KEY = 'asa_mod_db_view_mode';
   const TIPS_DEVICE_STORAGE_KEY = 'asa_mod_db_tips_device';
   const MAX_RECENT = 20;
 
@@ -50,13 +49,7 @@
     icons: {},
     activeTab: '', // 'ALL' | 'INSTALLED' | 'GROUP:<type>' | 'MODTYPE:<type>:<modId>' | <modSheet.id>
     searchQuery: '',
-    category: '',
-    filter2: '',
-    filter3: '',
     quickFilter: '', // '' | 'stations' | 'item' | 'creature' | 'cosmetic' | 'pinned' | 'recent'
-    mobileFiltersOpen: false,
-    sortBy: 'index',
-    viewMode: 'card', // 'card' | 'table'
     visibleLimit: PAGE_SIZE,
     modSearchQuery: '',
     modTypeFilter: '', // '' | 'item' | 'creature' | 'cosmetic'
@@ -105,18 +98,7 @@
     itemSearchInput: document.getElementById('itemSearchInput'),
     clearSearchBtn: document.getElementById('clearSearchBtn'),
     quickFilterBar: document.getElementById('quickFilterBar'),
-    mobileFilterToggle: document.getElementById('mobileFilterToggle'),
-    mobileFilterToggleText: document.getElementById('mobileFilterToggleText'),
-    filterRow: document.getElementById('filterRow'),
-    filterCategory: document.getElementById('filterCategory'),
-    filterObtainLabel: document.getElementById('filterObtainLabel'),
-    filterObtain: document.getElementById('filterObtain'),
-    filterStationLabel: document.getElementById('filterStationLabel'),
-    filterStation: document.getElementById('filterStation'),
-    sortSelect: document.getElementById('sortSelect'),
     resetFiltersBtn: document.getElementById('resetFiltersBtn'),
-    viewCardBtn: document.getElementById('viewCardBtn'),
-    viewTableBtn: document.getElementById('viewTableBtn'),
     resultCount: document.getElementById('resultCount'),
     itemsContainer: document.getElementById('itemsContainer'),
     loadMoreWrap: document.getElementById('loadMoreWrap'),
@@ -205,6 +187,54 @@
     return normalizeText(str).replace(/\s+/g, ' ').trim();
   }
 
+  function cleanInlineName(value) {
+    return String(value || '')
+      .replace(/[\r\n]+/g, ' ')
+      .replace(/[ \t]{2,}/g, ' ')
+      .trim();
+  }
+
+  function isLatinLabel(str) {
+    return /[A-Za-z]/.test(str) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(str);
+  }
+
+  function englishLabelsMatch(a, b) {
+    const compact = (s) => normalizeKey(s).replace(/[^a-z0-9]+/g, '');
+    const left = compact(a);
+    const right = compact(b);
+    return Boolean(left && right && left === right);
+  }
+
+  // 表示専用。item.jaName / item.enName は書き換えない。
+  function getDisplayJaName(item) {
+    const ja = cleanInlineName(item && item.jaName);
+    const en = cleanInlineName(item && item.enName);
+    if (!ja) return en;
+    if (!en || normalizeKey(ja) === normalizeKey(en)) return ja;
+    const match = ja.match(/^(.*?)(?:\s*)([（(])([^（）()]+)([）)])\s*$/);
+    if (!match) return ja;
+    const inner = match[3].trim();
+    const same =
+      normalizeKey(inner) === normalizeKey(en) ||
+      (isLatinLabel(inner) && englishLabelsMatch(inner, en));
+    if (!same) return ja;
+    const stripped = match[1].trim();
+    return stripped || ja;
+  }
+
+  function omitListedEnParens(text, entries) {
+    let out = String(text || '');
+    for (const entry of entries || []) {
+      const en = cleanInlineName(entry && entry.enName);
+      if (!en) continue;
+      out = out.split(`(${en})`).join('').split(`（${en}）`).join('');
+    }
+    return out
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/\s+([、。／])/g, '$1')
+      .trim();
+  }
+
   function getCurrentTheme() {
     return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
   }
@@ -226,20 +256,6 @@
       // Ignore storage errors (e.g. private browsing)
     }
     updateThemeButton();
-  }
-
-  function applyViewMode(mode, persist) {
-    const validMode = mode === 'table' ? 'table' : 'card';
-    state.viewMode = validMode;
-    if (els.viewCardBtn) els.viewCardBtn.classList.toggle('active', validMode === 'card');
-    if (els.viewTableBtn) els.viewTableBtn.classList.toggle('active', validMode === 'table');
-    if (persist) {
-      try {
-        localStorage.setItem(VIEW_MODE_STORAGE_KEY, validMode);
-      } catch {
-        // Ignore storage errors
-      }
-    }
   }
 
   function applyTipsDevice(device, persist) {
@@ -264,18 +280,14 @@
   }
 
   function loadUserPreferences() {
-    let savedViewMode = 'card';
     let savedTipsDevice = 'all';
     try {
-      const vm = localStorage.getItem(VIEW_MODE_STORAGE_KEY);
-      if (vm === 'card' || vm === 'table') savedViewMode = vm;
       const td = localStorage.getItem(TIPS_DEVICE_STORAGE_KEY);
       if (td === 'ps5') savedTipsDevice = 'pad';
       else if (td === 'all' || td === 'pc' || td === 'pad') savedTipsDevice = td;
     } catch {
       // Ignore storage errors
     }
-    applyViewMode(savedViewMode, false);
     applyTipsDevice(savedTipsDevice, false);
   }
 
@@ -749,32 +761,6 @@
     return getSheetTypeOf(sheet);
   }
 
-  function getFilterConfig() {
-    const st = getActiveSheetType();
-    if (st === 'creature') {
-      return {
-        f2Label: 'テイム方法',
-        f2Prop: 'tamingMethod',
-        f3Label: '生息地・スポーン',
-        f3Prop: 'habitat',
-      };
-    }
-    if (st === 'cosmetic') {
-      return {
-        f2Label: '適用対象',
-        f2Prop: 'applyTarget',
-        f3Label: '適用方法',
-        f3Prop: 'applyMethod',
-      };
-    }
-    return {
-      f2Label: '入手方法',
-      f2Prop: 'obtainMethod',
-      f3Label: '作る場所',
-      f3Prop: 'craftStation',
-    };
-  }
-
   function getActiveSourceItems() {
     if (!state.data) return [];
     const sheets = state.data.modSheets || [];
@@ -1139,104 +1125,8 @@
     els.typeTipBanner.classList.remove('hidden');
   }
 
-  function updateMobileFilterToggle() {
-    const activeCount = [state.category, state.filter2, state.filter3].filter(Boolean).length;
-    const arrow = state.mobileFiltersOpen ? '▲' : '▼';
-    const badge = activeCount > 0 ? `（${activeCount}件適用中）` : '';
-    els.mobileFilterToggleText.textContent = `詳細絞り込み・並び替え${badge} ${arrow}`;
-    els.mobileFilterToggle.setAttribute('aria-expanded', String(state.mobileFiltersOpen));
-    els.filterRow.classList.toggle('mobile-open', state.mobileFiltersOpen);
-  }
-
-  function populateSelect(selectEl, values, currentValue) {
-    const counts = new Map();
-    for (const v of values) {
-      if (!v) continue;
-      counts.set(v, (counts.get(v) || 0) + 1);
-    }
-    const sorted = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'ja'));
-    selectEl.innerHTML =
-      '<option value="">すべて</option>' +
-      sorted
-        .map(([val, cnt]) => `<option value="${escapeHtml(val)}">${escapeHtml(val)} (${cnt})</option>`)
-        .join('');
-    if (currentValue && counts.has(currentValue)) {
-      selectEl.value = currentValue;
-    } else {
-      selectEl.value = '';
-    }
-  }
-
-  function getFilterValue(item, prop) {
-    const raw = (item && item[prop] ? String(item[prop]) : '').trim();
-    if (!raw) return '';
-    if (prop === 'tamingMethod') {
-      const firstLine =
-        raw
-          .split('\n')
-          .map((l) => l.trim())
-          .find((l) => l && !l.startsWith('【')) || raw.split('\n')[0].trim();
-      if (/手渡しテイムまたは昏睡テイム|手渡し.*昏睡/.test(firstLine)) return '手渡し・昏睡両対応';
-      if (/拾い上げテイム/.test(firstLine)) return '拾い上げテイム';
-      if (/手渡しテイム/.test(firstLine)) return '手渡しテイム';
-      if (/昏睡テイム/.test(firstLine)) return '昏睡テイム';
-      if (/テイム不可/.test(firstLine)) return 'テイム不可';
-      const cleaned = firstLine.replace(/[（(][^）)]*[）)]/g, '').trim() || firstLine;
-      return cleaned.length > 24 ? `${cleaned.slice(0, 23)}…` : cleaned;
-    }
-    if (prop === 'obtainMethod') {
-      if (/^エングラム/.test(raw) || /エングラム解放/.test(raw)) return 'エングラム解放';
-      if (/エングラム不要/.test(raw)) return 'エングラム不要';
-      if (/作成不要/.test(raw)) return '作成不要';
-      if (/討伐ドロップ/.test(raw)) return '討伐ドロップ';
-      const cleaned = raw.replace(/[（(][^）)]*[）)]/g, '').trim() || raw;
-      return cleaned.length > 24 ? `${cleaned.slice(0, 23)}…` : cleaned;
-    }
-    if (
-      prop === 'habitat' ||
-      prop === 'craftStation' ||
-      prop === 'applyTarget' ||
-      prop === 'applyMethod'
-    ) {
-      const firstLine = raw.split('\n')[0].trim();
-      const cleaned = firstLine.replace(/[（(][^）)]*[）)]/g, '').trim() || firstLine;
-      return cleaned.length > 28 ? `${cleaned.slice(0, 27)}…` : cleaned;
-    }
-    return raw;
-  }
-
-  function rebuildFilterOptions() {
-    const items = getActiveSourceItems();
-    const cfg = getFilterConfig();
-
-    els.filterObtainLabel.textContent = cfg.f2Label;
-    els.filterStationLabel.textContent = cfg.f3Label;
-
-    populateSelect(
-      els.filterCategory,
-      items.map((i) => i.category),
-      state.category
-    );
-    state.category = els.filterCategory.value;
-
-    populateSelect(
-      els.filterObtain,
-      items.map((i) => getFilterValue(i, cfg.f2Prop)),
-      state.filter2
-    );
-    state.filter2 = els.filterObtain.value;
-
-    populateSelect(
-      els.filterStation,
-      items.map((i) => getFilterValue(i, cfg.f3Prop)),
-      state.filter3
-    );
-    state.filter3 = els.filterStation.value;
-  }
-
   function applyFiltersAndRender() {
     const sourceItems = getActiveSourceItems();
-    const cfg = getFilterConfig();
     const tokens = normalizeText(state.searchQuery)
       .split(/\s+/)
       .filter(Boolean);
@@ -1254,9 +1144,6 @@
       ) {
         return false;
       }
-      if (state.category && item.category !== state.category) return false;
-      if (state.filter2 && getFilterValue(item, cfg.f2Prop) !== state.filter2) return false;
-      if (state.filter3 && getFilterValue(item, cfg.f3Prop) !== state.filter3) return false;
       if (tokens.length > 0) {
         for (const tk of tokens) {
           if (!item._searchBlob.includes(tk)) return false;
@@ -1266,29 +1153,17 @@
     });
 
     list = [...list].sort((a, b) => {
-      switch (state.sortBy) {
-        case 'jaName':
-          return (a.jaName || a.enName).localeCompare(b.jaName || b.enName, 'ja');
-        case 'enName':
-          return (a.enName || '').localeCompare(b.enName || '', 'en');
-        case 'category':
-          return (a.category || 'ん').localeCompare(b.category || 'ん', 'ja') || a.index - b.index;
-        default:
-          if (state.quickFilter === 'recent') {
-            return (recentOrder.get(getItemKey(a)) ?? 9999) - (recentOrder.get(getItemKey(b)) ?? 9999);
-          }
-          return a._globalIndex - b._globalIndex;
+      if (state.quickFilter === 'recent') {
+        return (recentOrder.get(getItemKey(a)) ?? 9999) - (recentOrder.get(getItemKey(b)) ?? 9999);
       }
+      return a._globalIndex - b._globalIndex;
     });
 
     state.filteredItems = list;
 
-    const hasActiveFilter = Boolean(
-      state.searchQuery.trim() || state.category || state.filter2 || state.filter3 || state.quickFilter
-    );
+    const hasActiveFilter = Boolean(state.searchQuery.trim() || state.quickFilter);
     els.resetFiltersBtn.classList.toggle('hidden', !hasActiveFilter);
     els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
-    updateMobileFilterToggle();
 
     els.resultCount.textContent = `${sourceItems.length} 件中 ${list.length} 件を表示`;
 
@@ -1345,14 +1220,12 @@
     const list = state.filteredItems;
     const shown = list.slice(0, state.visibleLimit);
     const showModBadge = state.activeTab === 'ALL' || isGroupTab(state.activeTab);
-    const sheetType = getActiveSheetType();
     const tokens = normalizeText(state.searchQuery)
       .split(/\s+/)
       .filter(Boolean);
 
-    if (state.viewMode === 'card') {
-      els.itemsContainer.className = 'items-grid';
-      els.itemsContainer.innerHTML = shown
+    els.itemsContainer.className = 'items-grid';
+    els.itemsContainer.innerHTML = shown
         .map((item) => {
           const itemKey = getItemKey(item);
           const isPinned = state.pinnedKeys.has(itemKey);
@@ -1404,7 +1277,7 @@
               <div class="item-card-top">
                 <div class="item-thumb">${renderIconHtml(item)}</div>
                 <div class="item-headings">
-                  <h3 class="item-ja">${highlightText(item.jaName || item.enName, tokens)}</h3>
+                  <h3 class="item-ja">${highlightText(getDisplayJaName(item), tokens)}</h3>
                   <div class="item-en-line">
                     <span class="item-en">${highlightText(item.enName, tokens)}</span>
                     ${
@@ -1422,90 +1295,6 @@
             </article>`;
         })
         .join('');
-    } else {
-      els.itemsContainer.className = 'items-table-wrap';
-      const shownTypes = new Set(shown.map((i) => i._itemType || sheetType));
-      const isMixedShown = shownTypes.size > 1;
-      const singleType = shownTypes.size === 1 ? [...shownTypes][0] : sheetType;
-      const col4Header = isMixedShown
-        ? 'テイム / 作る場所 / 対象'
-        : singleType === 'creature'
-        ? 'テイム方法'
-        : singleType === 'cosmetic'
-        ? '適用対象'
-        : '作る場所';
-      const col5Header = isMixedShown
-        ? 'エサ / 必要素材 / 適用方法'
-        : singleType === 'creature'
-        ? '大好きなエサ'
-        : singleType === 'cosmetic'
-        ? '適用方法'
-        : '必要素材';
-
-      const formatTableTaming = (item) => {
-        if (!item.tamingMethod) return '';
-        const mode = getFilterValue(item, 'tamingMethod');
-        const tempMatch = item.tamingMethod.match(/【野生の性格】([^\n（(]+)/);
-        const temp = tempMatch ? tempMatch[1].trim() : '';
-        return temp ? `${mode}（野生：${temp}）` : mode;
-      };
-
-      els.itemsContainer.innerHTML = `
-        <table class="items-table">
-          <thead>
-            <tr>
-              <th>画像</th>
-              <th>名称（日本語 / 英語）</th>
-              ${showModBadge ? '<th>MOD</th>' : ''}
-              <th>分類</th>
-              <th>${col4Header}</th>
-              <th>${col5Header}</th>
-              <th>説明</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${shown
-              .map((item) => {
-                const itemKey = getItemKey(item);
-                const isPinned = state.pinnedKeys.has(itemKey);
-                const uncraftable = getUncraftableInfo(item);
-                const rowType = item._itemType || sheetType;
-                const col4Val =
-                  rowType === 'creature'
-                    ? formatTableTaming(item) || item.craftStation || item.applyTarget || '-'
-                    : rowType === 'cosmetic'
-                    ? item.applyTarget || item.craftStation || '-'
-                    : item.craftStation || item.obtainMethod || formatTableTaming(item) || item.applyTarget || '-';
-                const col5Val =
-                  rowType === 'creature'
-                    ? item.favoriteFood || item.materials || item.applyMethod || '-'
-                    : rowType === 'cosmetic'
-                    ? item.applyMethod || item.materials || '-'
-                    : item.materials || item.favoriteFood || item.applyMethod || '-';
-                return `
-              <tr data-global-index="${item._globalIndex}">
-                <td><div class="table-thumb">${renderIconHtml(item)}</div></td>
-                <td>
-                  <div class="table-name-row">
-                    <div>
-                      <div class="table-name-ja">${highlightText(item.jaName || item.enName, tokens)}</div>
-                      <div class="table-name-en">${highlightText(item.enName, tokens)}</div>
-                    </div>
-                    <button type="button" class="card-pin-btn ${isPinned ? 'pinned' : ''}" data-pin-key="${escapeHtml(itemKey)}" aria-pressed="${isPinned}" aria-label="${isPinned ? 'ピン留めを解除' : 'ピン留めする'}" title="${isPinned ? 'ピン留めを解除' : 'ピン留めする'}">${isPinned ? '★' : '☆'}</button>
-                  </div>
-                </td>
-                ${showModBadge ? `<td><span class="tag tag-mod">${escapeHtml(item._modName)}</span></td>` : ''}
-                <td>${uncraftable ? `<span class="tag tag-uncraftable" title="${escapeHtml(uncraftable.reason)}">${escapeHtml(uncraftable.badge)}</span> ` : ''}${item.category ? `<span class="tag tag-cat">${escapeHtml(item.category)}</span>` : ''}</td>
-                <td>${highlightText(col4Val, tokens)}</td>
-                <td>${highlightText(col5Val, tokens)}</td>
-                <td>${highlightText(formatSentenceBreaks(item.description || ''), tokens)}</td>
-              </tr>`;
-              })
-              .join('')}
-          </tbody>
-        </table>`;
-    }
-
     const remaining = list.length - shown.length;
     if (remaining > 0) {
       els.loadMoreBtn.textContent = `さらに表示（残り ${remaining} 件）`;
@@ -1527,7 +1316,19 @@
 
     const getModTypes = (mod) => {
       const matched = sheetByName.get(normalizeText(mod.name));
-      return matched ? getSheetItemTypes(matched) : ['other'];
+      if (!matched) return ['other'];
+      const items = matched.items || [];
+      const utilityOnly =
+        items.length > 0 &&
+        items.every(
+          (item) =>
+            /^widget/i.test(item.assetName || '') &&
+            (item.category || '').trim() === 'ツール' &&
+            !item.craftStation &&
+            !item.materials
+        );
+      if (utilityOnly) return ['other'];
+      return getSheetItemTypes(matched);
     };
 
     const counts = { item: 0, creature: 0, cosmetic: 0, other: 0 };
@@ -1737,7 +1538,10 @@
         if (isNonLinkablePhrase(seg)) {
           return `<span class="ref-chip ref-chip-plain">${renderChipLabelHtml(seg)}</span>`;
         }
-        const wikiUrl = buildWikiSearchUrl(seg);
+        const wikiUrl = sanitizeExternalUrl(buildWikiSearchUrl(seg));
+        if (!wikiUrl) {
+          return `<span class="ref-chip ref-chip-plain">${renderChipLabelHtml(seg)}</span>`;
+        }
         return `<a class="ref-chip ref-chip-wiki" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer" title="ARK日本語Wikiで開く">${renderChipLabelHtml(seg)}<span class="ref-badge">Wiki ↗</span></a>`;
       })
       .join('')}</div>`;
@@ -2008,7 +1812,10 @@
         if (foundMod) {
           return `<button type="button" class="mat-row mat-row-mod" data-open-sub="${foundMod._globalIndex}" title="${escapeHtml(`${foundMod.jaName || foundMod.enName}の詳細を開く`)}">${innerHtml}<span class="mat-row-badge">MOD詳細</span></button>`;
         }
-        const wikiUrl = buildWikiSearchUrl(r.name);
+        const wikiUrl = sanitizeExternalUrl(buildWikiSearchUrl(r.name));
+        if (!wikiUrl) {
+          return `<div class="mat-row mat-row-plain">${innerHtml}</div>`;
+        }
         return `<a class="mat-row mat-row-wiki" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer" title="ARK日本語Wikiで開く">${innerHtml}<span class="mat-row-badge">Wiki ↗</span></a>`;
       })
       .join('');
@@ -2063,10 +1870,11 @@
       ? `<div class="saddle-wiki-note">${escapeHtml(effectParts.join('\n'))}</div>`
       : '';
 
-    const cleanJa = (saddleItem.jaName || saddleItem.enName || '').replace(/[\r\n]+/g, ' ').trim();
-    const cleanEn = (saddleItem.enName || '').replace(/[\r\n]+/g, ' ').trim();
+    const displayJa = getDisplayJaName(saddleItem);
+    const cleanEn = cleanInlineName(saddleItem.enName);
+    const showEn = Boolean(cleanEn && normalizeKey(cleanEn) !== normalizeKey(displayJa));
 
-    return `<div class="saddle-wiki-card"><div class="saddle-wiki-head"><div class="saddle-wiki-icon">${renderIconHtml(saddleItem)}</div><div class="saddle-wiki-titles"><div class="saddle-wiki-ja">${escapeHtml(cleanJa)}${uncraftBadgeHtml ? ` ${uncraftBadgeHtml}` : ''}</div>${cleanEn ? `<div class="saddle-wiki-en">${escapeHtml(cleanEn)}</div>` : ''}</div>${subBtnHtml}</div><div class="saddle-wiki-specs"><div class="saddle-wiki-spec-cell"><div class="saddle-wiki-spec-label">エングラム解放Lv</div><div class="saddle-wiki-spec-val">${escapeHtml(lv)}</div></div><div class="saddle-wiki-spec-cell"><div class="saddle-wiki-spec-label">消費EP</div><div class="saddle-wiki-spec-val">${escapeHtml(ep)}</div></div></div><div class="saddle-wiki-station-row"><span class="saddle-wiki-station-label">作る場所</span><span class="saddle-wiki-station-val">${stationHtml}</span></div><div class="saddle-wiki-mats-head">クラフトに必要な素材</div><div class="saddle-wiki-mats-body">${matsHtml}</div>${noteHtml}</div>`.trim();
+    return `<div class="saddle-wiki-card"><div class="saddle-wiki-head"><div class="saddle-wiki-icon">${renderIconHtml(saddleItem)}</div><div class="saddle-wiki-titles"><div class="saddle-wiki-ja">${escapeHtml(displayJa)}${uncraftBadgeHtml ? ` ${uncraftBadgeHtml}` : ''}</div>${showEn ? `<div class="saddle-wiki-en">${escapeHtml(cleanEn)}</div>` : ''}</div>${subBtnHtml}</div><div class="saddle-wiki-specs"><div class="saddle-wiki-spec-cell"><div class="saddle-wiki-spec-label">エングラム解放Lv</div><div class="saddle-wiki-spec-val">${escapeHtml(lv)}</div></div><div class="saddle-wiki-spec-cell"><div class="saddle-wiki-spec-label">消費EP</div><div class="saddle-wiki-spec-val">${escapeHtml(ep)}</div></div></div><div class="saddle-wiki-station-row"><span class="saddle-wiki-station-label">作る場所</span><span class="saddle-wiki-station-val">${stationHtml}</span></div><div class="saddle-wiki-mats-head">クラフトに必要な素材</div><div class="saddle-wiki-mats-body">${matsHtml}</div>${noteHtml}</div>`.trim();
   }
 
   function stripVariantPrefix(name) {
@@ -2204,11 +2012,11 @@
         </div>`;
     }
     if (item._isVanillaRef) {
-      const wikiUrl = buildWikiSearchUrl(item.jaName || item.enName);
+      const wikiUrl = sanitizeExternalUrl(buildWikiSearchUrl(item.jaName || item.enName));
       bodyHtml += `
         <div class="vanilla-notice">
           <span>ℹ️ ARK本体の基本素材です（MOD専用アイテムではありません）</span>
-          <a class="vanilla-notice-link" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer">ARK日本語Wikiで見る ↗</a>
+          ${wikiUrl ? `<a class="vanilla-notice-link" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer">ARK日本語Wikiで見る ↗</a>` : ''}
         </div>`;
     }
     if (item.specialAbility) {
@@ -2236,7 +2044,8 @@
           } else if (label === '必要素材') {
             valHtml = renderMaterialListHtml(val, item);
           } else if (label === 'サドル・騎乗' && matchedCreatureSaddles.length > 0) {
-            const noteHtml = `<div class="saddle-ride-summary">${escapeHtml(formatSentenceBreaks(val))}</div>`;
+            const summaryText = omitListedEnParens(val, matchedCreatureSaddles);
+            const noteHtml = `<div class="saddle-ride-summary">${escapeHtml(formatSentenceBreaks(summaryText))}</div>`;
             const cardsHtml = matchedCreatureSaddles
               .map((sItem) => renderSaddleWikiCardHtml(sItem, { showSubLink: true }))
               .join('');
@@ -2261,7 +2070,7 @@
       if (produced.length > previewMax) {
         const rest = produced.slice(previewMax, previewMax + extraMax);
         const overflow = produced.length - previewMax - rest.length;
-        extraHtml = `<details class="detail-sub-box" style="margin-top:8px;padding-top:8px;"><summary>残り ${produced.length - previewMax} 件を表示</summary><div style="margin-top:8px;">${renderModItemChips(rest)}${overflow > 0 ? `<p class="rule-note" style="margin-top:8px;">※ほか ${overflow} 件あります。一覧の「作る場所」絞り込みから全件確認できます。</p>` : ''}</div></details>`.trim();
+        extraHtml = `<details class="detail-sub-box" style="margin-top:8px;padding-top:8px;"><summary>残り ${produced.length - previewMax} 件を表示</summary><div style="margin-top:8px;">${renderModItemChips(rest)}${overflow > 0 ? `<p class="rule-note" style="margin-top:8px;">※ほか ${overflow} 件あります。検索欄に設備名を入力すると全件確認できます。</p>` : ''}</div></details>`.trim();
       }
       bodyHtml += `<div class="detail-field detail-field-full"><div class="detail-label">この設備・対象で作れる／得られるもの（${produced.length}件）</div><div class="detail-value">${previewHtml}${extraHtml}</div></div>`;
     }
@@ -2304,7 +2113,7 @@
     const hasImg = Boolean(url);
     wrapEl.classList.toggle('is-zoomable', hasImg);
     if (hasImg) {
-      const name = item.jaName || item.enName || 'アイテム';
+      const name = getDisplayJaName(item) || 'アイテム';
       wrapEl.setAttribute('role', 'button');
       wrapEl.setAttribute('tabindex', '0');
       wrapEl.setAttribute('aria-label', `${name}の画像を拡大表示`);
@@ -2321,7 +2130,9 @@
     if (!item || !els.imageLightbox || !els.imageLightboxImg) return;
     const url = resolveIconUrl(item);
     if (!url) return;
-    const title = item.jaName || item.enName || '';
+    const title = getDisplayJaName(item) || '';
+    const cardEl = els.imageLightbox.querySelector('.image-lightbox-card');
+    if (cardEl) cardEl.classList.remove('is-wide');
     const stageEl = els.imageLightboxImg.parentElement;
     const updateStageSize = () => {
       if (!stageEl) return;
@@ -2343,9 +2154,35 @@
       els.imageLightboxTitle.textContent = title;
     }
     if (els.imageLightboxEn) {
-      const showEn = Boolean(item.enName && item.enName !== title);
+      const showEn = Boolean(item.enName && normalizeKey(item.enName) !== normalizeKey(title));
       els.imageLightboxEn.textContent = showEn ? item.enName : '';
       els.imageLightboxEn.classList.toggle('hidden', !showEn);
+    }
+    els.imageLightbox.classList.remove('hidden');
+  }
+
+  function openGuideImageLightbox(imgEl) {
+    if (!imgEl || !els.imageLightbox || !els.imageLightboxImg) return;
+    const safeUrl = sanitizeImageUrl(imgEl.getAttribute('src') || '');
+    if (!safeUrl) return;
+    const caption = (imgEl.getAttribute('alt') || '').trim() || '解説画像';
+    const cardEl = els.imageLightbox.querySelector('.image-lightbox-card');
+    if (cardEl) cardEl.classList.add('is-wide');
+    const stageEl = els.imageLightboxImg.parentElement;
+    if (stageEl) stageEl.classList.remove('is-compact');
+    els.imageLightboxImg.onload = null;
+    els.imageLightboxImg.src = safeUrl;
+    els.imageLightboxImg.alt = caption;
+    if (els.imageLightboxMod) {
+      els.imageLightboxMod.textContent = '';
+      els.imageLightboxMod.classList.add('hidden');
+    }
+    if (els.imageLightboxTitle) {
+      els.imageLightboxTitle.textContent = caption;
+    }
+    if (els.imageLightboxEn) {
+      els.imageLightboxEn.textContent = '';
+      els.imageLightboxEn.classList.add('hidden');
     }
     els.imageLightbox.classList.remove('hidden');
   }
@@ -2353,6 +2190,8 @@
   function closeImageLightbox() {
     if (!els.imageLightbox || els.imageLightbox.classList.contains('hidden')) return;
     els.imageLightbox.classList.add('hidden');
+    const cardEl = els.imageLightbox.querySelector('.image-lightbox-card');
+    if (cardEl) cardEl.classList.remove('is-wide');
     if (els.imageLightboxImg) {
       els.imageLightboxImg.src = '';
     }
@@ -2367,7 +2206,7 @@
 
     renderModalIcon(els.modalIconWrap, item);
     els.modalModTag.textContent = item._modName;
-    els.modalTitle.textContent = item.jaName || item.enName;
+    els.modalTitle.textContent = getDisplayJaName(item);
     els.modalEnName.textContent = item.enName || '';
     els.copyEnBtn.classList.toggle('hidden', !item.enName);
     els.copyEnBtn.dataset.copy = item.enName || '';
@@ -2421,11 +2260,11 @@
     // Render Sub1
     const s1 = state.sub1Item;
     els.subModalDialog.classList.remove('hidden');
-    const mainName = state.mainItem ? state.mainItem.jaName || state.mainItem.enName : '';
+    const mainName = state.mainItem ? getDisplayJaName(state.mainItem) : '';
     els.subBannerLabel.textContent = `サブ画面①（「${mainName}」の関連）`;
     renderModalIcon(els.subIconWrap, s1);
     els.subModTag.textContent = s1._modName;
-    els.subTitle.textContent = s1.jaName || s1.enName;
+    els.subTitle.textContent = getDisplayJaName(s1);
     els.subEnName.textContent = s1.enName || '';
     els.subCopyEnBtn.classList.toggle('hidden', !s1.enName);
     els.subCopyEnBtn.dataset.copy = s1.enName || '';
@@ -2442,14 +2281,14 @@
     const s2 = state.sub2Stack[state.sub2Stack.length - 1];
     els.subModalDialog2.classList.remove('hidden');
     els.sub2BackBtn.classList.toggle('hidden', state.sub2Stack.length <= 1);
-    const sub1Name = s1.jaName || s1.enName;
+    const sub1Name = getDisplayJaName(s1);
     els.sub2BannerLabel.textContent =
       state.sub2Stack.length > 1
         ? `サブ画面②（階層 ${state.sub2Stack.length + 1}）`
         : `サブ画面②（「${sub1Name}」の関連）`;
     renderModalIcon(els.sub2IconWrap, s2);
     els.sub2ModTag.textContent = s2._modName;
-    els.sub2Title.textContent = s2.jaName || s2.enName;
+    els.sub2Title.textContent = getDisplayJaName(s2);
     els.sub2EnName.textContent = s2.enName || '';
     els.sub2CopyEnBtn.classList.toggle('hidden', !s2.enName);
     els.sub2CopyEnBtn.dataset.copy = s2.enName || '';
@@ -2616,8 +2455,6 @@
 
     state.activeTab = target;
     state.visibleLimit = PAGE_SIZE;
-    state.filter2 = '';
-    state.filter3 = '';
     state.quickFilter = '';
 
     if (!opts.skipHistory && !isRestoringHistory && historyInitialized && prevTab !== target) {
@@ -2658,7 +2495,6 @@
       els.resetModBtn.classList.toggle('hidden', target === 'ALL');
       updateTypeTipBanner();
       renderQuickFilters();
-      rebuildFilterOptions();
       applyFiltersAndRender();
     }
   }
@@ -2701,17 +2537,10 @@
 
   function resetItemFilters() {
     state.searchQuery = '';
-    state.category = '';
-    state.filter2 = '';
-    state.filter3 = '';
     state.quickFilter = '';
     state.visibleLimit = PAGE_SIZE;
     els.itemSearchInput.value = '';
-    els.filterCategory.value = '';
-    els.filterObtain.value = '';
-    els.filterStation.value = '';
     renderQuickFilters();
-    rebuildFilterOptions();
     applyFiltersAndRender();
   }
 
@@ -2725,12 +2554,7 @@
         }
         state.searchQuery = '';
         els.itemSearchInput.value = '';
-        state.category = '';
-        state.filter2 = '';
-        state.filter3 = '';
         state.quickFilter = '';
-        state.sortBy = 'index';
-        els.sortSelect.value = 'index';
         state.modSearchQuery = '';
         state.modTypeFilter = '';
         els.modSearchInput.value = '';
@@ -2756,15 +2580,7 @@
         state.searchQuery = '';
         els.itemSearchInput.value = '';
         els.clearSearchBtn.classList.add('hidden');
-        state.category = '';
-        state.filter2 = '';
-        state.filter3 = '';
         state.quickFilter = '';
-        els.filterCategory.value = '';
-        els.filterObtain.value = '';
-        els.filterStation.value = '';
-        state.sortBy = 'index';
-        els.sortSelect.value = 'index';
         state.visibleLimit = PAGE_SIZE;
         switchTab('ALL');
         return;
@@ -2846,21 +2662,10 @@
       }
       const chip = e.target.closest('[data-quick]');
       if (!chip) return;
-      const prevSheetType = getActiveSheetType();
       state.quickFilter = chip.dataset.quick;
       state.visibleLimit = PAGE_SIZE;
-      if (getActiveSheetType() !== prevSheetType) {
-        state.filter2 = '';
-        state.filter3 = '';
-      }
       renderQuickFilters();
-      rebuildFilterOptions();
       applyFiltersAndRender();
-    });
-
-    els.mobileFilterToggle.addEventListener('click', () => {
-      state.mobileFiltersOpen = !state.mobileFiltersOpen;
-      updateMobileFilterToggle();
     });
 
     let searchDebounceTimer = null;
@@ -2901,41 +2706,8 @@
       runSearchNow('');
     });
 
-    els.filterCategory.addEventListener('change', (e) => {
-      state.category = e.target.value;
-      state.visibleLimit = PAGE_SIZE;
-      applyFiltersAndRender();
-    });
-
-    els.filterObtain.addEventListener('change', (e) => {
-      state.filter2 = e.target.value;
-      state.visibleLimit = PAGE_SIZE;
-      applyFiltersAndRender();
-    });
-
-    els.filterStation.addEventListener('change', (e) => {
-      state.filter3 = e.target.value;
-      state.visibleLimit = PAGE_SIZE;
-      applyFiltersAndRender();
-    });
-
-    els.sortSelect.addEventListener('change', (e) => {
-      state.sortBy = e.target.value;
-      applyFiltersAndRender();
-    });
-
     els.resetFiltersBtn.addEventListener('click', resetItemFilters);
     els.emptyResetBtn.addEventListener('click', resetItemFilters);
-
-    els.viewCardBtn.addEventListener('click', () => {
-      applyViewMode('card', true);
-      renderItemsList();
-    });
-
-    els.viewTableBtn.addEventListener('click', () => {
-      applyViewMode('table', true);
-      renderItemsList();
-    });
 
     els.loadMoreBtn.addEventListener('click', () => {
       state.visibleLimit += PAGE_SIZE;
@@ -3152,13 +2924,7 @@
         const searchJumpBtn = e.target.closest('[data-search-jump]');
         if (searchJumpBtn) {
           const query = (searchJumpBtn.dataset.searchJump || '').trim();
-          state.category = '';
-          state.filter2 = '';
-          state.filter3 = '';
           state.quickFilter = '';
-          els.filterCategory.value = '';
-          els.filterObtain.value = '';
-          els.filterStation.value = '';
           state.searchQuery = query;
           els.itemSearchInput.value = query;
           state.visibleLimit = PAGE_SIZE;
@@ -3180,6 +2946,11 @@
             e.preventDefault();
             scrollToTipsTarget(targetId);
           }
+          return;
+        }
+        const guideImg = e.target.closest('img.tips-guide-img');
+        if (guideImg) {
+          openGuideImageLightbox(guideImg);
         }
       });
     }
@@ -3193,6 +2964,11 @@
 
     if (els.faqSection) {
       els.faqSection.addEventListener('click', (e) => {
+        const guideImg = e.target.closest('img.tips-guide-img');
+        if (guideImg) {
+          openGuideImageLightbox(guideImg);
+          return;
+        }
         const copyBtn = e.target.closest('[data-tips-copy]');
         if (copyBtn) {
           copyText(copyBtn.dataset.tipsCopy);
@@ -3319,6 +3095,23 @@
 
       const data = await modsRes.json();
       const icons = iconsRes && iconsRes.ok ? await iconsRes.json() : {};
+
+      const EXCLUDED_MODS = new Set([
+        'Pulse Arcana - Roleplay Classes and Magic Mod',
+        'ASACD',
+        'Fall Damage Shield',
+        'Der Dino Finder',
+        'Shiba Inu Companion',
+        'The New Legion QoL',
+        'KillCam',
+        'MuchStuffPack',
+        "Wall'n'Floor Decor",
+        'Hatzegopteryx Kukulkan',
+      ]);
+      data.installedMods = (data.installedMods || []).filter((mod) => !EXCLUDED_MODS.has(mod.name));
+      data.modSheets = (data.modSheets || []).filter(
+        (sheet) => !EXCLUDED_MODS.has(sheet.name) && !EXCLUDED_MODS.has(sheet.id)
+      );
 
       const HIDDEN_PUBLIC_ASSETS = new Set([
         'primalitem_admintool',

@@ -316,7 +316,7 @@ function parseModItemSheet_(sheet) {
     // 生物系シート内のサドル・アイテム行など、個別列が無い場合は「特殊能力・用途」内の見出しから自動抽出
     if (specialAbility) {
       if (!obtainMethod) {
-        const mObt = specialAbility.match(/【(?:入手方法|解放レベル・入手方法|解放レベル)】([^\n]+)/);
+        const mObt = specialAbility.match(/【(?:入手方法|解放レベル・入手方法|解放レベル・必要EP|解放レベル)】([^\n]+)/);
         if (mObt) obtainMethod = mObt[1].trim();
       }
       if (!craftStation) {

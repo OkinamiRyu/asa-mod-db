@@ -20,7 +20,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261205-5" />
+  <link rel="stylesheet" href="styles.css?v=20261205-11" />
 </head>
 <body>
   <header class="site-header">
@@ -128,52 +128,12 @@
         <!-- クイック絞り込みチップ -->
         <div id="quickFilterBar" class="quick-filter-bar hidden" role="group" aria-label="クイック絞り込み"></div>
 
-        <!-- スマホ用：詳細絞り込み折りたたみボタン -->
-        <button type="button" id="mobileFilterToggle" class="mobile-filter-toggle" aria-expanded="false">
-          <span id="mobileFilterToggleText">詳細絞り込み・並び替え ▼</span>
-        </button>
-
-        <div id="filterRow" class="filter-row">
-          <div class="filter-group">
-            <label for="filterCategory" class="filter-label">分類</label>
-            <select id="filterCategory" class="filter-select">
-              <option value="">すべて</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label for="filterObtain" id="filterObtainLabel" class="filter-label">入手方法</label>
-            <select id="filterObtain" class="filter-select">
-              <option value="">すべて</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label for="filterStation" id="filterStationLabel" class="filter-label">作る場所</label>
-            <select id="filterStation" class="filter-select">
-              <option value="">すべて</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label for="sortSelect" class="filter-label">並び替え</label>
-            <select id="sortSelect" class="filter-select">
-              <option value="index">登録順</option>
-              <option value="jaName">日本語名順</option>
-              <option value="enName">英語名順</option>
-              <option value="category">分類順</option>
-            </select>
-          </div>
-
-          <div class="filter-actions">
-            <button type="button" id="resetFiltersBtn" class="btn btn-ghost hidden">条件をリセット</button>
-            <div class="view-toggle" role="group" aria-label="表示形式">
-              <button type="button" id="viewCardBtn" class="toggle-btn active" title="カード表示">カード</button>
-              <button type="button" id="viewTableBtn" class="toggle-btn" title="リスト表示">リスト</button>
-            </div>
-          </div>
-        </div>
-
         <div class="result-bar">
-          <span id="resultCount" class="result-count"></span>
-          <span class="result-hint">アイテムをクリックすると詳細を表示します（素材・設備リンクからサブ画面やWikiも開けます）</span>
+          <div class="result-bar-main">
+            <span id="resultCount" class="result-count"></span>
+            <span class="result-hint">アイテムをクリックすると詳細を表示します（素材・設備リンクからサブ画面やWikiも開けます）</span>
+          </div>
+          <button type="button" id="resetFiltersBtn" class="btn btn-ghost btn-sm hidden">条件をリセット</button>
         </div>
       </div>
 
@@ -546,6 +506,32 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                   </li>
                 </ol>
                 <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
+
+            <details class="tips-acc-item" id="tips-lilys-auto">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">⚡ 毎回自動で適用する（Lily's Tweaker）</span>
+                <span class="tips-acc-meta">ログイン時に実行</span>
+              </summary>
+              <div class="tips-acc-body">
+                <p class="tips-item-text">当サーバーでは <button type="button" class="tips-search-link" data-search-jump="Lily's Tweaker">Lily's Tweaker</button> を使って、登録した描画コマンドをサーバー参加時に自動実行できます。追加アイテムやエングラムはありません。</p>
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 画面を開く</strong></p>
+                    <p class="tips-step-desc">
+                      <span data-device-only="pc"><strong>⌨️ キーマウ</strong>：<kbd>F5</kbd>（設定画面から変更可）</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><strong>🎮 コントローラー</strong>：<span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> を <strong>2回押し</strong></span>
+                    </p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. カンマ区切りで貼り付けて保存</strong></p>
+                    <p class="tips-step-desc"><strong>Class of Command</strong> を <strong>Auto Run</strong> にし、<strong>Terminal Format</strong> に下の定番セットを貼り付けて <strong>Save</strong> します。区切りは <code>|</code> ではなく半角カンマ <code>,</code> です。夜も明るく固定したい場合は末尾に <code>,gamma 2.8</code> を足せます。元に戻すときは欄を空にして保存し、ゲームを再起動してください。</p>
+                    <p class="tips-copy-row">
+                      <code class="tips-cmd-code">r.VolumetricCloud 0,r.VolumetricFog 0,r.fog 0</code>
+                      <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.VolumetricCloud 0,r.VolumetricFog 0,r.fog 0">コピー</button>
+                    </p>
+                  </li>
+                </ol>
               </div>
             </details>
 
@@ -1094,6 +1080,36 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               </div>
             </details>
 
+            <details class="tips-acc-item" id="tips-lilys-tweaker">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">⚡ Lily's Tweaker（軽量化コマンド自動実行）</span>
+                <span class="tips-acc-meta">ログイン時に実行</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 画面を開く</strong></p>
+                    <p class="tips-step-desc">
+                      <span data-device-only="pc"><strong>⌨️ キーマウ</strong>：<kbd>F5</kbd>（設定画面から変更可）</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><strong>🎮 コントローラー</strong>：<span class="ps-btn ps-triangle">△</span> / <span class="xb-btn xb-y">Y</span> を <strong>2回押し</strong></span>
+                      。タイトルは <strong>Lily's Tweaker</strong>、設定欄は <strong>AUTO-RUN COMMAND SETUP</strong> です。
+                    </p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. Auto Run にカンマ区切りで保存</strong></p>
+                    <p class="tips-step-desc"><strong>Class of Command</strong> で <strong>Auto Run</strong> を選び、<strong>Terminal Format</strong> へ貼り付けて <strong>Save</strong> します。区切りは半角カンマ <code>,</code> です。</p>
+                    <p class="tips-copy-row">
+                      <code class="tips-cmd-code">r.VolumetricCloud 0,r.VolumetricFog 0,r.fog 0</code>
+                      <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.VolumetricCloud 0,r.VolumetricFog 0,r.fog 0">コピー</button>
+                    </p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 手動プロファイルは4枠</strong></p>
+                    <p class="tips-step-desc"><strong>Manual 1</strong>〜<strong>Manual 4</strong> は自動実行されません。洞窟用やスクリーンショット用など、必要なときだけ <strong>Class of Command</strong> を切り替えて <strong>Save</strong> します。やめるときは <strong>Back</strong> で閉じられます。</p>
+                  </li>
+                </ol>
+              </div>
+            </details>
+
             <details class="tips-acc-item">
               <summary class="tips-acc-summary">
                 <span class="tips-acc-title">🪦 Death Recovery Mod（荷物回収の墓石）</span>
@@ -1376,6 +1392,33 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <p class="faq-link-row"><button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-mods">📖 初心者設定 ⑦（目的別おすすめMOD生物＆アイテム早見表を見る）</button></p>
             </div>
           </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">キャラ作成時に着ぐるみなどのMODスキンはどうやって着ますか？</span>
+            </summary>
+            <div class="faq-answer">
+              <p>キャラ作成画面の上部にある<strong>「装飾品」</strong>タブを開き、左側の<strong>「シャツ → カスタム装飾品」</strong>から着たいスキンを選んで右側の<strong>胴スロット</strong>へ装着すると反映されます（※複数色あるMODスキンは番号付きのフォルダアイコンを開くと中に入っています）。</p>
+              <img src="icons/guide_char_create_skin.png" alt="キャラ作成画面の装飾品タブでカスタム装飾品からスキンを装着する手順" class="tips-guide-img faq-guide-img" loading="lazy" />
+              <p class="faq-guide-note">※画像クリックで拡大できます ／ キャラ作成時に付け忘れても、ワールド参加後にインベントリからいつでも着脱できます。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">ゲーム中（ワールド参加後）にMODスキンを変更・着脱するにはどうすればいいですか？</span>
+            </summary>
+            <div class="faq-answer">
+              <p>自分のインベントリ（キーマウ：<kbd>I</kbd> ／ コントローラー：<span class="ps-btn ps-circle">○</span> / <span class="xb-btn xb-b">B</span>）を開き、左上の<strong>「装飾品」</strong>タブへ切り替えます。</p>
+              <p>右側の<strong><code>APPLY COSMETICS</code> →「カスタム装飾品」</strong>一覧から好きなスキンを選び、中央「自分」の<strong>胴スロット</strong>（または対象の防具・建築物）へドラッグ＆ドロップ等で装着すると、素材消費なしでいつでも見た目を変更できます。</p>
+              <img src="icons/guide_ingame_skin.png" alt="ゲーム内インベントリの装飾品タブとカスタム装飾品一覧の場所" class="tips-guide-img faq-guide-img" loading="lazy" />
+              <p class="faq-guide-subhead">▼ 実際の着せ替え手順（自動ループ・クリックで拡大）</p>
+              <img src="icons/guide_ingame_skin_demo.webp" alt="インベントリの装飾品タブからカスタム装飾品をドラッグして着替える手順アニメーション" class="tips-guide-img faq-guide-img" loading="lazy" />
+              <p class="faq-guide-note">※建築スキンや収納スキンも同じ「カスタム装飾品」一覧から、設置済みの建材や収納箱に適用できます。</p>
+            </div>
+          </details>
         </div>
 
         <!-- カテゴリ②：音・画面・トラブル解決 -->
@@ -1399,7 +1442,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <span class="faq-q-text">動作が重い・カクつくときはどうすればいいですか？</span>
             </summary>
             <div class="faq-answer">
-              <p>まずはコンソールコマンドで<strong>雲消し（<code>r.VolumetricCloud 0</code>）</strong>を入れるだけで劇的に軽くなります。あわせて Max Frame Rate を <strong>60以下</strong> に制限し、ビデオ（<code>VIDEO</code>）設定のグローバルイルミネーション・エフェクト品質・草木の品質を下げるとさらに安定します。</p>
+              <p>まずはコンソールコマンドで<strong>雲消し（<code>r.VolumetricCloud 0</code>）</strong>を入れるだけで劇的に軽くなります。あわせて Max Frame Rate を <strong>60以下</strong> に制限し、ビデオ（<code>VIDEO</code>）設定のグローバルイルミネーション・エフェクト品質・草木の品質を下げるとさらに安定します。Lily's Tweaker の Auto Run に登録しておけば、毎回の再入力は不要です。</p>
               <p class="faq-link-row">
                 <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-commands">☁️ 初心者設定 ②（軽量化コマンドをコピー）</button>
                 <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-pc">📖 初心者設定 ①（負荷・画面設定）</button>
@@ -1427,7 +1470,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <span class="faq-q-text">霧で見づらいときはどうすればいいですか？</span>
             </summary>
             <div class="faq-answer">
-              <p>コンソールコマンドで<strong>霧消し（<code>r.fog 0</code>）</strong>を入力すると、陸上の霧だけでなく水中の濁りもすっきりして見やすくなります（再ログインごとに再入力が必要）。</p>
+              <p>コンソールコマンドで<strong>霧消し（<code>r.fog 0</code>）</strong>を入力すると、陸上の霧だけでなく水中の濁りもすっきりして見やすくなります（再ログインごとに再入力が必要）。Lily's Tweaker の Auto Run に登録しておけば、毎回の再入力は不要です。</p>
               <p class="faq-link-row">
                 <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-commands">☁️ 初心者設定 ②（霧消しコマンドをコピー）</button>
               </p>
@@ -1608,6 +1651,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261205-5"></script>
+  <script src="app.js?v=20261205-11"></script>
 </body>
 </html>
