@@ -517,44 +517,47 @@
           <div class="tips-section-head">
             <h3 class="tips-section-title">① プレイ前にやっておくべき初期設定</h3>
           </div>
-          <div class="tips-cards-grid">
-            <!-- Engine.ini -->
-            <div class="tips-item-box tips-item-wide" id="tips-engine-ini">
-              <h4 class="tips-item-title">🔊 裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</h4>
-              <p class="tips-item-text">初期設定だと別ウィンドウをクリックした際にゲーム音が消えます。以下の手順で常に音が鳴るようにできます。</p>
-              <div class="tips-warning-box" role="note">
-                <p class="tips-warning-title">⚠️ 必ず「ARKを終了した状態（起動していない状態）」で設定してください</p>
-                <p class="tips-warning-text">ゲーム起動中に書き換えても反映されず、<strong>ARK終了時に設定が上書きされて元に戻ってしまいます。</strong>初回起動で初期設定を済ませたあと、一度ゲームを閉じてから編集・保存してください。</p>
-              </div>
-              <ol class="tips-steps tips-guide-steps">
-                <li>
-                  <p class="tips-guide-step-text">Steamのライブラリで『ARK: Survival Ascended』を右クリック → <strong>「管理」→「ローカルファイルを閲覧」</strong> をクリックします。</p>
-                  <img src="icons/guide_steam_local_files.png" alt="SteamライブラリでARKを右クリックし、管理からローカルファイルを閲覧を開く手順" class="tips-guide-img" loading="lazy" />
-                </li>
-                <li>
-                  <p class="tips-guide-step-text">開いたフォルダから <code>ShooterGame\Saved\Config\Windows</code> と進み、<code>Engine.ini</code>（拡張子非表示の場合は <code>Engine</code>） をダブルクリックし、開きます。</p>
-                  <p class="tips-guide-note">※インストール直後でまだ一度もARKを起動していない場合、<code>Saved</code> フォルダ（<code>Engine.ini</code>）はまだ作成されていません。先に一度だけ起動して終了すると自動作成されます。</p>
-                  <img src="icons/guide_engine_ini_folder.png" alt="Windowsフォルダ内のEngine.ini（拡張子非表示の場合はEngine）を示す画面" class="tips-guide-img" loading="lazy" />
-                  <p class="tips-guide-note">※ <strong>「アプリを選択して .ini ファイルを開く」</strong> が表示された場合、<strong>「メモ帳」</strong> を選択し、<strong>「常に使う」</strong> または <strong>「一度だけ」</strong> のいずれかをクリックします。</p>
-                  <img src="icons/guide_ini_open_with_notepad.png" alt="アプリを選択して .ini ファイルを開く画面でメモ帳を選択する手順" class="tips-guide-img tips-guide-img--dialog" loading="lazy" />
-                </li>
-                <li>
-                  <p class="tips-guide-step-text">メモ帳の一番下までスクロールし、以下の2行を貼り付けて上書き保存（<kbd>Ctrl</kbd> + <kbd>S</kbd>）します。</p>
-                  <div class="tips-code-block">
-                    <div class="tips-code-header">
-                      <span>末尾に追記する内容</span>
-                      <button type="button" class="copy-btn" data-tips-copy="[Audio]&#10;UnfocusedVolumeMultiplier=1.0">コードをコピー</button>
-                    </div>
-                    <pre class="tips-code-pre"><code>[Audio]
-UnfocusedVolumeMultiplier=1.0</code></pre>
-                  </div>
-                  <img src="icons/guide_engine_ini_audio_snippet.png" alt="メモ帳で開いたEngine.iniの末尾に[Audio]とUnfocusedVolumeMultiplier=1.0を追記した例" class="tips-guide-img" loading="lazy" />
-                </li>
-              </ol>
-            </div>
-          </div>
-
           <div class="tips-acc-list">
+            <!-- Engine.ini -->
+            <details class="tips-acc-item" id="tips-engine-ini">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">🔊 裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</span>
+                <span class="tips-acc-meta">画像付き3手順</span>
+              </summary>
+              <div class="tips-acc-body">
+                <p class="tips-item-text">初期設定だと別ウィンドウをクリックした際にゲーム音が消えます。以下の手順で常に音が鳴るようにできます。</p>
+                <div class="tips-warning-box" role="note">
+                  <p class="tips-warning-title">⚠️ 必ず「ARKを終了した状態（起動していない状態）」で設定してください</p>
+                  <p class="tips-warning-text">ゲーム起動中に書き換えても反映されず、<strong>ARK終了時に設定が上書きされて元に戻ってしまいます。</strong>初回起動で初期設定を済ませたあと、一度ゲームを閉じてから編集・保存してください。</p>
+                </div>
+                <ol class="tips-steps tips-guide-steps">
+                  <li>
+                    <p class="tips-guide-step-text">Steamのライブラリで『ARK: Survival Ascended』を右クリック → <strong>「管理」→「ローカルファイルを閲覧」</strong> をクリックします。</p>
+                    <img src="icons/guide_steam_local_files.png" alt="SteamライブラリでARKを右クリックし、管理からローカルファイルを閲覧を開く手順" class="tips-guide-img" loading="lazy" />
+                  </li>
+                  <li>
+                    <p class="tips-guide-step-text">開いたフォルダから <code>ShooterGame\Saved\Config\Windows</code> と進み、<code>Engine.ini</code>（拡張子非表示の場合は <code>Engine</code>） をダブルクリックし、開きます。</p>
+                    <p class="tips-guide-note">※インストール直後でまだ一度もARKを起動していない場合、<code>Saved</code> フォルダ（<code>Engine.ini</code>）はまだ作成されていません。先に一度だけ起動して終了すると自動作成されます。</p>
+                    <img src="icons/guide_engine_ini_folder.png" alt="Windowsフォルダ内のEngine.ini（拡張子非表示の場合はEngine）を示す画面" class="tips-guide-img" loading="lazy" />
+                    <p class="tips-guide-note">※ <strong>「アプリを選択して .ini ファイルを開く」</strong> が表示された場合、<strong>「メモ帳」</strong> を選択し、<strong>「常に使う」</strong> または <strong>「一度だけ」</strong> のいずれかをクリックします。</p>
+                    <img src="icons/guide_ini_open_with_notepad.png" alt="アプリを選択して .ini ファイルを開く画面でメモ帳を選択する手順" class="tips-guide-img tips-guide-img--dialog" loading="lazy" />
+                  </li>
+                  <li>
+                    <p class="tips-guide-step-text">メモ帳の一番下までスクロールし、以下の2行を貼り付けて上書き保存（<kbd>Ctrl</kbd> + <kbd>S</kbd>）します。</p>
+                    <div class="tips-code-block">
+                      <div class="tips-code-header">
+                        <span>末尾に追記する内容</span>
+                        <button type="button" class="copy-btn" data-tips-copy="[Audio]&#10;UnfocusedVolumeMultiplier=1.0">コードをコピー</button>
+                      </div>
+                      <pre class="tips-code-pre"><code>[Audio]
+UnfocusedVolumeMultiplier=1.0</code></pre>
+                    </div>
+                    <img src="icons/guide_engine_ini_audio_snippet.png" alt="メモ帳で開いたEngine.iniの末尾に[Audio]とUnfocusedVolumeMultiplier=1.0を追記した例" class="tips-guide-img" loading="lazy" />
+                  </li>
+                </ol>
+              </div>
+            </details>
+
             <!-- ビデオ・グラフィック負荷対策 -->
             <details class="tips-acc-item" id="tips-acc-video">
               <summary class="tips-acc-summary">
@@ -1699,7 +1702,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             </summary>
             <div class="faq-answer">
               <p><strong>結論：ASAの初期仕様（非アクティブ時ミュート）です。</strong><br /><code>Engine.ini</code> に2行追記し、画面表示を<strong>疑似フルスクリーン（<code>Windowed Fullscreen</code>）</strong>にしておくと裏画面でも安定して音が鳴ります。</p>
-              <p class="faq-link-row"><button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-pc">📖 初心者設定 ①（手順とコピー用コードを見る）</button></p>
+              <p class="faq-link-row"><button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-engine-ini">📖 初心者設定 ①（手順とコピー用コードを見る）</button></p>
             </div>
           </details>
 
