@@ -52,10 +52,16 @@ const CONFIG = {
  * スプレッドシートを開いたときに上部メニューを追加
  */
 function onOpen() {
-  SpreadsheetApp.getUi()
+  const menu = SpreadsheetApp.getUi()
     .createMenu('DBサイト更新')
-    .addItem('GitHubへ反映する', 'syncToGitHubManual')
-    .addToUi();
+    .addItem('GitHubへ反映する', 'syncToGitHubManual');
+  if (typeof formatSpreadsheetForReadabilityManual === 'function') {
+    menu
+      .addSeparator()
+      .addItem('シートの見た目を一括整形（_目次更新）', 'formatSpreadsheetForReadabilityManual')
+      .addItem('このシートの折りたたみ列をすべて開く', 'expandActiveSheetColumnGroups');
+  }
+  menu.addToUi();
 }
 
 /**
