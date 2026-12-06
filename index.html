@@ -588,31 +588,34 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             <details class="tips-acc-item" id="tips-acc-video">
               <summary class="tips-acc-summary">
                 <span class="tips-acc-title">ビデオ・グラフィック負荷対策（必須3項目）</span>
-                <span class="tips-acc-meta">最重要</span>
+                <span class="tips-acc-meta">最重要・画像付き</span>
               </summary>
               <div class="tips-acc-body">
                 <ol class="tips-step-cards">
                   <li>
                     <p class="tips-step-head"><strong>1. 開き方（場所）</strong></p>
-                    <p class="tips-step-desc">ゲーム内のポーズメニュー（<kbd>Esc</kbd> 等）→ <strong>「設定」→「ビデオ（<code>VIDEO</code>）」タブ</strong> を開きます。</p>
+                    <p class="tips-step-desc">タイトル画面やゲーム内で <kbd>Esc</kbd> 等を押してメニューを開き、<strong>「設定」→「一般 → ビデオ（<code>VIDEO</code>）」タブ</strong> を開きます。</p>
+                    <img src="icons/guide_settings_open.webp" alt="タイトル画面のEscキーから設定メニューを開く手順" class="tips-guide-img" loading="lazy" />
                   </li>
                   <li>
                     <p class="tips-step-head"><strong>2. 最初に必ず設定する3項目</strong></p>
                     <ul class="tips-list">
                       <li>
-                        <strong>ウィンドウモード（<code>Window Mode</code>）</strong>：<strong>疑似フルスクリーン（<code>Windowed Fullscreen</code>）</strong> に変更
+                        <strong>ウィンドウモード（<code>Window Mode</code>）</strong>：<strong>疑似フルスクリーンモード（<code>Windowed Fullscreen</code>）</strong> に変更
                       </li>
                       <li>
-                        <strong>Max Frame Rate（最重要）</strong>：基本 <strong>60</strong> ／ バランス <strong>40</strong> ／ 軽量 <strong>30</strong> を目安に設定
+                        <strong>Max Frame Rate（最重要）</strong>：チェックを入れて基本 <strong>60</strong> ／ バランス <strong>40</strong> ／ 軽量 <strong>30</strong> を目安に設定
                       </li>
                       <li>
-                        <strong>フレーム生成（<code>DLSS Frame Generation</code>）</strong>：<strong>OFF（クラッシュ頻発対策）</strong>
+                        <strong>フレーム生成（<code>Frame Generation</code>）</strong>：<strong>なし / OFF（クラッシュ頻発対策）</strong>
                       </li>
                     </ul>
+                    <img src="icons/guide_video_settings.webp" alt="ビデオ設定タブでWindow Modeを疑似フルスクリーン、Max Frame Rateを60、Frame Generationをなしに設定した画面" class="tips-guide-img" loading="lazy" />
+                    <p class="faq-guide-note">※画像クリックで拡大できます ／ 設定後は画面下の「セーブ」を押してください。</p>
                   </li>
                   <li>
                     <p class="tips-step-head"><strong>3. 理由・つまずき防止のポイント</strong></p>
-                    <p class="tips-step-desc">疑似フルスクリーンにしておくと、OBS配信中や別モニターをクリックした際のクラッシュ・画面暗転を防げます。特にRTX 40/50系PCでは <strong>フレーム生成（Frame Generation）ON</strong> が「GPU Crash dump Triggered」やAlt-Tab即落ちの頻出原因として報告されているため、まずはOFFで安定させるのがおすすめです。変更後は画面下の「保存」を押してください。</p>
+                    <p class="tips-step-desc">疑似フルスクリーンにしておくと、OBS配信中や別モニターをクリックした際のクラッシュ・画面暗転を防げます。特にRTX 40/50系PCでは <strong>フレーム生成（Frame Generation）ON</strong> が「GPU Crash dump Triggered」やAlt-Tab即落ちの頻出原因として報告されているため、まずは「なし / OFF」で安定させるのがおすすめです。</p>
                   </li>
                 </ol>
               </div>
@@ -1730,8 +1733,10 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <span class="faq-q-text">このサーバーで遊ぶのにSteamの有料DLC（Tides of Fortune や Bob's Tall Tales など）は必要ですか？</span>
             </summary>
             <div class="faq-answer">
-              <p><strong>いいえ、Steamの有料DLCは一切不要です！</strong> ASA本体だけでアイランドと導入MODをそのまま遊べます（無料マップDLCもアイランドのみならインストール不要です）。</p>
+              <p><strong>いいえ、Steamの有料DLCは一切不要です！</strong> 下の画像の赤枠にある <strong>「ARK: Survival Ascendedを購入する」（本体のみ）</strong> を購入すれば、アイランドと導入MODをそのまま遊べます（無料マップDLCもアイランドのみならインストール不要です）。</p>
               <p>導入MODもすべて無料のため、追加購入は一切不要です。</p>
+              <img src="icons/guide_steam_base_game.webp" alt="SteamストアでARK: Survival Ascended本体のみを購入する位置を示す赤枠ガイド" class="tips-guide-img faq-guide-img" loading="lazy" />
+              <p class="faq-guide-note">※画像クリックで拡大できます ／ 下段のバンドル（Bob's Bundle等）は不要です。</p>
             </div>
           </details>
 
@@ -1741,8 +1746,11 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <span class="faq-q-text">非公式レンタルサーバーが検索に出てきません。どうやって接続しますか？</span>
             </summary>
             <div class="faq-answer">
-              <p>タイトル画面から<strong>「ゲームに参加 → 非公式（Unofficial）」</strong>を開いただけではレンタルサーバーが表示されないことがあります。</p>
-              <p>サーバー一覧画面の下部・検索オプションで<strong>「プレイヤーサーバーを表示（Show Player Servers）」</strong>と、パスワード制の場合は<strong>「パスワード保護されたサーバーを表示（Show Password Protected Servers）」</strong>の2つにチェックを入れてからサーバー名を検索してください。</p>
+              <p><strong>1.</strong> タイトル画面から <strong>「ゲームに参加」</strong> をクリックします。</p>
+              <img src="icons/guide_server_join_menu.webp" alt="タイトル画面のメニューでゲームに参加を選ぶ手順" class="tips-guide-img faq-guide-img" loading="lazy" />
+              <p style="margin-top: 10px;"><strong>2.</strong> サーバー一覧上部で対象のタブを選び、右上の検索欄からサーバー名を入力します。一覧に出てこない場合は、画面下部の検索オプションで<strong>「プレイヤーサーバーを表示（Show Player Servers）」</strong>と、パスワード制の場合は<strong>「パスワード保護されたサーバーを表示（Show Password Protected Servers）」</strong>の2つにチェックを入れて検索してください。</p>
+              <img src="icons/guide_server_browser_tab.webp" alt="サーバー一覧上部のタブ切り替えと検索欄の位置" class="tips-guide-img faq-guide-img" loading="lazy" />
+              <p class="faq-guide-note">※画像クリックで拡大できます（レンタルサーバーの場合は「非公式」、ホスト型セッションの場合は「非専用サーバー」タブを選択してください）。</p>
             </div>
           </details>
 
