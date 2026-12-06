@@ -36,10 +36,45 @@
   const MOD_GROUP_PREFIX = 'GROUP:';
   const MODTYPE_PREFIX = 'MODTYPE:';
   const MOD_GROUPS = {
-    item: { icon: '📦', label: 'アイテム・便利ツールMOD' },
-    creature: { icon: '🦖', label: '生物追加MOD' },
-    cosmetic: { icon: '✨', label: 'スキン・コスチュームMOD' },
+    item: { iconKey: 'cube', label: 'アイテム・便利ツールMOD' },
+    creature: { iconKey: 'creature', label: '生物追加MOD' },
+    cosmetic: { iconKey: 'sparkles', label: 'スキン・コスチュームMOD' },
   };
+
+  const UI_ICONS = {
+    home: '<path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-5.5h3V21H18a1 1 0 0 0 1-1V9.5"/>',
+    search: '<circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.35-4.35"/>',
+    layers: '<path d="M12 3L2.5 8 12 13l9.5-5L12 3z"/><path d="M2.5 12.5L12 17.5l9.5-5"/><path d="M2.5 17L12 22l9.5-5"/>',
+    book: '<path d="M2 4.5h6.5a3.5 3.5 0 0 1 3.5 3.5v12.5a2.8 2.8 0 0 0-2.8-2.5H2z"/><path d="M22 4.5h-6.5A3.5 3.5 0 0 0 12 8v12.5a2.8 2.8 0 0 1 2.8-2.5H22z"/>',
+    help: '<circle cx="12" cy="12" r="9.5"/><path d="M9.4 9.2a2.7 2.7 0 1 1 4.4 2.1c-.9.7-1.8 1.2-1.8 2.5"/><circle cx="12" cy="17.2" r="0.6" fill="currentColor"/>',
+    file: '<path d="M14 2.5H6.5A2 2 0 0 0 4.5 4.5v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 17h5"/>',
+    sun: '<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>',
+    moon: '<path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>',
+    star: '<polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8"/>',
+    starFilled: '<polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8" fill="currentColor"/>',
+    clock: '<circle cx="12" cy="12" r="9.2"/><path d="M12 7v5.2l3.4 2"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.2 4.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-2.8 2.8a5 5 0 0 0 7.1 7.1l1.6-1.6"/>',
+    shuffle: '<path d="M16 3h5v5"/><path d="M4 20L21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/>',
+    keyboard: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M9 13h6"/>',
+    alert: '<path d="M10.3 3.9L1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/>',
+    ban: '<circle cx="12" cy="12" r="9.2"/><path d="M5.6 5.6l12.8 12.8"/>',
+    info: '<circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.5"/><circle cx="12" cy="7.5" r="0.6" fill="currentColor"/>',
+    creature: '<circle cx="6.5" cy="9.5" r="1.8"/><circle cx="10.2" cy="6.5" r="1.8"/><circle cx="14.5" cy="6.5" r="1.8"/><circle cx="17.8" cy="10" r="1.8"/><path d="M12 11.8c-2.8 0-5.2 2.1-5.2 4.6 0 1.6 1.2 2.6 2.7 2.6 1 0 1.7-.4 2.5-.4s1.5.4 2.5.4c1.5 0 2.7-1 2.7-2.6 0-2.5-2.4-4.6-5.2-4.6z"/>',
+    cube: '<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5"/><path d="M12 22V12"/>',
+    sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/><path d="M5 16l.7 1.6L7.3 18.3l-1.6.7L5 20.6l-.7-1.6-1.6-.7 1.6-.7L5 16z"/>',
+    sliders: '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
+    palette: '<path d="M12 2.8a9.2 9.2 0 0 0 0 18.4c1.3 0 2.2-.9 2.2-2.1 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.2a3.8 3.8 0 0 0 3.8-3.8C21.2 6.5 17 2.8 12 2.8z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7.2" r="1"/><circle cx="14.8" cy="7.5" r="1"/>',
+    hammer: '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',
+    monitor: '<rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/>',
+    folder: '<path d="M3 6.5a2 2 0 0 1 2-2h4.2l2 2.2H19a2 2 0 0 1 2 2v9.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  };
+
+  function uiIcon(name, extraClass = '') {
+    const inner = UI_ICONS[name] || '';
+    if (!inner) return '';
+    const cls = extraClass ? `ui-icon ${extraClass}` : 'ui-icon';
+    return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+  }
   const MOD_GROUP_ORDER = ['item', 'creature', 'cosmetic'];
   const NON_CREATURE_CAT_RE =
     /(調理設備|制作設備|保存|保冷|保管|容器|樽|作業台|設備|菜園|農園|農業|漁網|建材|建築|構造物|設置物|家具|収納|彫像|置物|装飾|サドル|道具|ツール|武器|盾|防具|装備|弾薬|矢|ボルト|アタッチメント|罠|捕獲|消耗品|消費アイテム|料理|食料|食品|飲料|水筒|薬|医療|包帯|抗毒素|エサ|餌|ベリー|野菜|果物|農作物|種|卵|有精卵|受精卵|素材|資源|中間素材|トロフィー|レシピ|ノート|地図|アイテム)/;
@@ -256,7 +291,9 @@
   function updateThemeButton() {
     if (!els.themeToggleBtn) return;
     const isDark = getCurrentTheme() === 'dark';
-    els.themeToggleBtn.textContent = isDark ? '☀️ ライト' : '🌙 ダーク';
+    els.themeToggleBtn.innerHTML = isDark
+      ? `${uiIcon('sun')}<span>ライト</span>`
+      : `${uiIcon('moon')}<span>ダーク</span>`;
     els.themeToggleBtn.setAttribute('aria-pressed', String(isDark));
     els.themeToggleBtn.setAttribute('aria-label', isDark ? 'ライトモードに切替' : 'ダークモードに切替');
   }
@@ -276,7 +313,7 @@
     if (device === 'pc' || device === 'pad-ps' || device === 'pad-xb' || device === 'all') {
       return device;
     }
-    if (device === 'ps5' || device === 'pad') {
+    if (String(device || '').startsWith('ps') || device === 'pad') {
       return 'pad-ps';
     }
     return 'all';
@@ -368,7 +405,9 @@
     btnEl.classList.toggle('pinned', isPinned);
     btnEl.dataset.pinKey = key;
     btnEl.setAttribute('aria-pressed', String(isPinned));
-    btnEl.textContent = isPinned ? '★ ピン済' : '☆ ピン留め';
+    btnEl.innerHTML = isPinned
+      ? `${uiIcon('starFilled')}<span>ピン済</span>`
+      : `${uiIcon('star')}<span>ピン留め</span>`;
     btnEl.title = isPinned ? 'ピン留めを解除' : 'お気に入りにピン留め';
   }
 
@@ -378,7 +417,7 @@
       const isPinned = state.pinnedKeys.has(btn.dataset.pinKey);
       btn.classList.toggle('pinned', isPinned);
       btn.setAttribute('aria-pressed', String(isPinned));
-      btn.textContent = isPinned ? '★' : '☆';
+      btn.innerHTML = isPinned ? uiIcon('starFilled') : uiIcon('star');
       btn.title = isPinned ? 'ピン留めを解除' : 'ピン留めする';
     }
     updateModalPinButton(els.pinItemBtn, state.mainItem);
@@ -563,7 +602,7 @@
 
     const badges = [];
     for (const field of MATCH_HINT_FIELDS) {
-      if (badges.length >= 2) break;
+      if (badges.length >= 1) break;
       const val = item[field.prop];
       if (!val) continue;
       const normVal = normalizeText(val);
@@ -572,7 +611,7 @@
       const excerptHtml = extractMatchExcerpt(val, tokens);
       if (!excerptHtml) continue;
       badges.push(
-        `<span class="match-hint-badge"><span class="match-hint-label">${escapeHtml(field.label)}に一致:</span><span>${excerptHtml}</span></span>`
+        `<span class="match-hint-badge"><span class="match-hint-label">${escapeHtml(field.label)}に一致:</span><span class="match-hint-excerpt">${excerptHtml}</span></span>`
       );
     }
 
@@ -869,7 +908,7 @@
         .flatMap((s) => s.items)
         .filter((i) => (i._itemType || i._sheetType) === groupKey).length;
       els.modSelectBtn.dataset.group = groupKey;
-      if (textEl) textEl.textContent = `${grp.icon} ${grp.label}`;
+      if (textEl) textEl.innerHTML = `${uiIcon(grp.iconKey)}<span>${escapeHtml(grp.label)}</span>`;
       if (countEl) countEl.textContent = `全 ${grpItemsCount} 件`;
     } else if (modType) {
       const sheet = sheets.find((s) => s.id === modType.sheetId);
@@ -877,16 +916,16 @@
         ? sheet.items.filter((i) => (i._itemType || i._sheetType) === modType.key).length
         : 0;
       els.modSelectBtn.dataset.group = modType.key;
-      if (textEl) textEl.textContent = sheet ? sheet.name : modType.sheetId;
+      if (textEl) textEl.innerHTML = `<span>${escapeHtml(sheet ? sheet.name : modType.sheetId)}</span>`;
       if (countEl) countEl.textContent = `${cnt}件`;
     } else if (matched) {
       const grpType = getSheetTypeOf(matched);
       els.modSelectBtn.dataset.group = grpType;
-      if (textEl) textEl.textContent = matched.name;
+      if (textEl) textEl.innerHTML = `<span>${escapeHtml(matched.name)}</span>`;
       if (countEl) countEl.textContent = `${matched.items.length}件`;
     } else {
       els.modSelectBtn.dataset.group = 'all';
-      if (textEl) textEl.textContent = 'すべてのMOD';
+      if (textEl) textEl.innerHTML = '<span>すべてのMOD</span>';
       if (countEl) countEl.textContent = `全 ${totalItems} 件`;
     }
 
@@ -904,14 +943,14 @@
     const totalItems = sheets.reduce((sum, s) => sum + s.items.length, 0);
 
     const tabs = [
-      { id: 'HOME', label: '🏠 トップ', count: null },
-      { id: 'SEARCH', label: '🔍 アイテム検索', count: totalItems },
-      { id: 'INSTALLED', label: '📋 導入中MOD一覧', count: installedCount },
-      { id: 'TIPS', label: '📖 初心者設定・便利技', count: null },
-      { id: 'FAQ', label: '❓ よくある質問（Q&A）', count: null },
+      { id: 'HOME', icon: 'home', label: 'トップ', count: null },
+      { id: 'SEARCH', icon: 'search', label: 'アイテム検索', count: totalItems },
+      { id: 'INSTALLED', icon: 'layers', label: '導入中MOD一覧', count: installedCount },
+      { id: 'TIPS', icon: 'book', label: '初心者設定・便利技', count: null },
+      { id: 'FAQ', icon: 'help', label: 'よくある質問（Q&A）', count: null },
     ];
     if (rulesCount > 0) {
-      tabs.push({ id: 'RULES', label: '📜 鯖ルール・設定', count: rulesCount });
+      tabs.push({ id: 'RULES', icon: 'file', label: '鯖ルール・設定', count: rulesCount });
     }
 
     const activeTop =
@@ -933,6 +972,7 @@
           aria-selected="${t.id === activeTop}"
           data-tab-id="${escapeHtml(t.id)}"
         >
+          ${uiIcon(t.icon)}
           <span>${escapeHtml(t.label)}</span>
           ${t.count != null ? `<span class="tab-count">${t.count}</span>` : ''}
         </button>`
@@ -964,8 +1004,8 @@
       if (grp.list.length === 0) continue;
       const grpItemCount = grp.list.reduce((sum, entry) => sum + entry.count, 0);
       const groupVal = `${MOD_GROUP_PREFIX}${key}`;
-      nativeHtml += `<optgroup label="${escapeHtml(`${grp.icon} ${grp.label}`)}">`;
-      nativeHtml += `<option value="${escapeHtml(groupVal)}">${escapeHtml(`${grp.icon} ${grp.label}（すべて・全 ${grpItemCount} 件）`)}</option>`;
+      nativeHtml += `<optgroup label="${escapeHtml(grp.label)}">`;
+      nativeHtml += `<option value="${escapeHtml(groupVal)}">${escapeHtml(`${grp.label}（すべて・全 ${grpItemCount} 件）`)}</option>`;
       for (const { sheet, count } of grp.list) {
         const optVal = `${MODTYPE_PREFIX}${key}:${sheet.id}`;
         nativeHtml += `<option value="${escapeHtml(optVal)}">${escapeHtml(sheet.name)}（${count}件）</option>`;
@@ -1005,7 +1045,7 @@
               title="${escapeHtml(`${grp.label}のアイテムをすべて表示（全 ${grpItemCount} 件）`)}"
             >
               <span class="mod-dropdown-group-title">
-                <span class="mod-dropdown-group-icon" aria-hidden="true">${grp.icon}</span>
+                <span class="mod-dropdown-group-icon" aria-hidden="true">${uiIcon(grp.iconKey)}</span>
                 <span>${escapeHtml(grp.label)}</span>
               </span>
               <span class="mod-dropdown-group-meta">
@@ -1069,19 +1109,19 @@
     const chips = [];
 
     if (state.activeTab === 'ALL') {
-      chips.push({ id: '', label: 'すべて' });
+      chips.push({ id: '', icon: '', label: 'すべて' });
       if (pinnedCount > 0 || state.quickFilter === 'pinned') {
-        chips.push({ id: 'pinned', label: `★ ピン留め (${pinnedCount})` });
+        chips.push({ id: 'pinned', icon: 'starFilled', label: `ピン留め (${pinnedCount})` });
       }
       if (recentCount > 0 || state.quickFilter === 'recent') {
-        chips.push({ id: 'recent', label: `🕒 最近見た (${recentCount})` });
+        chips.push({ id: 'recent', icon: 'clock', label: `最近見た (${recentCount})` });
       }
-      if (practicalCount > 0) chips.push({ id: 'practical', label: `⚙ 実用のみ (${practicalCount})` });
-      if (decorCount > 0) chips.push({ id: 'decor', label: `🎨 装飾・観賞用 (${decorCount})` });
-      if (stationCount > 0) chips.push({ id: 'stations', label: `🛠 作業台・設備 (${stationCount})` });
-      if (itemCount > 0) chips.push({ id: 'item', label: `📦 アイテム・設備 (${itemCount})` });
-      if (creatureCount > 0) chips.push({ id: 'creature', label: `🦖 生物系 (${creatureCount})` });
-      if (cosmeticCount > 0) chips.push({ id: 'cosmetic', label: `✨ スキン系 (${cosmeticCount})` });
+      if (practicalCount > 0) chips.push({ id: 'practical', icon: 'sliders', label: `実用のみ (${practicalCount})` });
+      if (decorCount > 0) chips.push({ id: 'decor', icon: 'palette', label: `装飾・観賞用 (${decorCount})` });
+      if (stationCount > 0) chips.push({ id: 'stations', icon: 'hammer', label: `作業台・設備 (${stationCount})` });
+      if (itemCount > 0) chips.push({ id: 'item', icon: 'cube', label: `アイテム・設備 (${itemCount})` });
+      if (creatureCount > 0) chips.push({ id: 'creature', icon: 'creature', label: `生物系 (${creatureCount})` });
+      if (cosmeticCount > 0) chips.push({ id: 'cosmetic', icon: 'sparkles', label: `スキン系 (${cosmeticCount})` });
     } else if (
       isSingleMixedMod ||
       stationCount > 0 ||
@@ -1091,24 +1131,24 @@
       state.quickFilter === 'pinned' ||
       state.quickFilter === 'recent'
     ) {
-      chips.push({ id: '', label: 'すべて' });
+      chips.push({ id: '', icon: '', label: 'すべて' });
       if (isSingleMixedMod) {
-        if (creatureCount > 0) chips.push({ id: 'creature', label: `🦖 生物のみ (${creatureCount})` });
-        if (itemCount > 0) chips.push({ id: 'item', label: `📦 設備・建材・アイテム (${itemCount})` });
-        if (cosmeticCount > 0) chips.push({ id: 'cosmetic', label: `✨ スキン (${cosmeticCount})` });
+        if (creatureCount > 0) chips.push({ id: 'creature', icon: 'creature', label: `生物のみ (${creatureCount})` });
+        if (itemCount > 0) chips.push({ id: 'item', icon: 'cube', label: `設備・建材・アイテム (${itemCount})` });
+        if (cosmeticCount > 0) chips.push({ id: 'cosmetic', icon: 'sparkles', label: `スキン (${cosmeticCount})` });
       }
       if (pinnedCount > 0 || state.quickFilter === 'pinned') {
-        chips.push({ id: 'pinned', label: `★ ピン留め (${pinnedCount})` });
+        chips.push({ id: 'pinned', icon: 'starFilled', label: `ピン留め (${pinnedCount})` });
       }
       if (recentCount > 0 || state.quickFilter === 'recent') {
-        chips.push({ id: 'recent', label: `🕒 最近見た (${recentCount})` });
+        chips.push({ id: 'recent', icon: 'clock', label: `最近見た (${recentCount})` });
       }
       if (practicalCount > 0 && decorCount > 0) {
-        chips.push({ id: 'practical', label: `⚙ 実用のみ (${practicalCount})` });
-        chips.push({ id: 'decor', label: `🎨 装飾・観賞用 (${decorCount})` });
+        chips.push({ id: 'practical', icon: 'sliders', label: `実用のみ (${practicalCount})` });
+        chips.push({ id: 'decor', icon: 'palette', label: `装飾・観賞用 (${decorCount})` });
       }
       if (stationCount > 0) {
-        chips.push({ id: 'stations', label: `🛠 作業台・設備 (${stationCount})` });
+        chips.push({ id: 'stations', icon: 'hammer', label: `作業台・設備 (${stationCount})` });
       }
     }
 
@@ -1118,7 +1158,7 @@
     if (modType && state.data) {
       const sheet = (state.data.modSheets || []).find((s) => s.id === modType.sheetId);
       if (sheet && sheet.items.length > sourceItems.length) {
-        jumpChipHtml = `<button type="button" class="quick-chip" data-jump-tab="${escapeHtml(sheet.id)}">📂 このMODのすべて（全${sheet.items.length}件）</button>`;
+        jumpChipHtml = `<button type="button" class="quick-chip" data-jump-tab="${escapeHtml(sheet.id)}">${uiIcon('folder')}<span>このMODのすべて（全${sheet.items.length}件）</span></button>`;
       }
     }
 
@@ -1138,7 +1178,7 @@
       chips
         .map(
           (c) =>
-            `<button type="button" class="quick-chip ${c.id === state.quickFilter ? 'active' : ''}" data-quick="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`
+            `<button type="button" class="quick-chip ${c.id === state.quickFilter ? 'active' : ''}" data-quick="${escapeHtml(c.id)}">${c.icon ? uiIcon(c.icon) : ''}<span>${escapeHtml(c.label)}</span></button>`
         )
         .join('') + jumpChipHtml;
   }
@@ -1151,13 +1191,13 @@
     const st = getActiveSheetType();
     let msg = '';
     if (st === 'cosmetic') {
-      msg = '💡 スキンの使い方：インベントリ画面の「コスメティック」タブから対象の建築物・収納・防具に適用できます（素材消費なしで見た目変更）。';
+      msg = 'スキンの使い方：インベントリ画面の「装飾品」タブから対象の建築物・収納・防具に適用できます（素材消費なしで見た目変更）。';
     } else if (st === 'creature') {
-      msg = '💡 生物MODについて：野生スポーンするバイオームや特徴は、各カードをクリックした詳細画面「生息地・スポーン」で確認できます。';
+      msg = '生物MODについて：野生スポーンするバイオームや特徴は、各カードをクリックした詳細画面「生息地・スポーン」で確認できます。';
     } else {
-      msg = '💡 作り方のコツ：詳細画面の「英語名コピー」を押してゲーム内のエングラム検索欄に貼り付けるとすぐ見つかります。';
+      msg = '作り方のコツ：詳細画面の「英語名コピー」を押してゲーム内のエングラム検索欄に貼り付けるとすぐ見つかります。';
     }
-    els.typeTipBanner.textContent = msg;
+    els.typeTipBanner.innerHTML = `${uiIcon('info')}<span>${escapeHtml(msg)}</span>`;
     els.typeTipBanner.classList.remove('hidden');
   }
 
@@ -1223,28 +1263,28 @@
 
     if (/アイランド作成不可|作成不可[（(]|アイランド環境[^。\n]*では作成不可/.test(blob)) {
       return {
-        badge: '🚫 作成不可',
+        badge: '作成不可',
         title: '作成不可（アイランド環境）',
         reason: '他マップ限定素材が必要なため、アイランド環境では作成できません。',
       };
     }
     if (/(Extinction区分|Scorched Earth区分)/.test(blob) && /未解放|アイランドでは通常/.test(blob)) {
       return {
-        badge: '🚫 作成不可（他マップ区分）',
+        badge: '作成不可（他マップ区分）',
         title: '作成不可（他マップ区分エングラム）',
         reason: '他マップ区分のエングラムのため、アイランド環境では未解放・作成不可となる場合があります。',
       };
     }
     if (/クラフト用エングラムなし|クラフト不可/.test(blob)) {
       return {
-        badge: '🚫 作成不可',
+        badge: '作成不可',
         title: '作成不可（クラフト非対応）',
         reason: 'クラフト用エングラムがないため、通常クラフトでは作成できません。',
       };
     }
     if (/(討伐ドロップ|インベントリ内で入手)/.test(item.obtainMethod || '') && !/エングラム|作成/.test(item.obtainMethod || '')) {
       return {
-        badge: '🚫 作成不可（ドロップ等）',
+        badge: '作成不可（ドロップ等）',
         title: '作成不可（ドロップ・採取等で入手）',
         reason: 'クラフト不可のアイテムです。討伐ドロップや恐竜インベントリ等から入手してください。',
       };
@@ -1260,6 +1300,12 @@
       .split(/\s+/)
       .filter(Boolean);
 
+    const formatCardTag = (txt) => {
+      if (!txt) return '';
+      const stripped = txt.replace(/[（(][^）)]*[）)]/g, '').trim() || txt.trim();
+      return stripped.length > 26 ? `${stripped.slice(0, 25)}…` : stripped;
+    };
+
     els.itemsContainer.className = 'items-grid';
     els.itemsContainer.innerHTML = shown
         .map((item) => {
@@ -1267,28 +1313,13 @@
           const isPinned = state.pinnedKeys.has(itemKey);
           const uncraftable = getUncraftableInfo(item);
           const tags = [];
-          if (item._isVanillaRef) {
-            tags.push('<span class="tag tag-vanilla">バニラ基本素材</span>');
-          } else if (showModBadge) {
-            tags.push(`<span class="tag tag-mod">${escapeHtml(item._modName)}</span>`);
-          }
+
+          // 1. 最優先：警告（作成不可）または野生の性格バッジ
           if (uncraftable) {
-            tags.push(`<span class="tag tag-uncraftable" title="${escapeHtml(uncraftable.reason)}">${escapeHtml(uncraftable.badge)}</span>`);
-          }
-          if (item.usageType === '実用（機能あり）') {
-            tags.push('<span class="tag tag-practical">⚙ 実用</span>');
-          } else if (item.usageType === '装飾・観賞用') {
-            tags.push('<span class="tag tag-decor">🎨 装飾・観賞用</span>');
-          }
-          const formatCardTag = (txt) => {
-            if (!txt) return '';
-            const stripped = txt.replace(/[（(][^）)]*[）)]/g, '').trim() || txt.trim();
-            return stripped.length > 28 ? `${stripped.slice(0, 27)}…` : stripped;
-          };
-          if (item.category) tags.push(`<span class="tag tag-cat">${escapeHtml(item.category)}</span>`);
-          if (item.craftStation) tags.push(`<span class="tag tag-station">${escapeHtml(formatCardTag(item.craftStation))}</span>`);
-          if (item.applyTarget) tags.push(`<span class="tag tag-station" title="${escapeHtml(item.applyTarget)}">${escapeHtml(formatCardTag(item.applyTarget))}</span>`);
-          if (item.tamingMethod) {
+            tags.push(
+              `<span class="tag tag-uncraftable" title="${escapeHtml(uncraftable.reason)}">${uiIcon('ban')}<span>${escapeHtml(uncraftable.badge)}</span></span>`
+            );
+          } else if (item.tamingMethod) {
             const tempMatch = item.tamingMethod.match(/【野生の性格】([^\n]+)/);
             if (tempMatch) {
               const tv = tempMatch[1].trim();
@@ -1303,8 +1334,29 @@
               }
             }
           }
-          if (item.obtainMethod) tags.push(`<span class="tag" title="${escapeHtml(item.obtainMethod)}">${escapeHtml(formatCardTag(item.obtainMethod))}</span>`);
-          if (item.habitat) tags.push(`<span class="tag" title="${escapeHtml(item.habitat)}">${escapeHtml(formatCardTag(item.habitat))}</span>`);
+
+          // 2. MOD名（全MOD・グループ表示時）またはバニラ基本素材
+          if (item._isVanillaRef) {
+            tags.push('<span class="tag tag-vanilla">バニラ基本素材</span>');
+          } else if (showModBadge) {
+            tags.push(`<span class="tag tag-mod">${escapeHtml(item._modName)}</span>`);
+          }
+
+          // 3. 分類（item.category）
+          if (item.category) {
+            tags.push(`<span class="tag tag-cat">${escapeHtml(item.category)}</span>`);
+          }
+
+          // 4. 補助1点（craftStation > applyTarget > habitat > obtainMethod の優先順で1つだけ）
+          if (item.craftStation) {
+            tags.push(`<span class="tag tag-station">${escapeHtml(formatCardTag(item.craftStation))}</span>`);
+          } else if (item.applyTarget) {
+            tags.push(`<span class="tag tag-station" title="${escapeHtml(item.applyTarget)}">${escapeHtml(formatCardTag(item.applyTarget))}</span>`);
+          } else if (item.habitat) {
+            tags.push(`<span class="tag" title="${escapeHtml(item.habitat)}">${escapeHtml(formatCardTag(item.habitat))}</span>`);
+          } else if (item.obtainMethod) {
+            tags.push(`<span class="tag" title="${escapeHtml(item.obtainMethod)}">${escapeHtml(formatCardTag(item.obtainMethod))}</span>`);
+          }
 
           const matchHintsHtml = buildMatchHintsHtml(item, tokens);
 
@@ -1323,7 +1375,7 @@
                     }
                   </div>
                 </div>
-                <button type="button" class="card-pin-btn ${isPinned ? 'pinned' : ''}" data-pin-key="${escapeHtml(itemKey)}" aria-pressed="${isPinned}" aria-label="${isPinned ? 'ピン留めを解除' : 'ピン留めする'}" title="${isPinned ? 'ピン留めを解除' : 'ピン留めする'}">${isPinned ? '★' : '☆'}</button>
+                <button type="button" class="card-pin-btn ${isPinned ? 'pinned' : ''}" data-pin-key="${escapeHtml(itemKey)}" aria-pressed="${isPinned}" aria-label="${isPinned ? 'ピン留めを解除' : 'ピン留めする'}" title="${isPinned ? 'ピン留めを解除' : 'ピン留めする'}">${isPinned ? uiIcon('starFilled') : uiIcon('star')}</button>
               </div>
               ${item.description ? `<p class="item-desc">${highlightText(formatSentenceBreaks(item.description), tokens)}</p>` : ''}
               ${matchHintsHtml}
@@ -1377,17 +1429,17 @@
 
     if (els.modTypeFilterBar) {
       const chipDefs = [
-        { id: '', label: `すべて (${mods.length})`, count: mods.length },
-        { id: 'item', label: `📦 アイテム・設備 (${counts.item})`, count: counts.item },
-        { id: 'creature', label: `🦖 生物 (${counts.creature})`, count: counts.creature },
-        { id: 'cosmetic', label: `✨ スキン (${counts.cosmetic})`, count: counts.cosmetic },
-        { id: 'other', label: `⚙ システム・UI (${counts.other})`, count: counts.other },
+        { id: '', icon: '', label: `すべて (${mods.length})`, count: mods.length },
+        { id: 'item', icon: 'cube', label: `アイテム・設備 (${counts.item})`, count: counts.item },
+        { id: 'creature', icon: 'creature', label: `生物 (${counts.creature})`, count: counts.creature },
+        { id: 'cosmetic', icon: 'sparkles', label: `スキン (${counts.cosmetic})`, count: counts.cosmetic },
+        { id: 'other', icon: 'monitor', label: `システム・UI (${counts.other})`, count: counts.other },
       ].filter((c) => c.id === '' || c.count > 0);
 
       els.modTypeFilterBar.innerHTML = chipDefs
         .map((c) => {
           const active = state.modTypeFilter === c.id;
-          return `<button type="button" class="quick-chip${active ? ' active' : ''}" data-mod-type="${c.id}" aria-pressed="${active}">${escapeHtml(c.label)}</button>`;
+          return `<button type="button" class="quick-chip${active ? ' active' : ''}" data-mod-type="${c.id}" aria-pressed="${active}">${c.icon ? uiIcon(c.icon) : ''}<span>${escapeHtml(c.label)}</span></button>`;
         })
         .join('');
     }
@@ -1404,10 +1456,10 @@
     els.modResultCount.textContent = `導入中MOD ${mods.length} 件中 ${filtered.length} 件を表示`;
 
     const typeBadgeMap = {
-      item: { cls: 'mod-type-item', label: '📦 アイテム' },
-      creature: { cls: 'mod-type-creature', label: '🦖 生物' },
-      cosmetic: { cls: 'mod-type-cosmetic', label: '✨ スキン' },
-      other: { cls: 'mod-type-other', label: '⚙ システム・UI' },
+      item: { cls: 'mod-type-item', icon: 'cube', label: 'アイテム' },
+      creature: { cls: 'mod-type-creature', icon: 'creature', label: '生物' },
+      cosmetic: { cls: 'mod-type-cosmetic', icon: 'sparkles', label: 'スキン' },
+      other: { cls: 'mod-type-other', icon: 'monitor', label: 'システム・UI' },
     };
 
     els.modsGrid.innerHTML = filtered
@@ -1417,10 +1469,10 @@
         const typeBadgeHtml = modTypes
           .map((t) => typeBadgeMap[t])
           .filter(Boolean)
-          .map((b) => `<span class="mod-type-badge ${b.cls}">${b.label}</span>`)
+          .map((b) => `<span class="mod-type-badge ${b.cls}">${uiIcon(b.icon)}<span>${b.label}</span></span>`)
           .join('');
-        const cfBadgeHtml = m.curseForgeId
-          ? `<span class="cf-badge">ID: ${escapeHtml(m.curseForgeId)}</span>`
+        const cfMetaHtml = m.curseForgeId
+          ? `<div class="mod-cf-meta">CurseForge ID: <span>${escapeHtml(m.curseForgeId)}</span></div>`
           : '';
         let jumpBtnHtml = '';
         if (matchedSheet) {
@@ -1438,8 +1490,11 @@
         return `
           <article class="mod-card">
             <div class="mod-card-head">
-              <h3 class="mod-card-title">${escapeHtml(m.name)}</h3>
-              ${typeBadgeHtml || cfBadgeHtml ? `<div class="mod-card-badges">${typeBadgeHtml}${cfBadgeHtml}</div>` : ''}
+              <div class="mod-card-title-group">
+                <h3 class="mod-card-title">${escapeHtml(m.name)}</h3>
+                ${cfMetaHtml}
+              </div>
+              ${typeBadgeHtml ? `<div class="mod-card-badges">${typeBadgeHtml}</div>` : ''}
             </div>
             ${m.description ? `<p class="mod-card-desc">${escapeHtml(formatSentenceBreaks(m.description))}</p>` : ''}
             <div class="mod-card-actions">
@@ -2071,7 +2126,7 @@
         const wikiUrl = sanitizeExternalUrl(buildWikiSearchUrl(wikiSearch));
         const iconHtml = iconUrl
           ? `<span class="apply-target-icon"><img src="${escapeHtml(iconUrl)}" alt="" loading="lazy" /></span>`
-          : '<span class="apply-target-icon apply-target-icon--empty" aria-hidden="true">🧩</span>';
+          : `<span class="apply-target-icon apply-target-icon--empty" aria-hidden="true">${uiIcon('cube')}</span>`;
         const inner = `${iconHtml}<span class="apply-target-name">${escapeHtml(part)}</span>`;
         if (wikiUrl) {
           return `<a class="apply-target-chip" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(part)} をARK日本語Wikiで検索">${inner}<span class="apply-target-ext" aria-hidden="true">↗</span></a>`;
@@ -2431,7 +2486,7 @@
     if (uncraftable) {
       bodyHtml += `
         <div class="detail-uncraftable-banner" role="status">
-          <div class="detail-uncraftable-title">🚫 ${escapeHtml(uncraftable.title)}</div>
+          <div class="detail-uncraftable-title">${uiIcon('ban')}<span>${escapeHtml(uncraftable.title)}</span></div>
           <div class="detail-uncraftable-reason">${escapeHtml(uncraftable.reason)}</div>
         </div>`;
     }
@@ -2439,7 +2494,7 @@
       const wikiUrl = sanitizeExternalUrl(buildWikiSearchUrl(item.jaName || item.enName));
       bodyHtml += `
         <div class="vanilla-notice">
-          <span>ℹ️ ARK本体の基本素材です（MOD専用アイテムではありません）</span>
+          <span class="vanilla-notice-text">${uiIcon('info')}<span>ARK本体の基本素材です（MOD専用アイテムではありません）</span></span>
           ${wikiUrl ? `<a class="vanilla-notice-link" href="${escapeHtml(wikiUrl)}" target="_blank" rel="noopener noreferrer">ARK日本語Wikiで見る ↗</a>` : ''}
         </div>`;
     }
@@ -2490,19 +2545,19 @@
         .join('')}</div>`;
     }
 
-    // 逆引き①：この設備・対象で作れる／得られるもの
+    // 逆引き①：この設備・対象で作れる／得られるもの（初期閉じの折りたたみ）
     const produced = state.producedByMap.get(item._globalIndex) || [];
     if (produced.length > 0) {
-      const previewMax = 12;
-      const extraMax = 80;
-      const previewHtml = renderModItemChips(produced, previewMax);
-      let extraHtml = '';
-      if (produced.length > previewMax) {
-        const rest = produced.slice(previewMax, previewMax + extraMax);
-        const overflow = produced.length - previewMax - rest.length;
-        extraHtml = `<details class="detail-sub-box" style="margin-top:8px;padding-top:8px;"><summary>残り ${produced.length - previewMax} 件を表示</summary><div style="margin-top:8px;">${renderModItemChips(rest)}${overflow > 0 ? `<p class="rule-note" style="margin-top:8px;">※ほか ${overflow} 件あります。検索欄に設備名を入力すると全件確認できます。</p>` : ''}</div></details>`.trim();
-      }
-      bodyHtml += `<div class="detail-field detail-field-full"><div class="detail-label">この設備・対象で作れる／得られるもの（${produced.length}件）</div><div class="detail-value">${previewHtml}${extraHtml}</div></div>`;
+      const maxShow = 60;
+      const overflow = produced.length - maxShow;
+      bodyHtml += `
+        <details class="detail-sub-box">
+          <summary>この設備・対象で作れる／得られるもの（${produced.length}件）</summary>
+          <div class="detail-sub-chips-wrap">
+            ${renderModItemChips(produced, maxShow)}
+            ${overflow > 0 ? `<p class="rule-note" style="margin-top:8px;">※ほか ${overflow} 件あります。検索欄に設備名を入力すると全件確認できます。</p>` : ''}
+          </div>
+        </details>`;
     }
 
     // 逆引き②：この素材を使うアイテム
@@ -2513,7 +2568,7 @@
       bodyHtml += `
         <details class="detail-sub-box">
           <summary>この素材を使うアイテム（${usedIn.length}件）</summary>
-          <div style="margin-top:8px;">
+          <div class="detail-sub-chips-wrap">
             ${renderModItemChips(usedIn, maxShow)}
             ${overflow > 0 ? `<p class="rule-note" style="margin-top:8px;">※ほか ${overflow} 件あります。検索欄に「${escapeHtml(item.jaName || item.enName)}」と入力すると全件見られます。</p>` : ''}
           </div>
@@ -2893,19 +2948,51 @@
     if (pinnedItems.length > 0) {
       rows.push(`
         <div class="home-user-row">
-          <span class="home-user-label">★ ピン留め</span>
+          <span class="home-user-label">${uiIcon('starFilled')}<span>ピン留め</span></span>
           ${pinnedItems.map(renderChip).join('')}
         </div>`);
     }
     if (recentItems.length > 0) {
       rows.push(`
         <div class="home-user-row">
-          <span class="home-user-label">🕒 最近見た</span>
+          <span class="home-user-label">${uiIcon('clock')}<span>最近見た</span></span>
           ${recentItems.map(renderChip).join('')}
         </div>`);
     }
     els.homeUserBar.innerHTML = rows.join('');
     els.homeUserBar.classList.remove('hidden');
+  }
+
+  function extractFeaturedPoint(item) {
+    const raw = String(item.description || item.specialAbility || item.category || item._modName || '')
+      .replace(/【[^】]+】/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!raw) return '';
+
+    // 最初の1文（「。」まで）を抽出
+    const periodIdx = raw.indexOf('。');
+    let firstSentence = periodIdx >= 0 ? raw.slice(0, periodIdx + 1).trim() : raw;
+    if (firstSentence.length <= 36) {
+      return firstSentence;
+    }
+
+    // 長い場合は括弧補足を省いて1文が自然に収まるか試す
+    const withoutParens = firstSentence
+      .replace(/\s*[（(][^）)]*[）)]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (withoutParens.length >= 8 && withoutParens.length <= 36) {
+      return withoutParens;
+    }
+
+    const base = withoutParens.length >= 12 ? withoutParens : firstSentence;
+    const head = base.slice(0, 36);
+    const naturalBreak = Math.max(head.lastIndexOf('、'), head.lastIndexOf('／'));
+    if (naturalBreak >= 12) {
+      return `${base.slice(0, naturalBreak)}…`;
+    }
+    return `${base.slice(0, 35)}…`;
   }
 
   function renderHomeVisuals() {
@@ -2929,38 +3016,53 @@
       }
     }
 
-    // 2. 3-Category Visual Cards (4 real MOD icons each)
+    // 2. 3-Category Visual Cards (4 real MOD icons each, resilient fallback across distinct MODs)
     if (els.homeCategoryCards) {
       const pickFourIcons = (typeKey, preferredMatchers) => {
-        const pool = allItems.filter((it) => (it._itemType || it._sheetType) === typeKey && getSafeIcon(it));
+        const rawPool = allItems.filter(
+          (it) =>
+            !it._isVanillaRef &&
+            !/^widget/i.test(it.assetName || '') &&
+            (it._itemType || it._sheetType) === typeKey &&
+            Boolean(getSafeIcon(it))
+        );
+        // 見栄えの良い代表アイテム（卵・トロフィー・ミーム画像等を後回し）を優先リスト化
+        const primaryPool = rawPool.filter(
+          (it) => !/(_egg|egg_|tribute|ichthyornis)$/i.test(it.assetName || '') && !/ichthyornis/i.test(it.enName || '')
+        );
+        const pool = primaryPool.length >= 4 ? primaryPool : rawPool;
+
         const chosen = [];
         const usedIdx = new Set();
         const usedMods = new Set();
+        const usedUrls = new Set();
+
+        const addCandidate = (it) => {
+          const url = getSafeIcon(it);
+          if (!url || usedIdx.has(it._globalIndex) || usedUrls.has(url)) return false;
+          chosen.push(it);
+          usedIdx.add(it._globalIndex);
+          usedMods.add(it._modId);
+          usedUrls.add(url);
+          return true;
+        };
 
         for (const matcher of preferredMatchers) {
           const hit = pool.find((it) => !usedIdx.has(it._globalIndex) && matcher(it));
-          if (hit) {
-            chosen.push(hit);
-            usedIdx.add(hit._globalIndex);
-            usedMods.add(hit._modId);
-          }
+          if (hit) addCandidate(hit);
           if (chosen.length >= 4) break;
         }
-        // Prefer distinct MODs when filling remaining slots
+        // 別MODから優先的に自動補充
         for (const it of pool) {
           if (chosen.length >= 4) break;
-          if (!usedIdx.has(it._globalIndex) && !usedMods.has(it._modId)) {
-            chosen.push(it);
-            usedIdx.add(it._globalIndex);
-            usedMods.add(it._modId);
+          if (!usedMods.has(it._modId)) {
+            addCandidate(it);
           }
         }
-        for (const it of pool) {
+        // それでも4件未満なら同カテゴリ内の実画像ありアイテムから補充
+        for (const it of rawPool) {
           if (chosen.length >= 4) break;
-          if (!usedIdx.has(it._globalIndex)) {
-            chosen.push(it);
-            usedIdx.add(it._globalIndex);
-          }
+          addCandidate(it);
         }
         return chosen;
       };
@@ -2968,35 +3070,38 @@
       const categories = [
         {
           typeKey: 'creature',
+          iconKey: 'creature',
           quick: 'GROUP:creature',
           cls: 'home-cat-card--creature',
-          title: '🦖 生物追加MOD',
+          title: '生物追加MOD',
           desc: '肩乗せペット・水中酸素・大型空輸マウントなど',
           matchers: [
-            (it) => /^red panda$/i.test(it.enName || '') || /redpanda_character/i.test(it.assetName || ''),
+            (it) => /^red panda$/i.test(it.enName || '') || /redpanda/i.test(it.assetName || '') || (it.jaName || '').includes('レッサーパンダ'),
             (it) => /bubblefish/i.test(it.enName || '') || /bubblefish/i.test(it.assetName || ''),
-            (it) => /hatzegopteryx/i.test(it.enName || '') && !/saddle/i.test(it.enName || ''),
-            (it) => /otter/i.test(it.enName || '') && /character/i.test(it.assetName || ''),
+            (it) => /wyvern/i.test(it.enName || '') || /hatzegopteryx/i.test(it.enName || ''),
+            (it) => /fox/i.test(it.enName || '') || /otter/i.test(it.enName || ''),
           ],
         },
         {
           typeKey: 'item',
+          iconKey: 'cube',
           quick: 'GROUP:item',
           cls: 'home-cat-card--item',
-          title: '📦 アイテム・便利ツール',
+          title: 'アイテム・便利ツール',
           desc: '高性能望遠鏡・荷物回収の墓石・調理設備・拡張マップなど',
           matchers: [
             (it) => /super spyglass plus$/i.test(it.enName || '') || /superspyglassplus/i.test(it.assetName || ''),
             (it) => /personal\s*grave/i.test(it.enName || '') || /grave/i.test(it.assetName || ''),
             (it) => /rotisserie/i.test(it.enName || '') || (it.jaName || '').includes('ロティサリー'),
-            (it) => /coral/i.test(it.enName || '') || /ama\s*map/i.test(it.enName || ''),
+            (it) => /ama\s*map/i.test(it.enName || '') || /arknav/i.test(it.assetName || ''),
           ],
         },
         {
           typeKey: 'cosmetic',
+          iconKey: 'sparkles',
           quick: 'GROUP:cosmetic',
           cls: 'home-cat-card--cosmetic',
-          title: '✨ スキン・着ぐるみ',
+          title: 'スキン・着ぐるみ',
           desc: '着ぐるみコスチューム・グライダー・建築＆収納スキンなど',
           matchers: [
             (it) => /spino/i.test(it.enName || '') || /spino/i.test(it.assetName || ''),
@@ -3021,7 +3126,7 @@
           return `
             <button type="button" class="home-cat-card ${cat.cls}" data-home-quick="${escapeHtml(cat.quick)}">
               <div class="home-cat-head">
-                <span class="home-cat-title">${escapeHtml(cat.title)}</span>
+                <span class="home-cat-title">${uiIcon(cat.iconKey)}<span>${escapeHtml(cat.title)}</span></span>
                 <span class="home-cat-count">${totalInCat}件</span>
               </div>
               <div class="home-cat-icons">${iconsHtml}</div>
@@ -3121,11 +3226,7 @@
         const title = getDisplayJaName(item) || item.enName || '';
         const tKey = item._itemType || item._sheetType || 'item';
         const tMeta = typeMetaMap[tKey] || typeMetaMap.item;
-        const rawPoint = (item.description || item.specialAbility || item.category || item._modName || '')
-          .replace(/【[^】]+】/g, '')
-          .replace(/\s+/g, ' ')
-          .trim();
-        const point = rawPoint.length > 42 ? `${rawPoint.slice(0, 41)}…` : rawPoint;
+        const point = extractFeaturedPoint(item);
         return `
           <button type="button" class="home-featured-card" data-home-item-idx="${item._globalIndex}">
             <span class="home-featured-thumb">
@@ -3770,8 +3871,26 @@
         }
         const jumpBtn = e.target.closest('[data-jump-tab]');
         if (jumpBtn) {
-          switchTab(jumpBtn.dataset.jumpTab);
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          const jumpTab = jumpBtn.dataset.jumpTab;
+          const targetId = jumpBtn.dataset.jumpTarget;
+          if (jumpTab === 'ALL') {
+            state.lastModTab = 'ALL';
+            state.searchQuery = '';
+            els.itemSearchInput.value = '';
+            els.clearSearchBtn.classList.add('hidden');
+          }
+          switchTab(jumpTab);
+          if (jumpTab === 'TIPS' && targetId) {
+            scrollToTipsTarget(targetId);
+          } else if (jumpTab === 'FAQ' && targetId) {
+            scrollToFaqTarget(targetId);
+          } else if (targetId) {
+            const targetEl = document.getElementById(targetId);
+            if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
           return;
         }
         const tocLink = e.target.closest('.tips-toc a[href^="#"]');
