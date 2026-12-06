@@ -104,13 +104,37 @@
             <h3 class="home-step-title">参加・起動前の確認</h3>
             <ul class="home-step-links">
               <li>
-                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-dlc,faq-mod-dl">
+                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-dlc">
                   <span class="home-step-thumb home-step-thumb--amber" aria-hidden="true">
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"></circle><path d="M2.8 12h18.4"></path><path d="M12 2.8a14.5 14.5 0 0 1 0 18.4 14.5 14.5 0 0 1 0-18.4z"></path></svg>
                   </span>
                   <span class="home-step-btn-body">
                     <span class="home-step-btn-title">有料DLC・MODの購入およびダウンロードは不要</span>
                     <span class="home-step-btn-desc">本体のみで参加OK・接続時に自動DL</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-server-join">
+                  <span class="home-step-thumb home-step-thumb--amber" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg>
+                  </span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">非公式サーバーの検索・接続手順</span>
+                    <span class="home-step-btn-desc">「プレイヤーサーバー」「パスワード保護」にチェック</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-mod-dl">
+                  <span class="home-step-thumb home-step-thumb--amber" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  </span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">MOD自動DLエラー・更新不整合時の対処</span>
+                    <span class="home-step-btn-desc">接続前の事前Update・破損時の再DL手順</span>
                   </span>
                   <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
@@ -132,8 +156,20 @@
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"></rect><path d="M8 20.5h8M12 16.5v4"></path></svg>
                   </span>
                   <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">疑似フルスクリーン ＆ FPS上限60設定</span>
+                    <span class="home-step-btn-title">疑似フルスクリーン ＆ FPS上限60・フレーム生成OFF</span>
                     <span class="home-step-btn-desc">配信中の暗転・クラッシュ＆PC高負荷を防止</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-streamer">
+                  <span class="home-step-thumb home-step-thumb--accent" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+                  </span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">配信者向け保護（VC誤爆・オンライン名非表示・音量）</span>
+                    <span class="home-step-btn-desc">Discord併用時の二重音声・ID露出・大音量BGMを防止</span>
                   </span>
                   <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
@@ -241,6 +277,18 @@
                   <span class="home-step-btn-body">
                     <span class="home-step-btn-title">個人用の墓石（A Personal Grave）を拠点に設置</span>
                     <span class="home-step-btn-desc">死ぬ前に1個置いて荷物ロストを防止</span>
+                  </span>
+                  <span class="home-step-chevron" aria-hidden="true">›</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-tribe-ownership,faq-new-survivor">
+                  <span class="home-step-thumb home-step-thumb--blue" aria-hidden="true">
+                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>
+                  </span>
+                  <span class="home-step-btn-body">
+                    <span class="home-step-btn-title">トライブ所有権＆新規サバイバー誤作成の注意</span>
+                    <span class="home-step-btn-desc">拠点・恐竜ロストや既存キャラ上書きを防止</span>
                   </span>
                   <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
@@ -539,7 +587,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             <!-- ビデオ・グラフィック負荷対策 -->
             <details class="tips-acc-item" id="tips-acc-video">
               <summary class="tips-acc-summary">
-                <span class="tips-acc-title">ビデオ・グラフィック負荷対策</span>
+                <span class="tips-acc-title">ビデオ・グラフィック負荷対策（必須3項目）</span>
                 <span class="tips-acc-meta">最重要</span>
               </summary>
               <div class="tips-acc-body">
@@ -549,7 +597,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <p class="tips-step-desc">ゲーム内のポーズメニュー（<kbd>Esc</kbd> 等）→ <strong>「設定」→「ビデオ（<code>VIDEO</code>）」タブ</strong> を開きます。</p>
                   </li>
                   <li>
-                    <p class="tips-step-head"><strong>2. 変更内容（操作・数値）</strong></p>
+                    <p class="tips-step-head"><strong>2. 最初に必ず設定する3項目</strong></p>
                     <ul class="tips-list">
                       <li>
                         <strong>ウィンドウモード（<code>Window Mode</code>）</strong>：<strong>疑似フルスクリーン（<code>Windowed Fullscreen</code>）</strong> に変更
@@ -558,25 +606,78 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                         <strong>Max Frame Rate（最重要）</strong>：基本 <strong>60</strong> ／ バランス <strong>40</strong> ／ 軽量 <strong>30</strong> を目安に設定
                       </li>
                       <li>
-                        <strong>草木・水面インタラクション4項目</strong>
-                        <ul class="tips-sub-list">
-                          <li><code>Enable Foliage &amp; Fluid Interaction</code>：<strong>オン</strong></li>
-                          <li><code>Foliage Interaction Distance Multiplier</code>：<strong>0.02</strong></li>
-                          <li><code>Foliage Interaction Distance Limit</code>：<strong>0.5</strong></li>
-                          <li><code>Foliage Interaction Quantity Limit</code>：<strong>0.5</strong></li>
-                        </ul>
-                      </li>
-                      <li>
-                        <strong>コスパ重視の品質プリセット目安</strong>：<code>Textures</code> <strong>最高</strong> ／ <code>Advanced Graphics</code>・<code>View Distance</code>・<code>Foliage Quality</code> <strong>高</strong> ／ その他 <strong>ノーマル</strong>
+                        <strong>フレーム生成（<code>DLSS Frame Generation</code>）</strong>：<strong>OFF（クラッシュ頻発対策）</strong>
                       </li>
                     </ul>
                   </li>
                   <li>
                     <p class="tips-step-head"><strong>3. 理由・つまずき防止のポイント</strong></p>
-                    <p class="tips-step-desc">疑似フルスクリーンにしておくと、OBS配信中や別モニターをクリックした際のクラッシュ・画面暗転を防げます。Max Frame Rate が無制限のままだとPCに過剰な負荷がかかるため、まず 60 以下に制限してから品質を調整すると安定します。変更後は画面下の「保存」を押してください。</p>
+                    <p class="tips-step-desc">疑似フルスクリーンにしておくと、OBS配信中や別モニターをクリックした際のクラッシュ・画面暗転を防げます。特にRTX 40/50系PCでは <strong>フレーム生成（Frame Generation）ON</strong> が「GPU Crash dump Triggered」やAlt-Tab即落ちの頻出原因として報告されているため、まずはOFFで安定させるのがおすすめです。変更後は画面下の「保存」を押してください。</p>
                   </li>
                 </ol>
-                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
+
+            <!-- 動作が重い・夜が暗い・小石が浮くときの追加調整（任意） -->
+            <details class="tips-acc-item" id="tips-acc-video-opt">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">動作が重い・夜が暗い・小石が浮くときの追加調整（任意）</span>
+                <span class="tips-acc-meta">任意</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ul class="tips-list">
+                  <li>
+                    <strong>重さ対策はまずアップスケーラーから</strong>：画質プリセットを下げる前に、NVIDIA環境は <strong><code>DLSS</code>（Balanced目安）</strong>、その他GPUは <strong><code>FSR</code></strong> を有効にすると見た目を保ちつつ軽くなります。
+                  </li>
+                  <li>
+                    <strong>コマンド不要の暗所・夜間チラつき対策</strong>：ビデオ設定の <strong><code>Low-Light Enhancement</code>（暗所強調）をON</strong> にすると夜・洞窟が見やすくなり、<strong><code>Global Illumination Quality</code> を「最高」</strong> にすると夜間の光源チラつきを抑えやすくなります（※重い場合は中〜高で調整）。
+                  </li>
+                  <li>
+                    <strong>草木・水面インタラクション4項目（小石が浮く現象の軽減）</strong>
+                    <ul class="tips-sub-list">
+                      <li><code>Enable Foliage &amp; Fluid Interaction</code>：<strong>オン</strong></li>
+                      <li><code>Foliage Interaction Distance Multiplier</code>：<strong>0.02</strong>（0.02以上にすると足元の小石が浮いて見えやすい）</li>
+                      <li><code>Foliage Interaction Distance Limit</code>：<strong>0.5</strong></li>
+                      <li><code>Foliage Interaction Quantity Limit</code>：<strong>0.5</strong></li>
+                    </ul>
+                  </li>
+                  <li>
+                    <strong>画質調整の目安</strong>：<code>Textures</code> は高めでも負荷が少なめ。一方 <code>Foliage Quality</code> や <code>Global Illumination</code> は負荷が大きいため、重いPCでは <strong>中〜低</strong> へ下げると効果的です。
+                  </li>
+                </ul>
+              </div>
+            </details>
+
+            <!-- 配信者・Discord併用向け設定（VC誤爆・ID露出・音量） -->
+            <details class="tips-acc-item" id="tips-acc-streamer">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">配信者・Discord併用向け設定（VC誤爆・オンライン名非表示・音量）</span>
+                <span class="tips-acc-meta">配信事故防止</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. ゲーム内VCの誤爆・二重音声（エコー）対策</strong></p>
+                    <ul class="tips-list">
+                      <li><strong>詳細 → ボイスチャットチャンネル（<code>Voice Chat Channel</code>）</strong>：Discord併用時は <strong><code>No One</code></strong>（またはオーディオ <code>Voice Volume</code> を <strong><code>0</code></strong>）に設定</li>
+                      <li>※初期値では <kbd>B</kbd> キーにゲーム内PUSH TO TALKが割り当てられており、誤爆による声の二重化や外部音声の配信混入を防げます。逆にゲーム内近接VC企画で遊ぶ際は <strong>詳細 → 会話の切り替え（<code>Toggle To Talk</code>）ON</strong> にすると長押し不要になります。</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. プライバシー保護（オンラインID・サーバー情報）</strong></p>
+                    <ul class="tips-list">
+                      <li><strong>UI → チャット欄にオンライン名表示（<code>Chat Show Online Name</code>）</strong>：<strong>OFF（重要）</strong> — キャラ名ではなく <strong>Steam / Epic / PS5 / Xbox のオンラインID</strong> がチャットに露出するのを防止します。</li>
+                      <li><strong>UI → サーバー情報の非表示</strong>：配信画面にサーバー情報を出したくない場合は <strong>ON</strong>。</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 大音量ロードBGM・トーク被りの軽減</strong></p>
+                    <ul class="tips-list">
+                      <li><strong>詳細 → ロード画面の音楽を無効化（<code>Disable Loading Screen Music</code>）</strong>：<strong>ON</strong>（好みで <code>メニュー音楽の無効化</code> もON）— ロード時に大音量になるBGMをカットします。</li>
+                      <li><strong>オーディオ → <code>UI Volume</code>・<code>Ambient Volume</code></strong>：レベルアップ音や波・虫の音が配信トークに被る場合は控えめに調整しておくと聞きやすくなります。</li>
+                    </ul>
+                  </li>
+                </ol>
               </div>
             </details>
 
@@ -607,22 +708,21 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                         <strong>カメラの振動幅（<code>Camera Shake Scale</code>）</strong>：<strong>0〜20（推奨 15／酔いやすい方は 0）</strong>
                       </li>
                       <li>
-                        <strong>TPVカメラの側方オフセット</strong>：お好みで調整（三人称でキャラを左右にずらし正面を見やすくする）
+                        <strong>プレイヤーカメラモード（<code>Player Camera Mode</code>）</strong>：<strong>OFF</strong>（OFFにすると、三人称のTPV側方オフセット等の詳細調整が可能になります）
                       </li>
                       <li>
                         <strong>恐竜カメラモード</strong>：<strong>OFF</strong>
                       </li>
                       <li>
-                        <strong>カメラの視野角</strong>：<strong>90前後を推奨</strong>
+                        <strong>カメラの視野角（<code>FOV</code>）</strong>：<strong>90〜100前後を目安に調整</strong>（狭いほど酔いやすいため広めが推奨。100付近は画面端が歪む場合あり）
                       </li>
                     </ul>
                   </li>
                   <li>
                     <p class="tips-step-head"><strong>3. 理由・つまずき防止のポイント</strong></p>
-                    <p class="tips-step-desc">ブルーム・シャフトを切ると金属や水面のまぶしさが大きく軽減されます。近接カメラアニメーションとカメラ振動を切ると採取時・歩行時の手ブレが消え、恐竜カメラモードOFFで騎乗中のカメラ追従遅れも解消します。視野角は初期値50だと狭く酔いやすいため90前後が目安です（100は画面端が歪む場合があります）。</p>
+                    <p class="tips-step-desc">ブルーム・シャフトを切ると金属や水面のまぶしさが大きく軽減されます。近接カメラアニメーションとカメラ振動を切ると採取時・歩行時の手ブレが消え、恐竜カメラモードOFFで騎乗中のカメラ追従遅れも解消します。</p>
                   </li>
                 </ol>
-                <!-- TODO: 画像追加位置 -->
               </div>
             </details>
 
@@ -641,20 +741,16 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <p class="tips-step-head"><strong>2. 変更内容（操作・数値）</strong></p>
                     <ul class="tips-list">
                       <li>
-                        <strong>UI：拡張HUD情報切替（<code>Toggle Extended HUD Info</code>）</strong>：<strong>オン</strong>
+                        <strong>UI：拡張HUD情報切替（<code>Toggle Extended HUD Info</code>）</strong>：<strong>オン</strong>（ONにしたうえで、プレイ中に <kbd>H</kbd> キーを1回押すと常時表示に切り替わります）
                       </li>
                       <li>
-                        <strong>UI：アイテム通知設定</strong>：<strong>デフォルト</strong>
+                        <strong>UI：メニュー遷移を無効化（<code>Disable Menu Transitions</code>）</strong>：<strong>オン（おすすめ）</strong>（一括移動・ドロップ時の確認や遷移処理を省き、快適化＆クラッシュ軽減に有効）
                       </li>
                       <li>
                         <strong>UI：マルチユーステキストを常に表示</strong>：<strong>オン</strong>
                       </li>
                       <li>
                         <strong>UI：ツールチップ遅延なし</strong>：<strong>オン</strong>
-                      </li>
-                      <li>
-                        <strong>UI：サーバー情報の非表示</strong>：配信者向け任意
-                        ／ <strong>UIアイテムスロットの大きさ</strong>：お好み
                       </li>
                       <li>
                         <strong>詳細：コンソールアクセス（<code>Console Access</code>）</strong>：<strong>オン（必須）</strong>
@@ -666,10 +762,9 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                   </li>
                   <li>
                     <p class="tips-step-head"><strong>3. 理由・つまずき防止のポイント</strong></p>
-                    <p class="tips-step-desc">拡張HUDをオンにすると日時・気温・数値詳細とクロスヘアが常時表示され、画面酔い対策にもなります。マルチユーステキストONで長押しメニューに項目名が出るようになり操作ミスが減ります。コンソールアクセスをONにしておかないと、次の②で紹介する軽量化コマンド入力欄が表示されません。</p>
+                    <p class="tips-step-desc">拡張HUD情報切替をONにしておくと、プレイ中に <kbd>H</kbd> キーを長押ししなくても<strong>1回押しで日時・気温・数値詳細を常時表示／非表示にトグル切替</strong>できます（消えた場合はもう一度 <kbd>H</kbd> を押してください）。コンソールアクセスをONにしておかないと、次の②で紹介する軽量化コマンド入力欄が表示されません。</p>
                   </li>
                 </ol>
-                <!-- TODO: 画像追加位置 -->
               </div>
             </details>
 
@@ -695,7 +790,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                         <strong>アイテムをドロップ</strong>：押しやすいキーへ変更推奨（例：<kbd>Z</kbd>）
                       </li>
                       <li>
-                        <strong>インベントリを表示</strong>：初期の <kbd>I</kbd> は遠いため <kbd>Tab</kbd> など押しやすいキーへ変更推奨
+                        <strong>インベントリを表示</strong>：初期の <kbd>I</kbd> が遠い場合はマウスサイドボタン等へ変更推奨（※<kbd>Tab</kbd> に割り当てるとコンソール起動キーと競合する場合があるため、その際はポーズ画面左下の「コンソールコマンド」ボタンから開いてください）
                       </li>
                     </ul>
                   </li>
@@ -704,7 +799,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <p class="tips-step-desc">全員追従・全員攻撃の誤爆は拠点の恐竜配置が総崩れになる定番事故のため、最初に解除しておくと安心です。<strong>大型アップデート後にキー設定が初期値へ戻ることがある</strong>ため、アプデ後は再確認をおすすめします。また、インベントリ画面で <kbd>Q</kbd> キーを押すとアイコン上のアイテム名表示を切り替えられます。</p>
                   </li>
                 </ol>
-                <!-- TODO: 画像追加位置 -->
               </div>
             </details>
           </div>
@@ -719,7 +813,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
           <div class="tips-acc-list">
             <details class="tips-acc-item">
               <summary class="tips-acc-summary">
-                <span class="tips-acc-title">コンソールコマンドの使い方と注意点</span>
+                <span class="tips-acc-title">コンソールコマンドの使い方・安全な戻し方・負荷確認</span>
               </summary>
               <div class="tips-acc-body">
                 <ol class="tips-step-cards">
@@ -732,11 +826,10 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <p class="tips-step-desc">プレイ中にポーズ画面を開き、左下に出る <strong>「コンソールコマンド」</strong> ボタンをクリックして、下のコマンドを貼り付けて実行します。</p>
                   </li>
                   <li>
-                    <p class="tips-step-head"><strong>3. つまずき防止のポイント</strong></p>
-                    <p class="tips-step-desc">ゲームを再起動するたびにリセットされますが、<strong>入力履歴が残る</strong>ため2回目以降は履歴からすぐ呼び出せます。</p>
+                    <p class="tips-step-head"><strong>3. 安全な戻し方と負荷測定（<code>stat fps</code> / <code>stat unit</code>）</strong></p>
+                    <p class="tips-step-desc">ゲーム再起動でリセットされますが入力履歴からすぐ呼び出せます。コマンド名だけを値なしで入力すると現在値を確認できるため、変更前に控えておくと確実に元へ戻せます。また <code>stat fps</code>（FPS表示）や <code>stat unit</code>（GPU負荷かゲーム処理負荷かの切り分け／再入力で非表示）で描画コマンドの効果を確認できます。</p>
                   </li>
                 </ol>
-                <!-- TODO: 画像追加位置 -->
               </div>
             </details>
 
@@ -753,13 +846,18 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <p class="tips-step-desc">
                       <span data-device-only="pc"><strong>キーマウ</strong>：<kbd>F5</kbd>（設定画面から変更可）</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><strong>コントローラー</strong>：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> を <strong>2回押し</strong></span>
                     </p>
+                    <p class="tips-guide-note" data-device-only="pad">※コントローラーの <span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> 2回押しは「肩乗せペットを降ろす」と操作が重複します（MOD仕様上ボタン変更不可）。肩乗せペットを連れている時は安全な拠点で降ろしてから開いてください。</p>
                   </li>
                   <li>
                     <p class="tips-step-head"><strong>2. カンマ区切りで貼り付けて保存</strong></p>
-                    <p class="tips-step-desc"><strong>Class of Command</strong> を <strong>Auto Run</strong> にし、<strong>Terminal Format</strong> に下の定番セットを貼り付けて <strong>Save</strong> します。区切りは <code>|</code> ではなく半角カンマ <code>,</code> です。夜も明るく固定したい場合は末尾に <code>,gamma 2.8</code> を足せます。元に戻すときは欄を空にして保存し、ゲームを再起動してください。</p>
+                    <p class="tips-step-desc"><strong>Class of Command</strong> を <strong>Auto Run</strong> にし、<strong>Terminal Format</strong> に下の定番セットを貼り付けて <strong>Save</strong> します。区切りは <code>|</code> ではなく半角カンマ <code>,</code> です。まずは雲＋体積霧の2つから試し、濃霧や海が見づらい場合のみ <code>,r.fog 0</code> を足すのがおすすめです。元に戻すときは欄を空にして保存し、ゲームを再起動してください。</p>
                     <p class="tips-copy-row">
+                      <code class="tips-cmd-code">r.VolumetricCloud 0,r.VolumetricFog 0</code>
+                      <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.VolumetricCloud 0,r.VolumetricFog 0">コピー（推奨2種）</button>
+                    </p>
+                    <p class="tips-copy-row" style="margin-top: 6px;">
                       <code class="tips-cmd-code">r.VolumetricCloud 0,r.VolumetricFog 0,r.fog 0</code>
-                      <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.VolumetricCloud 0,r.VolumetricFog 0,r.fog 0">コピー</button>
+                      <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.VolumetricCloud 0,r.VolumetricFog 0,r.fog 0">コピー（霧完全消去）</button>
                     </p>
                   </li>
                 </ol>
@@ -777,61 +875,72 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                 <p class="tips-item-text">
                   <strong>効果</strong>：空の雲を消去し、描画負荷を大幅に軽減しながら空や遠景の視界をくっきり見やすくします。まず最初に入れる定番コマンドです。
                 </p>
-                <!-- TODO: 画像追加位置 -->
               </div>
             </details>
 
             <details class="tips-acc-item">
               <summary class="tips-acc-summary tips-acc-cmd-summary">
                 <span class="tips-cmd-priority tips-cmd-priority-high">最優先</span>
+                <code class="tips-cmd-code">r.VolumetricFog 0</code>
+                <span class="tips-acc-cmd-label">体積霧・光の筋を消去</span>
+                <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.VolumetricFog 0">コピー</button>
+              </summary>
+              <div class="tips-acc-body">
+                <p class="tips-item-text">
+                  <strong>効果</strong>：立体的な霧（光の筋や水中のもや）を消去し、描画負荷を軽減しながら見通しを良くします。まずは <code>r.VolumetricCloud 0</code> とセットで試すのがおすすめです（環境によって暗く濁る場合は下の <code>r.fog 0</code> を併用してください）。
+                </p>
+              </div>
+            </details>
+
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary tips-acc-cmd-summary">
+                <span class="tips-cmd-priority tips-cmd-priority-opt">段階追加</span>
                 <code class="tips-cmd-code">r.fog 0</code>
-                <span class="tips-acc-cmd-label">霧を消去</span>
+                <span class="tips-acc-cmd-label">距離フォグを完全消去（濃霧・水中向け）</span>
                 <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.fog 0">コピー</button>
               </summary>
               <div class="tips-acc-body">
                 <p class="tips-item-text">
-                  <strong>効果</strong>：地上や海中の霧による視界不良を解消します。洞窟の雰囲気を楽しみたいときは <code>r.fog 1</code> を入力すると元に戻せます。
+                  <strong>効果</strong>：距離フォグ自体を消し、濃霧や海中の視界不良を解消します（※遠景の未描画エリアを隠す霧も消えるため景観が簡素に見える場合があります。洞窟の雰囲気を戻したいときは <code>r.fog 1</code> で復元可能）。
                 </p>
-                <!-- TODO: 画像追加位置 -->
               </div>
             </details>
 
             <details class="tips-acc-item">
               <summary class="tips-acc-summary tips-acc-cmd-summary">
-                <span class="tips-cmd-priority tips-cmd-priority-high">最優先</span>
+                <span class="tips-cmd-priority tips-cmd-priority-high">暗所向け</span>
                 <code class="tips-cmd-code">gamma 2.8</code>
                 <span class="tips-acc-cmd-label">夜・暗所を明るくする</span>
                 <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="gamma 2.8">コピー</button>
               </summary>
               <div class="tips-acc-body">
                 <p class="tips-item-text">
-                  <strong>効果</strong>：夜や洞窟などの暗所を見やすくします。初期値は <code>2.2</code>。定番の <code>3</code> は昼間に白飛びしやすいため、まずは <strong><code>2.8</code></strong> がおすすめです。
+                  <strong>効果</strong>：夜や洞窟などの暗所を見やすくします。初期値は <code>2.2</code>。定番の <code>3</code> は昼間に白飛びしやすいため、まずは <strong><code>2.8</code></strong> がおすすめです。<br />
+                  <span class="tips-guide-note">※サーバー側でガンマ変更が許可（PvEでは <code>DisablePvEGamma=False</code> 等）されている環境でのみ有効です。反映されない場合は、ビデオ設定の <strong><code>Low-Light Enhancement</code>（暗所強調）ON</strong> や松明の腰装着を活用してください。</span>
                 </p>
-                <!-- TODO: 画像追加位置 -->
               </div>
             </details>
 
             <details class="tips-acc-item">
               <summary class="tips-acc-summary tips-acc-cmd-summary">
-                <span class="tips-cmd-priority tips-cmd-priority-opt">お好み</span>
+                <span class="tips-cmd-priority tips-cmd-priority-opt">低スペック向け</span>
                 <code class="tips-cmd-code">r.Nanite.MaxPixelsPerEdge 3</code>
-                <span class="tips-acc-cmd-label">草木の描画簡素化</span>
+                <span class="tips-acc-cmd-label">草木・地形の描画簡素化（画質低下あり）</span>
                 <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.Nanite.MaxPixelsPerEdge 3">コピー</button>
               </summary>
               <div class="tips-acc-body">
                 <p class="tips-item-text">
-                  <strong>効果（低〜中スペック向け）</strong>：草木の描画を簡素化し、FPSが約10〜20%向上します（見た目は低下します。デフォルトに戻す場合は <code>1</code>）。
+                  <strong>効果（どうしてもFPSが出ない低スペックPC向け・任意）</strong>：遠景の形状や草木の描画を簡素化し、FPSを約10〜20%向上させます。見た目が明確に粗くなるため、配信画面の見栄えを重視する場合は無理に入れなくてOKです（デフォルトに戻す場合は <code>1</code>）。
                 </p>
-                <!-- TODO: 画像追加位置 -->
               </div>
             </details>
           </div>
         </article>
 
-        <!-- セクション③：マップ・ウェイポイント・ピン機能 -->
+        <!-- セクション③：マップ・ウェイポイント・ピン・トラッキング -->
         <article id="tips-map" class="tips-section-card">
           <div class="tips-section-head">
-            <h3 class="tips-section-title">③ マップ・ウェイポイント・ピン機能</h3>
+            <h3 class="tips-section-title">③ マップ・ウェイポイント・トラッキング（迷子ペット追跡）</h3>
           </div>
           <div class="tips-acc-list">
             <details class="tips-acc-item">
@@ -908,7 +1017,28 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <p class="tips-step-desc">当サーバーでは荷物バッグの消滅は約60分です。拠点に個人用の墓石（Death Recovery Mod）を置いてあれば一括回収も可能です（詳細は⑦を参照）。</p>
                   </li>
                 </ol>
-                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
+
+            <details class="tips-acc-item" id="tips-tracking">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">ASA標準「トラッキング（追跡）」タブで迷子ペット・仲間を探す</span>
+                <span class="tips-acc-meta">迷子救済</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 開き方</strong></p>
+                    <p class="tips-step-desc">インベントリ（<span data-device-only="pc"><kbd>I</kbd></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-circle">○</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-b">B</span></span></span>）を開き、上部タブから <strong>「トラッキング（テイム一覧）」タブ</strong> へ切り替えます。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. できること</strong></p>
+                    <ul class="tips-list">
+                      <li><strong>迷子になったペットの現在地を画面上にアイコン追跡</strong>（飛行中のクラッシュや戦闘ではぐれた際の必須救済機能）</li>
+                      <li><strong>テイム進行中の恐竜</strong>・<strong>トライブメンバーの位置</strong>・<strong>赤ちゃんの成長タイマー</strong>も一覧から確認＆画面ピン留め可能</li>
+                    </ul>
+                  </li>
+                </ol>
               </div>
             </details>
           </div>
@@ -975,15 +1105,33 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <p class="tips-step-desc">建材や収納箱に近づき、<span data-device-only="pc"><kbd>E</kbd> 長押し</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> 長押し</span> でメニューを開きます。</p>
                   </li>
                   <li>
-                    <p class="tips-step-head"><strong>2. 項目ごとの違い</strong></p>
+                    <p class="tips-step-head"><strong>2. 項目ごとの違い（ASAの回収仕様）</strong></p>
                     <ul class="tips-list">
-                      <li><strong>回収（<code>Pick Up</code>）</strong>：ダメージを受けていなければ、建材を壊さずそのままインベントリに戻せます（※サーバー設定により制限時間がある場合あり）。</li>
+                      <li><strong>回収（<code>Pick Up</code>）</strong>：ASAではダメージを受けていなければ、<strong>時間制限なしでいつでも壊さずインベントリへ回収</strong>できます。</li>
+                      <li><strong>支え回収＝上の全建材一括回収（ASA仕様）</strong>：土台や柱など支えになっている建材を回収すると、上に載っている壁・天井も壊れずまとめてインベントリに戻ります（拠点の引っ越しに便利ですが、<strong>中身入りの収納箱が載っている土台を誤って回収しないよう注意</strong>してください）。</li>
                       <li><strong>解体（<code>Demolish</code>）</strong>：建材を壊して素材の一部だけを回収します（誤操作に注意）。</li>
                       <li><strong>設定・ロック</strong>：収納箱やドアの鍵設定・アクセス設定も行えます。</li>
                     </ul>
                   </li>
                 </ol>
-                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
+
+            <details class="tips-acc-item tips-acc-warning" id="tips-bed-fasttravel">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg> ベッドと寝袋の違い ＆ ファストトラベル時の「全荷物ドロップ」警告</span>
+                <span class="tips-acc-meta">ロスト防止</span>
+              </summary>
+              <div class="tips-acc-body">
+                <div class="tips-warning-box" role="note">
+                  <p class="tips-warning-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9L1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg> ベッド間のファストトラベルは「所持アイテムをすべてその場にドロップ」します</p>
+                  <p class="tips-warning-text">装備や荷物を一切持ち運べず、移動元のベッド足元にすべて落ちます。ファストトラベルする際は、<strong>必ず事前に収納箱へ荷物を預けてから</strong>移動してください。</p>
+                </div>
+                <ul class="tips-list" style="margin-top: 10px;">
+                  <li><strong>夜スキップはできません</strong>：他ゲームと異なり、ARKのベッドは「寝て朝にする」機能はなく、<strong>復活地点（リスポーン地点）</strong>として機能します。</li>
+                  <li><strong>皮の寝袋（<code>Hide Sleeping Bag</code>）</strong>：土台不要でどこでも置けますが、<strong>1回使うと消滅</strong>します（遠出の保険用）。</li>
+                  <li><strong>シンプルなベッド（<code>Simple Bed</code>）</strong>：土台やいかだの上に設置する必要がありますが、<strong>何度でも復活可能</strong>（クールダウンあり）です。</li>
+                </ul>
               </div>
             </details>
           </div>
@@ -995,9 +1143,62 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             <h3 class="tips-section-title">⑤ サバイバル・インベントリ・ペット操作一覧</h3>
           </div>
           <div class="tips-acc-list">
-            <details class="tips-acc-item">
+            <details class="tips-acc-item" id="tips-controls-core">
               <summary class="tips-acc-summary">
-                <span class="tips-acc-title">基本操作・インベントリ移動・視点切替一覧</span>
+                <span class="tips-acc-title">まず覚える必須6操作（インベントリ・高速移動・回収・HUD）</span>
+                <span class="tips-acc-meta">必須</span>
+              </summary>
+              <div class="tips-acc-body">
+                <div class="pad-legend" aria-label="コントローラー表記の見方"><span class="pad-legend-item"><img src="icons/icon_pad_ps.png" alt="" class="pad-img-icon pad-img-icon--ps" aria-hidden="true" /> 左側</span><span class="pad-legend-sep">／</span><span class="pad-legend-item"><img src="icons/icon_pad_xb.png" alt="" class="pad-img-icon pad-img-icon--xb" aria-hidden="true" /> 右側</span></div>
+                <div class="tips-table-wrap">
+                  <table class="tips-table">
+                    <thead>
+                      <tr>
+                        <th>操作・用途</th>
+                        <th class="col-pc">キーマウ</th>
+                        <th class="col-pad">コントローラー</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>自分のインベントリ・製作画面を開く</strong></td>
+                        <td class="col-pc">インベントリ <kbd>I</kbd> ／ 製作タブ直開き <kbd>V</kbd></td>
+                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-circle">○</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-b">B</span></span>（<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">R1</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">RB</span></span>・<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L1</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LB</span></span> でタブ切替）</td>
+                      </tr>
+                      <tr>
+                        <td><strong>設備・恐竜・ドロップ荷物袋を開く ／ 単体拾い</strong></td>
+                        <td class="col-pc">対象・荷物袋を開く：<kbd>F</kbd>（開いて全回収） ／ 地面の単体アイテム・石・卵を拾う：<kbd>E</kbd></td>
+                        <td class="col-pad">対象・荷物袋を開く：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span> ／ 単体拾い：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>アイテムを高速移動</strong>（スタック ／ 1個）</td>
+                        <td class="col-pc">スタック：<kbd>T</kbd> ／ 1個：<kbd>Ctrl</kbd> + <kbd>T</kbd>（またはダブルクリック）</td>
+                        <td class="col-pad">スタック：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-cross">×</span> + <span class="ps-btn ps-shoulder">R2</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-a">A</span> + <span class="xb-btn xb-shoulder">RT</span></span>（全移動：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L1</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LB</span></span>） ／ 1個：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-cross">×</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-a">A</span></span> 2回押し</td>
+                      </tr>
+                      <tr>
+                        <td><strong>アイテムを分割する</strong>（半分 ／ 1個）</td>
+                        <td class="col-pc">半分：<kbd>Shift</kbd> + ドラッグ（移動は <kbd>Shift</kbd> + <kbd>T</kbd>） ／ 1個：<kbd>Ctrl</kbd> + ドラッグ</td>
+                        <td class="col-pad">半分：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> ／ 1個：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>アイテムをその場に捨てる</strong>（インベントリ内）</td>
+                        <td class="col-pc"><kbd>O</kbd>（オー：スタック単位 ※1個捨てる時は先に分割）</td>
+                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L2</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LT</span></span></td>
+                      </tr>
+                      <tr>
+                        <td><strong>詳細ステータス表示</strong>（日時・気温・数値詳細）</td>
+                        <td class="col-pc"><kbd>H</kbd>（長押し ／ 設定で <code>Toggle Extended HUD Info</code> をONにすると <kbd>H</kbd> 1回押しで常時ON/OFF切替）</td>
+                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-pad">タッチパッド</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-pad">ビュー</span></span> 長押し</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+
+            <details class="tips-acc-item" id="tips-controls-extra">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">慣れてから便利な小技（カメラ・肩乗せペット・騎乗・UI非表示）</span>
               </summary>
               <div class="tips-acc-body">
                 <div class="pad-legend" aria-label="コントローラー表記の見方"><span class="pad-legend-item"><img src="icons/icon_pad_ps.png" alt="" class="pad-img-icon pad-img-icon--ps" aria-hidden="true" /> 左側</span><span class="pad-legend-sep">／</span><span class="pad-legend-item"><img src="icons/icon_pad_xb.png" alt="" class="pad-img-icon pad-img-icon--xb" aria-hidden="true" /> 右側</span></div>
@@ -1022,54 +1223,14 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                         <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">R3</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">RS</span></span> 長押し</td>
                       </tr>
                       <tr>
-                        <td><strong>落ちているアイテム・卵をまとめて拾う</strong></td>
-                        <td class="col-pc">対象に向けて <kbd>F</kbd>（1個だけ拾うのは <kbd>E</kbd>）</td>
-                        <td class="col-pad">対象に向けて <span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span>（1個は <span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span>）</td>
-                      </tr>
-                      <tr>
-                        <td><strong>詳細ステータス表示</strong>（日時・気温・数値詳細）</td>
-                        <td class="col-pc"><kbd>H</kbd>（長押し ／ 拡張HUD情報の常時表示（<code>Toggle Extended HUD Info</code>）で常時ON可）</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-pad">タッチパッド</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-pad">ビュー</span></span> 長押し</td>
-                      </tr>
-                      <tr>
-                        <td><strong>設備・恐竜のインベントリを開く</strong></td>
-                        <td class="col-pc"><kbd>F</kbd>（対象に向ける ／ 騎乗中も <kbd>F</kbd>）</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span>（肩乗せペットは長押し）</td>
-                      </tr>
-                      <tr>
-                        <td><strong>アイテムをスタックごと移動</strong></td>
-                        <td class="col-pc"><kbd>T</kbd></td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-cross">×</span> を押しながら <span class="ps-btn ps-shoulder">R2</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-a">A</span> を押しながら <span class="xb-btn xb-shoulder">RT</span></span>（全移動：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L1</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LB</span></span>）</td>
-                      </tr>
-                      <tr>
-                        <td><strong>アイテムを1個だけ移動</strong></td>
-                        <td class="col-pc"><kbd>Ctrl</kbd> + <kbd>T</kbd>（またはダブルクリック）</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-cross">×</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-a">A</span></span> <strong>2回押し</strong></td>
-                      </tr>
-                      <tr>
-                        <td><strong>アイテムを分割する</strong>（半分 ／ 1個）</td>
-                        <td class="col-pc">半分：<kbd>Shift</kbd> + ドラッグ（移動は <kbd>Shift</kbd> + <kbd>T</kbd>） ／ 1個：<kbd>Ctrl</kbd> + ドラッグ</td>
-                        <td class="col-pad">半分：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> ／ 1個：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span></td>
-                      </tr>
-                      <tr>
-                        <td><strong>アイテムをその場に捨てる</strong>（インベントリ内）</td>
-                        <td class="col-pc"><kbd>O</kbd>（オー：スタック単位 ※1個捨てる時は先に分割）</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L2</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LT</span></span></td>
-                      </tr>
-                      <tr>
-                        <td><strong>自分のインベントリ・製作画面を開く</strong></td>
-                        <td class="col-pc">インベントリ <kbd>I</kbd> ／ 製作タブ直開き <kbd>V</kbd></td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-circle">○</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-b">B</span></span>（<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">R1</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">RB</span></span>・<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L1</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LB</span></span> でタブ切替）</td>
-                      </tr>
-                      <tr>
-                        <td><strong>自由視点・周囲確認・一人称／三人称切替</strong></td>
-                        <td class="col-pc"><kbd>K</kbd>（自由視点） ／ <kbd>右Alt</kbd>（走りながら周囲確認） ／ <kbd>ホイール上下</kbd>（FPS・TPSズーム）</td>
+                        <td><strong>自由視点・一人称／三人称切替</strong></td>
+                        <td class="col-pc"><kbd>K</kbd>（自由視点・もう一度 <kbd>K</kbd> で解除） ／ <kbd>ホイール上下</kbd>（FPS・TPSズーム）<br /><span class="tips-guide-note">※走りながら周囲確認したい場合はキー設定で自由カメラを <kbd>左Alt</kbd> 等へ割り当てると便利です。</span></td>
                         <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-pad">タッチパッド</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-pad">ビュー</span></span> 長押しメニューから切替</td>
                       </tr>
                       <tr>
                         <td><strong>肩乗せペットを降ろす</strong></td>
                         <td class="col-pc">徒歩：<kbd>F</kbd> <strong>2回押し</strong> ／ 騎乗中：<kbd>R</kbd> <strong>2回押し</strong>（※キー設定で単体キー割当も可）</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> <strong>2回押し</strong></td>
+                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> <strong>2回押し</strong><br /><span class="tips-guide-note">※Lily's Tweaker 起動と重複するため、ペットを連れている時は拠点で降ろしてから開いてください。</span></td>
                       </tr>
                       <tr>
                         <td><strong>UI（HUD）全非表示</strong>（スクショ撮影用）</td>
@@ -1079,7 +1240,40 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     </tbody>
                   </table>
                 </div>
-                <!-- TODO: 画像追加位置 -->
+              </div>
+            </details>
+
+            <details class="tips-acc-item" id="tips-survival-basics">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">序盤サバイバルの基本 ＆ ASA標準の便利仕様・インベントリの罠</span>
+                <span class="tips-acc-meta">初心者必見</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 採取道具の使い分け（ツルハシ vs 斧）</strong></p>
+                    <ul class="tips-list">
+                      <li><strong>ツルハシ（Pick）</strong>：<strong>火打石・わら・生肉・金属鉱石</strong> が多く採れる</li>
+                      <li><strong>斧（Hatchet）</strong>：<strong>石・木材・皮・キチン／ケラチン</strong> が多く採れる</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. インベントリのよくある罠＆便利技</strong></p>
+                    <ul class="tips-list">
+                      <li><strong>「収納箱の中身が消えた！」と思ったとき</strong>：下部の表示フィルタが切り替わったり「製作」タブのまま開いたりしているだけのケースが多発します。「すべて表示／インベントリタブ」に戻すと元通り表示されます。</li>
+                      <li><strong>肩乗せペットの中身確認</strong>：ASAでは地面に降ろさなくても、肩に乗せたままペットのインベントリを確認できます（コントローラーは <span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span> 長押し）。</li>
+                      <li><strong>既知バグ注意</strong>：肩乗せペットを連れた状態で製作検索欄に <kbd>F</kbd> を入力するとインベントリが閉じてしまう現象が報告されています。</li>
+                    </ul>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. ASA特有の仕様（移動速度・野生の赤ちゃん・フォトモード）</strong></p>
+                    <ul class="tips-list">
+                      <li><strong>移動速度はステ振り不可</strong>：前作ASEと異なり、ASAデフォルトではプレイヤー・恐竜ともに移動速度へのステータス振りが無効化されています。</li>
+                      <li><strong>野生の赤ちゃん（Wild Babies）</strong>：親のそばにいる野生の赤ちゃんは、親を倒すかテイムすれば昏睡・餌なしでそのまま引き取り（Claim）できます（※ギガントラプトルなど一部例外あり）。</li>
+                      <li><strong>フォトモード</strong>：ポーズメニューから使えるASA標準機能で、配信サムネや記念撮影に便利です。</li>
+                    </ul>
+                  </li>
+                </ol>
               </div>
             </details>
 
@@ -1541,13 +1735,47 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             </div>
           </details>
 
+          <details class="faq-item" id="faq-server-join">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">非公式レンタルサーバーが検索に出てきません。どうやって接続しますか？</span>
+            </summary>
+            <div class="faq-answer">
+              <p>タイトル画面から<strong>「ゲームに参加 → 非公式（Unofficial）」</strong>を開いただけではレンタルサーバーが表示されないことがあります。</p>
+              <p>サーバー一覧画面の下部・検索オプションで<strong>「プレイヤーサーバーを表示（Show Player Servers）」</strong>と、パスワード制の場合は<strong>「パスワード保護されたサーバーを表示（Show Password Protected Servers）」</strong>の2つにチェックを入れてからサーバー名を検索してください。</p>
+            </div>
+          </details>
+
           <details class="faq-item" id="faq-mod-dl">
             <summary class="faq-question">
               <span class="faq-q-badge">Q</span>
-              <span class="faq-q-text">導入MODは事前に自分でダウンロードしておく必要がありますか？</span>
+              <span class="faq-q-text">導入MODは事前に自分でダウンロードしておく必要がありますか？／自動DLでエラーが出ます</span>
             </summary>
             <div class="faq-answer">
-              <p>サーバー参加時にゲーム側で<strong>自動ダウンロード</strong>されるため、事前導入は不要です。初回参加時のみMOD容量に応じて数分かかる場合があるので、少し余裕をもって接続すると安心です。</p>
+              <p>通常はサーバー参加時にゲーム側で<strong>自動ダウンロード</strong>されるため、事前導入は不要です（初回は数分かかる場合があります）。</p>
+              <p><strong>※「No Session Found」やバージョン不一致・DL失敗が出る場合：</strong>接続前にタイトル画面の<strong>「MOD一覧 → インストール済みMOD」</strong>を開き、更新待ち（<code>Update</code>）のMODを先に更新してください。それでも直らない場合は、該当MOD（および他サーバー由来の不要MOD）を一度削除してから再ダウンロードすると改善します。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-new-survivor">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">再ログインや転送画面で「新しいサバイバーを作成」を押しても大丈夫ですか？</span>
+            </summary>
+            <div class="faq-answer">
+              <p><strong>絶対に押さないでください！</strong> 既存キャラがいるサーバーで誤って<strong>「新しいサバイバーを作成」</strong>を選んでスポーンしてしまうと、<strong>既存のサバイバーが上書き消失</strong>し、拠点や恐竜の所有権を失う致命的な事故につながります。</p>
+              <p>ログイン・復帰時は必ず既存のサバイバー（またはダウンロード済みサバイバー）が選ばれていることを確認してから参加してください。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-tribe-ownership">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">トライブへの加入・脱退で拠点や恐竜を失うことはありますか？</span>
+            </summary>
+            <div class="faq-answer">
+              <p><strong>はい、注意が必要です。</strong> ソロで拠点や恐竜を作ったあとに別人のトライブへ加入したり、設定を確認せずにトライブを脱退したりすると、建築物や恐竜がトライブ所有扱いとなり<strong>自分のものでなくなる（家に入れない・乗れない）</strong>事故が起きやすいです。</p>
+              <p>プレイ開始時に「ソロトライブで遊ぶか・仲間と合流するか」を決め、加入・脱退前には必ずトライブ管理タブの所有権設定を確認してください。</p>
             </div>
           </details>
 
@@ -1667,16 +1895,30 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             </div>
           </details>
 
+          <details class="faq-item" id="faq-crash-fg">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">ゲームが頻繁にクラッシュ（GPU Crash dump / Alt-Tab落ち）します</span>
+            </summary>
+            <div class="faq-answer">
+              <p>特にRTX 40/50系PCでは、ビデオ設定の<strong>フレーム生成（<code>DLSS Frame Generation</code>）ON</strong>がクラッシュ・即落ちの頻出原因として報告されています。まずは<strong>フレーム生成をOFF</strong>、<strong>ウィンドウモードを疑似フルスクリーン</strong>、<strong>Max Frame Rate を 60以下</strong>にして様子を見てください。</p>
+              <p>あわせて UI設定の<strong>「メニュー遷移を無効化（<code>Disable Menu Transitions</code>）」ON</strong> もインベントリ操作時のクラッシュ軽減に有効です。</p>
+              <p class="faq-link-row">
+                <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-acc-video">初心者設定 ①（ビデオ必須3項目を見る）→</button>
+              </p>
+            </div>
+          </details>
+
           <details class="faq-item">
             <summary class="faq-question">
               <span class="faq-q-badge">Q</span>
               <span class="faq-q-text">動作が重い・カクつくときはどうすればいいですか？</span>
             </summary>
             <div class="faq-answer">
-              <p>まずはコンソールコマンドで<strong>雲消し（<code>r.VolumetricCloud 0</code>）</strong>を入れるだけで劇的に軽くなります。あわせて Max Frame Rate を <strong>60以下</strong> に制限し、ビデオ（<code>VIDEO</code>）設定のグローバルイルミネーション・エフェクト品質・草木の品質を下げるとさらに安定します。Lily's Tweaker の Auto Run に登録しておけば、毎回の再入力は不要です。</p>
+              <p>まずはコンソールコマンドで<strong>雲消し（<code>r.VolumetricCloud 0</code>）</strong>と<strong>体積霧消し（<code>r.VolumetricFog 0</code>）</strong>を入れるだけで劇的に軽くなります。ビデオ設定では画質プリセットを下げる前に<strong>アップスケーラー（DLSS：Balanced / FSR）</strong>を有効にし、Max Frame Rate を <strong>60以下</strong> に制限すると安定します。</p>
               <p class="faq-link-row">
                 <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-commands">初心者設定 ②（軽量化コマンドをコピー）→</button>
-                <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-pc">初心者設定 ①（負荷・画面設定）→</button>
+                <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-acc-video-opt">初心者設定 ①（重さ対策・任意調整）→</button>
               </p>
             </div>
           </details>
@@ -1687,10 +1929,10 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <span class="faq-q-text">夜や洞窟が暗すぎるときはどうすればいいですか？</span>
             </summary>
             <div class="faq-answer">
-              <p>コンソールコマンドで<strong>明るさ調整（<code>gamma 2.8</code>）</strong>を入れると見やすくなります。また、設定の暗所補正（<code>Low-Light Enhancement</code>）をONにするか、松明を腰スロットやサドルに装着すると両手が空きます。</p>
+              <p>コンソールコマンドで<strong>明るさ調整（<code>gamma 2.8</code>）</strong>を入れると見やすくなります（※サーバー側でガンマ変更が許可されている環境で有効）。反映されない場合やコマンドを使いたくない場合は、ビデオ設定の<strong>暗所強調（<code>Low-Light Enhancement</code>）ON</strong> や、松明の腰スロット・サドル装着が便利です。</p>
               <p class="faq-link-row">
                 <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-commands">初心者設定 ②（gamma コマンドをコピー）→</button>
-                <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-pc">初心者設定 ①（まぶしさ・暗所設定）→</button>
+                <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-acc-video-opt">初心者設定 ①（暗所・チラつき対策）→</button>
               </p>
             </div>
           </details>
@@ -1701,10 +1943,20 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <span class="faq-q-text">霧で見づらいときはどうすればいいですか？</span>
             </summary>
             <div class="faq-answer">
-              <p>コンソールコマンドで<strong>霧消し（<code>r.fog 0</code>）</strong>を入力すると、陸上の霧だけでなく水中の濁りもすっきりして見やすくなります（再ログインごとに再入力が必要）。Lily's Tweaker の Auto Run に登録しておけば、毎回の再入力は不要です。</p>
+              <p>まずはコンソールコマンドで<strong>体積霧消し（<code>r.VolumetricFog 0</code>）</strong>を試し、濃霧や海中の視界がまだ見づらい場合のみ<strong>距離フォグ消し（<code>r.fog 0</code>）</strong>を追加するのがおすすめです。Lily's Tweaker の Auto Run に登録しておけば、ログインごとの再入力は不要です。</p>
               <p class="faq-link-row">
                 <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-commands">初心者設定 ②（霧消しコマンドをコピー）→</button>
               </p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-inv-missing">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">収納箱や作業台の中身が消えたように見えます！</span>
+            </summary>
+            <div class="faq-answer">
+              <p><strong>ほとんどの場合、消えていません。</strong> 画面下部の<strong>表示フィルタ</strong>が切り替わっていたり、上部の<strong>「製作」タブ</strong>が開いたままになっていたりすると中身が見えなくなります。「すべて表示／インベントリ」タブへ戻して確認してください。</p>
             </div>
           </details>
 
@@ -1734,8 +1986,19 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <span class="faq-q-text">拠点のペットが急に全員ついてきて配置が崩れました！</span>
             </summary>
             <div class="faq-answer">
-              <p><strong>結論：壁を貫通する口笛（ホイッスル）「追従（全員）」等の誤爆です。</strong><br />まずは<strong>全員停止</strong>（<kbd>U</kbd> ／ コントローラー：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-circle">○</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-b">B</span></span> 長押し →「すべて停止」 ※デフォルト操作の一例）で止め、拠点待機ペットは<strong>グループ口笛を無視（<code>Ignore Group Whistles</code>）</strong>をONにしておきましょう。</p>
+              <p><strong>結論：壁を貫通する口笛（ホイッスル）「追従（全員）」等の誤爆です。</strong><br />まずは<strong>全員停止</strong>（<kbd>U</kbd> ／ コントローラー：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-circle">○</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-b">B</span></span> 長押し →「すべて停止」）で止め、拠点待機ペットは<strong>グループ口笛を無視（<code>Ignore Group Whistles</code>）</strong>をONにしておきましょう。</p>
               <p class="faq-link-row"><button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-dino">初心者設定 ⑥（口笛（ホイッスル）・行動設定の詳細を見る）→</button></p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-lost-dino">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">はぐれた恐竜・ペットを見失いました！どう探せばいいですか？</span>
+            </summary>
+            <div class="faq-answer">
+              <p><strong>結論：ASA標準の「トラッキング（追跡）」タブから現在地を画面に表示できます！</strong><br />インベントリ上部の「トラッキング（テイム一覧）」タブを開き、対象の恐竜を選んで追跡ONにすると、マップや画面上に現在地アイコンが表示されます。</p>
+              <p class="faq-link-row"><button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-tracking">初心者設定 ③（トラッキングタブの使い方を見る）→</button></p>
             </div>
           </details>
 
@@ -1767,8 +2030,29 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               <span class="faq-q-text">建築物や設備を置き間違えました。壊すしかありませんか？</span>
             </summary>
             <div class="faq-answer">
-              <p><strong>結論：壊さずにインベントリへ回収できます！</strong><br />ダメージを受けていなければ、<kbd>E</kbd> 長押し（コントローラー：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> 長押し ※デフォルト操作の一例）の<strong>回収（<code>Pick Up</code>）</strong>から時間制限なしで戻せます（※サーバー設定により異なる場合あり）。</p>
-              <p class="faq-link-row"><button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-build">初心者設定 ④（建築の操作一覧を見る）→</button></p>
+              <p><strong>結論：壊さずにインベントリへ回収できます！</strong><br />ASAではダメージを受けていなければ、<kbd>E</kbd> 長押し（コントローラー：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> 長押し）の<strong>回収（<code>Pick Up</code>）</strong>から時間制限なしでいつでも戻せます（支えとなる土台を回収すると上に載った建材もまとめて回収されます）。</p>
+              <p class="faq-link-row"><button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-build">初心者設定 ④（建築・回収の仕様を見る）→</button></p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-fasttravel-drop">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">ベッド間でファストトラベルしたら所持品がすべて消えました！</span>
+            </summary>
+            <div class="faq-answer">
+              <p><strong>ARKの仕様で、ベッド間のファストトラベルでは荷物を持ち運べず、移動元のベッド足元にすべてドロップします。</strong> すぐに移動元へ戻れば回収できますが、今後はファストトラベル前に必ず収納箱へ荷物を預けてから移動してください。</p>
+              <p class="faq-link-row"><button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-bed-fasttravel">初心者設定 ④（ベッド・寝袋とファストトラベルの注意を見る）→</button></p>
+            </div>
+          </details>
+
+          <details class="faq-item" id="faq-cryopod">
+            <summary class="faq-question">
+              <span class="faq-q-badge">Q</span>
+              <span class="faq-q-text">低温ポッド（Cryopod）から恐竜を出せません</span>
+            </summary>
+            <div class="faq-answer">
+              <p>ASAデフォルト仕様では、<strong>稼働中の低温冷蔵庫（Cryofridge）の周囲でないと低温ポッドから恐竜を展開できない制限</strong>があります（※サーバー設定で緩和されている場合もあります）。出先で展開できない場合は、まず稼働中の低温冷蔵庫の近くで試すか、当サーバーの「鯖ルール・設定」をご確認ください。</p>
             </div>
           </details>
         </div>
