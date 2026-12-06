@@ -680,7 +680,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             <details class="tips-acc-item" id="tips-acc-ui">
               <summary class="tips-acc-summary">
                 <span class="tips-acc-title">【一般 → UI】酔い対策・快適操作・配信プライバシーまとめ</span>
-                <span class="tips-acc-meta">配信・必須</span>
+                <span class="tips-acc-meta">配信・必須・画像付き</span>
               </summary>
               <div class="tips-acc-body">
                 <ol class="tips-step-cards">
@@ -692,24 +692,30 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <p class="tips-step-head"><strong>2. 変更内容（まとめて設定）</strong></p>
                     <ul class="tips-list">
                       <li>
+                        <strong>ツールチップ遅延なし</strong>：<strong>オン</strong>
+                      </li>
+                      <li>
                         <strong>近接カメラアニメーション（<code>Melee Camera Animation</code>）</strong>：<strong>オフ（重要）</strong> — 採取時・攻撃時の激しいカメラ揺れを抑え、画面酔いを軽減します
+                      </li>
+                      <li>
+                        <strong>メニュー移行の無効化（<code>Disable Menu Transitions</code>）</strong>：<strong>オン（おすすめ）</strong> — 一括移動・ドロップ時の確認や遷移処理を省き、快適化＆クラッシュ軽減に有効です
                       </li>
                       <li>
                         <strong>拡張HUD情報切替（<code>Toggle Extended HUD Info</code>）</strong>：<strong>オン</strong> — ONにしたうえでプレイ中に <kbd>H</kbd> キーを1回押すと、日時・気温・数値詳細を常時表示／非表示に切り替えられます
                       </li>
                       <li>
-                        <strong>メニュー遷移を無効化（<code>Disable Menu Transitions</code>）</strong>：<strong>オン（おすすめ）</strong> — 一括移動・ドロップ時の確認や遷移処理を省き、快適化＆クラッシュ軽減に有効です
+                        <strong>マルチユーステキストを常に表示</strong>：<strong>オン</strong>（長押しメニューに項目名が出て操作ミス減）
                       </li>
                       <li>
-                        <strong>マルチユーステキストを常に表示</strong>：<strong>オン</strong>（長押しメニューに項目名が出て操作ミス減） ／ <strong>ツールチップ遅延なし</strong>：<strong>オン</strong>
-                      </li>
-                      <li>
-                        <strong>【配信者必須】チャット欄にオンライン名表示（<code>Chat Show Online Name</code>）</strong>：<strong>オフ（重要）</strong> — キャラ名ではなく <strong>プラットフォームID（Steam / Epic / コンソール等）</strong> がチャットに露出するのを防止します
+                        <strong>【配信者必須】チャット欄にオンライン名表示（<code>Chat Show Online Name</code>）</strong>：<strong>オフ（重要）</strong> — 右列の一番下（「ゲーム参加の通知」のすぐ下）にあります。キャラ名ではなく <strong>プラットフォームID（Steam / Epic / コンソール等）</strong> がチャットに露出するのを防止します
                       </li>
                       <li>
                         <strong>【配信者任意】サーバー情報の非表示</strong>：配信画面にサーバー情報を出したくない場合は <strong>オン</strong>
                       </li>
                     </ul>
+                    <img src="icons/guide_ui_settings_1.webp" alt="UIタブでツールチップ遅延なし・近接カメラアニメーション・メニュー移行の無効化・拡張HUD情報切替および右列一番下のチャット欄にオンライン名表示を示すガイド" class="tips-guide-img" loading="lazy" />
+                    <img src="icons/guide_ui_settings_2.webp" alt="UIタブでマルチユーステキストを常に表示とサーバー情報の非表示の位置を示すガイド" class="tips-guide-img" style="margin-top: 8px;" loading="lazy" />
+                    <p class="faq-guide-note">※画像クリックで拡大できます ／ 変更後は画面下の「セーブ」を押してください。</p>
                   </li>
                 </ol>
               </div>
@@ -1893,7 +1899,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             </summary>
             <div class="faq-answer">
               <p>特にRTX 40/50系PCでは、ビデオ設定の<strong>フレーム生成（<code>DLSS Frame Generation</code>）ON</strong>がクラッシュ・即落ちの頻出原因として報告されています。まずは<strong>フレーム生成をOFF</strong>、<strong>ウィンドウモードを疑似フルスクリーン</strong>、<strong>Max Frame Rate を 60以下</strong>にして様子を見てください。</p>
-              <p>あわせて UI設定の<strong>「メニュー遷移を無効化（<code>Disable Menu Transitions</code>）」ON</strong> もインベントリ操作時のクラッシュ軽減に有効です。</p>
+              <p>あわせて UI設定の<strong>「メニュー移行の無効化（<code>Disable Menu Transitions</code>）」ON</strong> もインベントリ操作時のクラッシュ軽減に有効です。</p>
               <p class="faq-link-row">
                 <button type="button" class="faq-inline-link" data-jump-tab="TIPS" data-jump-target="tips-acc-video">初心者設定 ①（ビデオ必須3項目を見る）→</button>
               </p>
