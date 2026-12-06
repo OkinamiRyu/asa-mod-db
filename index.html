@@ -181,7 +181,7 @@
                   </span>
                   <span class="home-step-btn-body">
                     <span class="home-step-btn-title">画面酔い・まぶしさ対策 ＆ カメラ設定</span>
-                    <span class="home-step-btn-desc">モーションブラー・カメラ振動をOFF</span>
+                    <span class="home-step-btn-desc">モーションブラーOFF・カメラ振動幅0〜15に設定</span>
                   </span>
                   <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
@@ -688,42 +688,45 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             <details class="tips-acc-item" id="tips-acc-camera">
               <summary class="tips-acc-summary">
                 <span class="tips-acc-title">画面酔い・まぶしさ対策＆カメラ設定</span>
+                <span class="tips-acc-meta">画像付き</span>
               </summary>
               <div class="tips-acc-body">
                 <ol class="tips-step-cards">
                   <li>
                     <p class="tips-step-head"><strong>1. 開き方（場所）</strong></p>
-                    <p class="tips-step-desc">ポーズメニュー → <strong>「設定」</strong> から、<strong>「ビデオ（<code>VIDEO</code>）」「UI」「カメラ（<code>CAMERA</code>）」</strong> の各タブを順番に開きます。</p>
+                    <p class="tips-step-desc">ポーズメニュー → <strong>「設定」→「一般」</strong> から、<strong>「グラフィックス」「UI」「カメラ」</strong> の各タブを順番に開きます。</p>
                   </li>
                   <li>
                     <p class="tips-step-head"><strong>2. 変更内容（操作・数値）</strong></p>
                     <ul class="tips-list">
                       <li>
-                        <strong>ビデオ（<code>VIDEO</code>）</strong>：モーションブラー（<code>Motion Blur</code>）<strong>OFF</strong> ／ ライトブルーム（<code>Light Bloom</code>）・ライトシャフト（<code>Light Shafts</code>）<strong>OFF</strong>
+                        <strong>グラフィックス／ビデオ</strong>：モーションブラー（<code>Motion Blur</code>）<strong>OFF</strong> ／ ライトブルーム（<code>Light Bloom</code>）・ライトシャフト（<code>Light Shafts</code>）<strong>OFF</strong>
                       </li>
                       <li>
                         <strong>UI</strong>：近接カメラアニメーション（<code>Melee Camera Animation</code>）<strong>OFF（重要）</strong>
                       </li>
                       <li>
-                        <strong>カメラ（<code>CAMERA</code>）</strong>：行動時のカメラ振動を有効化（<code>Camera View Bob</code>）<strong>OFF（重要）</strong>
+                        <strong>カメラ：行動時のカメラ振動を有効化（<code>Camera View Bob</code>）</strong>：<strong>OFF（重要）</strong>
                       </li>
                       <li>
-                        <strong>カメラの振動幅（<code>Camera Shake Scale</code>）</strong>：<strong>0〜20（推奨 15／酔いやすい方は 0）</strong>
+                        <strong>カメラ：カメラの振動幅（<code>Camera Shake Scale</code>）</strong>：<strong>数値入力で 0〜15 を設定</strong>（※OFF切替はなく数値で調整します。酔いやすい方は <strong>0</strong> がおすすめ）
                       </li>
                       <li>
-                        <strong>プレイヤーカメラモード（<code>Player Camera Mode</code>）</strong>：<strong>OFF</strong>（OFFにすると、三人称のTPV側方オフセット等の詳細調整が可能になります）
+                        <strong>カメラ：プレイヤーカメラモード（<code>Player Camera Mode</code>）</strong>：<strong>オフ</strong>（オフにすると、三人称のTPV側方オフセット等の詳細調整が可能になります）
                       </li>
                       <li>
-                        <strong>恐竜カメラモード</strong>：<strong>OFF</strong>
+                        <strong>カメラ：恐竜カメラモード</strong>：<strong>オフ</strong>
                       </li>
                       <li>
-                        <strong>カメラの視野角（<code>FOV</code>）</strong>：<strong>90〜100前後を目安に調整</strong>（狭いほど酔いやすいため広めが推奨。100付近は画面端が歪む場合あり）
+                        <strong>カメラ：カメラの視野角（<code>FOV</code>）</strong>：<strong>90〜100前後を目安に設定</strong>（狭いほど酔いやすいため広めが推奨。100付近は画面端が歪む場合あり）
                       </li>
                     </ul>
+                    <img src="icons/guide_camera_settings.webp" alt="設定のカメラタブでプレイヤーカメラモード・恐竜カメラモードをオフ、視野角を90、カメラの振動幅を0に設定した赤枠ガイド" class="tips-guide-img" loading="lazy" />
+                    <p class="faq-guide-note">※画像クリックで拡大できます ／ 変更後は画面下の「セーブ」を押してください。</p>
                   </li>
                   <li>
                     <p class="tips-step-head"><strong>3. 理由・つまずき防止のポイント</strong></p>
-                    <p class="tips-step-desc">ブルーム・シャフトを切ると金属や水面のまぶしさが大きく軽減されます。近接カメラアニメーションとカメラ振動を切ると採取時・歩行時の手ブレが消え、恐竜カメラモードOFFで騎乗中のカメラ追従遅れも解消します。</p>
+                    <p class="tips-step-desc">ブルーム・シャフトを切ると金属や水面のまぶしさが大きく軽減されます。近接カメラアニメーションOFFとカメラの振動幅 0〜15 の調整で採取時・歩行時の揺れが抑えられ、恐竜カメラモードOFFで騎乗中のカメラ追従遅れも解消します。</p>
                   </li>
                 </ol>
               </div>
