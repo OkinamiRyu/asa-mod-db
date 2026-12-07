@@ -192,8 +192,8 @@
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
                   </span>
                   <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">【詳細・オーディオ】コンソールON・VC誤爆・ロードBGM</span>
-                    <span class="home-step-btn-desc">軽量化コマンド準備＆Discord併用時の二重音声防止</span>
+                    <span class="home-step-btn-title">【詳細・オーディオ】コンソールON・ゲーム内VC・ロードBGM</span>
+                    <span class="home-step-btn-desc">軽量化コマンド準備＆近接VC・音量バランス設定</span>
                   </span>
                   <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
@@ -721,13 +721,13 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             <!-- 【詳細】＆【一般 → オーディオ】タブ -->
             <details class="tips-acc-item" id="tips-acc-streamer">
               <summary class="tips-acc-summary">
-                <span class="tips-acc-title">【詳細・オーディオ】コンソールON・VC誤爆・ロードBGM対策</span>
+                <span class="tips-acc-title">【詳細・オーディオ】コンソールON・ゲーム内VC・ロードBGM設定</span>
                 <span class="tips-acc-meta">配信・必須</span>
               </summary>
               <div class="tips-acc-body">
                 <ol class="tips-step-cards">
                   <li>
-                    <p class="tips-step-head"><strong>1. 【詳細】タブの必須＆配信保護設定</strong></p>
+                    <p class="tips-step-head"><strong>1. 【詳細】タブの必須＆VC・BGM設定</strong></p>
                     <ul class="tips-list">
                       <li>
                         <strong>コンソールアクセス（<code>Console Access</code>）</strong>：<strong>オン（必須）</strong> — 次の②で紹介する軽量化コマンド入力欄を表示するために必要です
@@ -736,7 +736,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                         <strong>閉じた際に探検家の記録音声を停止</strong>：<strong>オン</strong>
                       </li>
                       <li>
-                        <strong>【Discord併用必須】ボイスチャットチャンネル（<code>Voice Chat Channel</code>）</strong>：<strong><code>No One</code></strong>（またはオーディオ <code>Voice Volume</code> を <strong><code>0</code></strong>） — 初期値 <kbd>B</kbd> キーのVC誤爆による二重音声（エコー）や外部音声混入を防止（※ゲーム内近接VC企画時は <strong>会話の切り替え（<code>Toggle To Talk</code>）オン</strong> が便利）
+                        <strong>【ゲーム内VC用】会話の切り替え（<code>Toggle To Talk</code>）</strong>：<strong>オン（おすすめ）</strong> — 当サーバーではゲーム内ボイスチャットを使用予定です。オンにしておくと、通話キー（初期値 <kbd>B</kbd>）を長押しせず1回押しでマイクのオン／オフを切り替えられます（※Discord併用時など一時的にゲーム内VCを切りたい場合は、ボイスチャットチャンネルを <code>No One</code> またはオーディオの <code>Voice Volume</code> を <code>0</code> にしてください）
                       </li>
                       <li>
                         <strong>【配信者おすすめ】ロード画面の音楽を無効化（<code>Disable Loading Screen Music</code>）</strong>：<strong>オン</strong>（好みで <code>メニュー音楽の無効化</code> もオン） — ロード時の大音量BGMをカットします
