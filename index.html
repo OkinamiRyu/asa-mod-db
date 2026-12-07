@@ -192,8 +192,8 @@
                     <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
                   </span>
                   <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">【詳細・オーディオ】コンソールON・ゲーム内VC・ロードBGM</span>
-                    <span class="home-step-btn-desc">軽量化コマンド準備＆近接VC・音量バランス設定</span>
+                    <span class="home-step-btn-title">【詳細・オーディオ】ゲーム内VC・探検家の記録・ロードBGM</span>
+                    <span class="home-step-btn-desc">近接VC・記録音声停止・音量バランス設定</span>
                   </span>
                   <span class="home-step-chevron" aria-hidden="true">›</span>
                 </button>
@@ -721,17 +721,14 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
             <!-- 【詳細】＆【一般 → オーディオ】タブ -->
             <details class="tips-acc-item" id="tips-acc-streamer">
               <summary class="tips-acc-summary">
-                <span class="tips-acc-title">【詳細・オーディオ】コンソールON・ゲーム内VC・ロードBGM設定</span>
-                <span class="tips-acc-meta">配信・必須</span>
+                <span class="tips-acc-title">【詳細・オーディオ】ゲーム内VC・探検家の記録・ロードBGM設定</span>
+                <span class="tips-acc-meta">配信・推奨</span>
               </summary>
               <div class="tips-acc-body">
                 <ol class="tips-step-cards">
                   <li>
-                    <p class="tips-step-head"><strong>1. 【詳細】タブの必須＆VC・BGM設定</strong></p>
+                    <p class="tips-step-head"><strong>1. 【詳細】タブのおすすめ設定</strong></p>
                     <ul class="tips-list">
-                      <li>
-                        <strong>コンソールアクセス（<code>Console Access</code>）</strong>：<strong>オン（必須）</strong> — 次の②で紹介する軽量化コマンド入力欄を表示するために必要です
-                      </li>
                       <li>
                         <strong>閉じた際に探検家の記録音声を停止</strong>：<strong>オン</strong>
                       </li>
@@ -740,6 +737,9 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                       </li>
                       <li>
                         <strong>【配信者おすすめ】ロード画面の音楽を無効化（<code>Disable Loading Screen Music</code>）</strong>：<strong>オン</strong>（好みで <code>メニュー音楽の無効化</code> もオン） — ロード時の大音量BGMをカットします
+                      </li>
+                      <li>
+                        <strong>（任意）コンソールアクセス（<code>Console Access</code>）</strong>：<strong>基本オフのままでOK</strong> — 軽量化は②章の <code>Lily's Tweaker</code> だけで完結します（その場限りで <code>stat fps</code> 等を手入力したい場合のみオン）
                       </li>
                     </ul>
                   </li>
@@ -793,42 +793,20 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
           </div>
         </article>
 
-        <!-- セクション②：軽量化・視界改善コンソールコマンド -->
+        <!-- セクション②：軽量化・視界改善コマンド（基本は Lily's Tweaker だけでOK） -->
         <article id="tips-commands" class="tips-section-card">
           <div class="tips-section-head">
-            <h3 class="tips-section-title">② 軽量化・視界改善コンソールコマンド</h3>
+            <h3 class="tips-section-title">② 軽量化・視界改善コマンド（基本は Lily's Tweaker だけでOK）</h3>
           </div>
 
           <div class="tips-acc-list">
-            <details class="tips-acc-item">
-              <summary class="tips-acc-summary">
-                <span class="tips-acc-title">コンソールコマンドの使い方・安全な戻し方・負荷確認</span>
-              </summary>
-              <div class="tips-acc-body">
-                <ol class="tips-step-cards">
-                  <li>
-                    <p class="tips-step-head"><strong>1. 事前準備（初回のみ）</strong></p>
-                    <p class="tips-step-desc"><strong>「設定 → 詳細 → コンソールアクセス（<code>Console Access</code>）」をオン</strong> にして保存します。</p>
-                  </li>
-                  <li>
-                    <p class="tips-step-head"><strong>2. コマンドの入力手順</strong></p>
-                    <p class="tips-step-desc">プレイ中にポーズ画面を開き、左下に出る <strong>「コンソールコマンド」</strong> ボタンをクリックして、下のコマンドを貼り付けて実行します。</p>
-                  </li>
-                  <li>
-                    <p class="tips-step-head"><strong>3. 安全な戻し方と負荷測定（<code>stat fps</code> / <code>stat unit</code>）</strong></p>
-                    <p class="tips-step-desc">ゲーム再起動でリセットされますが入力履歴からすぐ呼び出せます。コマンド名だけを値なしで入力すると現在値を確認できるため、変更前に控えておくと確実に元へ戻せます。また <code>stat fps</code>（FPS表示）や <code>stat unit</code>（GPU負荷かゲーム処理負荷かの切り分け／再入力で非表示）で描画コマンドの効果を確認できます。</p>
-                  </li>
-                </ol>
-              </div>
-            </details>
-
             <details class="tips-acc-item" id="tips-lilys-auto">
               <summary class="tips-acc-summary">
-                <span class="tips-acc-title">毎回自動で適用する（Lily's Tweaker）</span>
-                <span class="tips-acc-meta">ログイン時に実行</span>
+                <span class="tips-acc-title">基本はこれだけでOK！Lily's Tweaker で自動適用</span>
+                <span class="tips-acc-meta">おすすめ・コンソール不要</span>
               </summary>
               <div class="tips-acc-body">
-                <p class="tips-item-text">当サーバーでは <button type="button" class="tips-search-link" data-search-jump="Lily's Tweaker">Lily's Tweaker</button> を使って、登録した描画コマンドをサーバー参加時に自動実行できます。追加アイテムやエングラムはありません。</p>
+                <p class="tips-item-text">当サーバーでは <button type="button" class="tips-search-link" data-search-jump="Lily's Tweaker">Lily's Tweaker</button> を使って、登録した軽量化・視界コマンドをサーバー参加時に自動実行できます。<strong>「コンソールアクセス」をオンにする必要はなく、基本はここへ1回登録するだけで完結します</strong>（追加アイテムやエングラムはありません）。</p>
                 <ol class="tips-step-cards">
                   <li>
                     <p class="tips-step-head"><strong>1. 画面を開く</strong></p>
@@ -839,7 +817,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                   </li>
                   <li>
                     <p class="tips-step-head"><strong>2. カンマ区切りで貼り付けて保存</strong></p>
-                    <p class="tips-step-desc"><strong>Class of Command</strong> を <strong>Auto Run</strong> にし、<strong>Terminal Format</strong> に下の定番セットを貼り付けて <strong>Save</strong> します。区切りは <code>|</code> ではなく半角カンマ <code>,</code> です。まずは雲＋体積霧の2つから試し、濃霧や海が見づらい場合のみ <code>,r.fog 0</code> を足すのがおすすめです。元に戻すときは欄を空にして保存し、ゲームを再起動してください。</p>
+                    <p class="tips-step-desc"><strong>Class of Command</strong> を <strong>Auto Run</strong> にし、<strong>Terminal Format</strong> に下の定番セットを貼り付けて <strong>Save</strong> します。区切りは <code>|</code> ではなく半角カンマ <code>,</code> です。まずは雲＋体積霧の2つから試し、濃霧や海が見づらい場合のみ <code>,r.fog 0</code> を足すのがおすすめです（手動切替用の <strong>Manual 1〜4</strong> 枠も利用可能）。元に戻すときは欄を空にして保存し、ゲームを再起動してください。</p>
                     <p class="tips-copy-row">
                       <code class="tips-cmd-code">r.VolumetricCloud 0,r.VolumetricFog 0</code>
                       <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.VolumetricCloud 0,r.VolumetricFog 0">コピー（推奨2種）</button>
@@ -848,6 +826,29 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                       <code class="tips-cmd-code">r.VolumetricCloud 0,r.VolumetricFog 0,r.fog 0</code>
                       <button type="button" class="copy-btn tips-acc-copy" data-tips-copy="r.VolumetricCloud 0,r.VolumetricFog 0,r.fog 0">コピー（霧完全消去）</button>
                     </p>
+                  </li>
+                </ol>
+              </div>
+            </details>
+
+            <details class="tips-acc-item">
+              <summary class="tips-acc-summary">
+                <span class="tips-acc-title">（任意）その場限りでコンソール手入力したい場合・負荷確認</span>
+                <span class="tips-acc-meta">任意</span>
+              </summary>
+              <div class="tips-acc-body">
+                <ol class="tips-step-cards">
+                  <li>
+                    <p class="tips-step-head"><strong>1. 事前準備（手入力を使う場合のみ）</strong></p>
+                    <p class="tips-step-desc"><strong>「設定 → 詳細 → コンソールアクセス（<code>Console Access</code>）」をオン</strong> にして保存します（※Lily's Tweaker のみ使う場合は不要です）。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>2. コマンドの入力手順</strong></p>
+                    <p class="tips-step-desc">プレイ中にポーズ画面を開き、左下に出る <strong>「コンソールコマンド」</strong> ボタンをクリックして、下のコマンドを貼り付けて実行します。</p>
+                  </li>
+                  <li>
+                    <p class="tips-step-head"><strong>3. 安全な戻し方と負荷測定（<code>stat fps</code> / <code>stat unit</code>）</strong></p>
+                    <p class="tips-step-desc">ゲーム再起動でリセットされますが入力履歴からすぐ呼び出せます。コマンド名だけを値なしで入力すると現在値を確認できるため、変更前に控えておくと確実に元へ戻せます。また <code>stat fps</code>（FPS表示）や <code>stat unit</code>（GPU負荷かゲーム処理負荷かの切り分け／再入力で非表示）で描画コマンドの効果を確認できます。</p>
                   </li>
                 </ol>
               </div>
