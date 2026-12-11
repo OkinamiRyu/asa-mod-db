@@ -176,6 +176,7 @@
     modalCloseBtn: document.getElementById('modalCloseBtn'),
     modalBody: document.getElementById('modalBody'),
     subModalDialog: document.getElementById('subModalDialog'),
+    subBackBtn: document.getElementById('subBackBtn'),
     subBannerLabel: document.getElementById('subBannerLabel'),
     subCloseBtn: document.getElementById('subCloseBtn'),
     subIconWrap: document.getElementById('subIconWrap'),
@@ -2713,7 +2714,9 @@
     state.sub2Stack = [];
     recordRecentItem(item);
     renderSubPanels();
-    if (window.innerWidth <= 1120) {
+    if (window.innerWidth <= 720 && !isRestoringHistory) {
+      history.pushState({ page: state.activeTab || 'ALL', modalSub: 1 }, '', window.location.href);
+    } else if (window.innerWidth <= 1120) {
       els.subModalDialog.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
@@ -2729,7 +2732,9 @@
     }
     recordRecentItem(item);
     renderSubPanels();
-    if (window.innerWidth <= 1120) {
+    if (window.innerWidth <= 720 && !isRestoringHistory) {
+      history.pushState({ page: state.activeTab || 'ALL', modalSub: 2 }, '', window.location.href);
+    } else if (window.innerWidth <= 1120) {
       els.subModalDialog2.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
@@ -3848,15 +3853,27 @@
       if (item) openSub2(item, true);
     });
 
+    if (els.subBackBtn) {
+      els.subBackBtn.addEventListener('click', closeSub1);
+    }
+
     els.sub2BackBtn.addEventListener('click', () => {
       if (state.sub2Stack.length > 1) {
         state.sub2Stack.pop();
         renderSubPanels();
+      } else {
+        closeSub2();
       }
     });
 
-    els.subCloseBtn.addEventListener('click', closeSub1);
-    els.sub2CloseBtn.addEventListener('click', closeSub2);
+    els.subCloseBtn.addEventListener('click', () => {
+      if (window.innerWidth <= 720) closeDetailModal();
+      else closeSub1();
+    });
+    els.sub2CloseBtn.addEventListener('click', () => {
+      if (window.innerWidth <= 720) closeDetailModal();
+      else closeSub2();
+    });
     els.modalCloseBtn.addEventListener('click', closeDetailModal);
     els.detailModal.addEventListener('click', (e) => {
       if (e.target === els.detailModal || e.target === els.modalStage) {
@@ -4030,6 +4047,21 @@
       if (!state.data) return;
       isRestoringHistory = true;
       try {
+        if (window.innerWidth <= 720 && !els.detailModal.classList.contains('hidden')) {
+          if (state.sub2Stack.length > 1) {
+            state.sub2Stack.pop();
+            renderSubPanels();
+            return;
+          }
+          if (state.sub2Stack.length === 1) {
+            closeSub2();
+            return;
+          }
+          if (state.sub1Item) {
+            closeSub1();
+            return;
+          }
+        }
         if (!els.detailModal.classList.contains('hidden')) {
           closeDetailModal();
         }

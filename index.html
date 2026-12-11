@@ -2,7 +2,7 @@
 <html lang="ja" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <title>ASA_MOD_データベース</title>
   <meta name="description" content="ARK: Survival Ascended (ASA) 導入MOD・アイテム日本語検索データベース" />
@@ -20,7 +20,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261211-2" />
+  <link rel="stylesheet" href="styles.css?v=20261211-3" />
 </head>
 <body>
   <header class="site-header">
@@ -70,6 +70,7 @@
                 class="search-input"
                 placeholder="MOD名、生物、アイテム、素材などを検索..."
                 autocomplete="off"
+                enterkeyhint="search"
               />
               <span class="home-search-kbd" aria-hidden="true">/</span>
             </div>
@@ -412,6 +413,7 @@
               class="search-input"
               placeholder="日本語名・英語名・説明・作る場所・必要素材などで検索（スペース区切りでAND検索）"
               autocomplete="off"
+              enterkeyhint="search"
             />
             <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="検索をクリア">×</button>
           </div>
@@ -456,6 +458,7 @@
               class="search-input"
               placeholder="MOD名・説明・CurseForge IDで検索..."
               autocomplete="off"
+              enterkeyhint="search"
             />
           </div>
         </div>
@@ -1691,6 +1694,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
               class="search-input"
               placeholder="Q&Aをキーワードで絞り込み（例：音、放浪、交配、口笛、ホイッスル、回収、おすすめ）"
               autocomplete="off"
+              enterkeyhint="search"
             />
           </div>
         </div>
@@ -2074,6 +2078,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
       <div id="subModalDialog" class="modal-dialog modal-sub hidden" aria-label="関連アイテム詳細1">
         <div class="sub-banner">
           <div class="sub-banner-left">
+            <button type="button" id="subBackBtn" class="sub-nav-btn mobile-only-back">← 戻る</button>
             <span id="subBannerLabel" class="sub-banner-label">サブ画面①</span>
           </div>
           <button type="button" id="subCloseBtn" class="sub-close-btn" aria-label="サブ画面1を閉じる">閉じる ×</button>
@@ -2150,6 +2155,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261211-1"></script>
+  <script src="app.js?v=20261211-3"></script>
 </body>
 </html>
