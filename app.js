@@ -126,7 +126,12 @@
     homeSidebarMods: document.getElementById('homeSidebarMods'),
     homeSidebarModCount: document.getElementById('homeSidebarModCount'),
     homeFeaturedSection: document.getElementById('homeFeaturedSection'),
-    homeFeaturedGrid: document.getElementById('homeFeaturedGrid'),
+    homeFeaturedViewport: document.getElementById('homeFeaturedViewport'),
+    homeFeaturedTrack: document.getElementById('homeFeaturedTrack'),
+    homeFeaturedNav: document.getElementById('homeFeaturedNav'),
+    featuredPrevBtn: document.getElementById('featuredPrevBtn'),
+    featuredNextBtn: document.getElementById('featuredNextBtn'),
+    homeFeaturedDots: document.getElementById('homeFeaturedDots'),
     shuffleFeaturedBtn: document.getElementById('shuffleFeaturedBtn'),
     homeStatsSummary: document.getElementById('homeStatsSummary'),
     homeRulesJumpBtn: document.getElementById('homeRulesJumpBtn'),
@@ -2650,6 +2655,7 @@
       els.imageLightboxEn.classList.toggle('hidden', !showEn);
     }
     els.imageLightbox.classList.remove('hidden');
+    syncFeaturedAutoplay();
   }
 
   function openGuideImageLightbox(imgEl) {
@@ -2676,6 +2682,7 @@
       els.imageLightboxEn.classList.add('hidden');
     }
     els.imageLightbox.classList.remove('hidden');
+    syncFeaturedAutoplay();
   }
 
   function closeImageLightbox() {
@@ -2686,6 +2693,7 @@
     if (els.imageLightboxImg) {
       els.imageLightboxImg.src = '';
     }
+    syncFeaturedAutoplay();
   }
 
   function openDetailModal(item) {
@@ -2706,6 +2714,7 @@
 
     els.detailModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    syncFeaturedAutoplay();
   }
 
   function openSub1(item) {
@@ -2823,6 +2832,7 @@
         window.location.pathname + window.location.search
       );
     }
+    syncFeaturedAutoplay();
   }
 
   function buildShareUrl(item) {
@@ -3185,8 +3195,8 @@
         .join('');
     }
 
-    // 3. Curated 6 Showcase Cards (initial load)
-    renderRandomFeatured(true);
+    // 3. Random 18 Showcase Cards (6 items x 3 slides)
+    renderRandomFeatured();
 
     // 4. Right Sidebar: Pinned, Recent, and Installed MODs grid
     renderHomeUserBar();
@@ -3202,8 +3212,337 @@
     return arr;
   }
 
-  function renderRandomFeatured(useCuratedDefault = false) {
-    if (!state.data || !els.homeFeaturedSection || !els.homeFeaturedGrid) return;
+  const FEATURED_SLIDE_COUNT = 3;
+  const FEATURED_PER_SLIDE = 6;
+  const FEATURED_AUTOPLAY_MS = 5000;
+  const FEATURED_TRANSITION = 'transform 420ms cubic-bezier(0.23, 1, 0.32, 1)';
+
+  const featuredCarousel = {
+    slideCount: FEATURED_SLIDE_COUNT,
+    index: 0, // 0..slideCount-1, or slideCount when sliding into trailing clone of slide 1
+    timerId: null,
+    fallbackResetTimerId: null,
+    isHovered: false,
+    isTouching: false,
+    isFocused: false,
+    suppressClickUntil: 0,
+  };
+
+  function isFeaturedReducedMotion() {
+    try {
+      return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    } catch {
+      return false;
+    }
+  }
+
+  function isFeaturedOverlayOpen() {
+    const modalOpen = Boolean(els.detailModal && !els.detailModal.classList.contains('hidden'));
+    const lightboxOpen = Boolean(els.imageLightbox && !els.imageLightbox.classList.contains('hidden'));
+    return modalOpen || lightboxOpen;
+  }
+
+  function canAutoAdvanceFeatured() {
+    if (featuredCarousel.slideCount <= 1) return false;
+    if (!els.homeFeaturedSection || els.homeFeaturedSection.classList.contains('hidden')) return false;
+    if (!els.homeFeaturedTrack) return false;
+    if (state.activeTab !== 'HOME') return false;
+    if (isFeaturedOverlayOpen()) return false;
+    if (document.hidden) return false;
+    if (isFeaturedReducedMotion()) return false;
+    if (featuredCarousel.isHovered || featuredCarousel.isTouching || featuredCarousel.isFocused) return false;
+    return true;
+  }
+
+  function stopFeaturedAutoplay() {
+    if (featuredCarousel.timerId !== null) {
+      clearInterval(featuredCarousel.timerId);
+      featuredCarousel.timerId = null;
+    }
+  }
+
+  function clearFeaturedFallbackReset() {
+    if (featuredCarousel.fallbackResetTimerId !== null) {
+      clearTimeout(featuredCarousel.fallbackResetTimerId);
+      featuredCarousel.fallbackResetTimerId = null;
+    }
+  }
+
+  function updateFeaturedDots(trackIndex) {
+    const count = Math.max(1, featuredCarousel.slideCount);
+    const activeDot = ((trackIndex % count) + count) % count;
+    if (els.homeFeaturedTrack) {
+      els.homeFeaturedTrack.dataset.trackIndex = String(trackIndex);
+      els.homeFeaturedTrack.dataset.activeSlide = String(activeDot);
+    }
+    if (!els.homeFeaturedDots) return;
+    for (const dot of els.homeFeaturedDots.querySelectorAll('[data-featured-dot]')) {
+      const idx = Number(dot.dataset.featuredDot);
+      const active = idx === activeDot;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', active ? 'true' : 'false');
+    }
+  }
+
+  function applyFeaturedTrackPosition(trackIndex, animate) {
+    if (!els.homeFeaturedTrack) return;
+    const useAnim = Boolean(animate) && !isFeaturedReducedMotion();
+    els.homeFeaturedTrack.style.transition = useAnim ? FEATURED_TRANSITION : 'none';
+    els.homeFeaturedTrack.style.transform =
+      trackIndex === 0 ? 'translateX(0%)' : `translateX(-${trackIndex * 100}%)`;
+    if (!useAnim) {
+      void els.homeFeaturedTrack.offsetWidth;
+    }
+  }
+
+  function resetCloneToFirstIfNeeded() {
+    clearFeaturedFallbackReset();
+    if (featuredCarousel.index === featuredCarousel.slideCount) {
+      featuredCarousel.index = 0;
+      applyFeaturedTrackPosition(0, false);
+      updateFeaturedDots(0);
+    }
+  }
+
+  function syncFeaturedAutoplay() {
+    if (!canAutoAdvanceFeatured()) {
+      stopFeaturedAutoplay();
+      return;
+    }
+    if (featuredCarousel.timerId === null) {
+      featuredCarousel.timerId = setInterval(() => {
+        if (!canAutoAdvanceFeatured()) {
+          stopFeaturedAutoplay();
+          return;
+        }
+        stepFeaturedSlide(1, { resetTimer: false });
+      }, FEATURED_AUTOPLAY_MS);
+    }
+  }
+
+  function restartFeaturedAutoplay() {
+    stopFeaturedAutoplay();
+    syncFeaturedAutoplay();
+  }
+
+  function goToFeaturedSlide(targetIndex, opts = {}) {
+    const { animate = true, resetTimer = true } = opts;
+    const count = featuredCarousel.slideCount;
+    if (count <= 1 || !els.homeFeaturedTrack) return;
+
+    if (featuredCarousel.index === count) {
+      resetCloneToFirstIfNeeded();
+    }
+
+    clearFeaturedFallbackReset();
+
+    if (isFeaturedReducedMotion()) {
+      const normalized = ((targetIndex % count) + count) % count;
+      featuredCarousel.index = normalized;
+      applyFeaturedTrackPosition(normalized, false);
+      updateFeaturedDots(normalized);
+      if (resetTimer) restartFeaturedAutoplay();
+      return;
+    }
+
+    if (targetIndex < 0) {
+      // Seamless backward wrap from slide 1 -> trailing clone -> slide 3
+      applyFeaturedTrackPosition(count, false);
+      const wrapTarget = count - 1;
+      featuredCarousel.index = wrapTarget;
+      applyFeaturedTrackPosition(wrapTarget, animate);
+      updateFeaturedDots(wrapTarget);
+    } else if (targetIndex >= count) {
+      // Seamless forward wrap from slide 3 -> trailing clone of slide 1 -> instant reset to 0
+      featuredCarousel.index = count;
+      applyFeaturedTrackPosition(count, animate);
+      updateFeaturedDots(count);
+      if (animate) {
+        featuredCarousel.fallbackResetTimerId = setTimeout(() => {
+          resetCloneToFirstIfNeeded();
+        }, 520);
+      } else {
+        resetCloneToFirstIfNeeded();
+      }
+    } else {
+      featuredCarousel.index = targetIndex;
+      applyFeaturedTrackPosition(targetIndex, animate);
+      updateFeaturedDots(targetIndex);
+    }
+
+    if (resetTimer) {
+      restartFeaturedAutoplay();
+    }
+  }
+
+  function stepFeaturedSlide(delta, opts = {}) {
+    const count = featuredCarousel.slideCount;
+    if (count <= 1) return;
+    if (featuredCarousel.index === count) {
+      resetCloneToFirstIfNeeded();
+    }
+    const nextIdx = featuredCarousel.index + delta;
+    goToFeaturedSlide(nextIdx, opts);
+  }
+
+  function bindFeaturedCarouselEvents() {
+    if (els.homeFeaturedTrack) {
+      els.homeFeaturedTrack.addEventListener('transitionend', (e) => {
+        if (e.target !== els.homeFeaturedTrack || e.propertyName !== 'transform') return;
+        resetCloneToFirstIfNeeded();
+      });
+    }
+
+    if (els.featuredPrevBtn) {
+      els.featuredPrevBtn.addEventListener('click', () => {
+        stepFeaturedSlide(-1, { animate: true, resetTimer: true });
+      });
+    }
+
+    if (els.featuredNextBtn) {
+      els.featuredNextBtn.addEventListener('click', () => {
+        stepFeaturedSlide(1, { animate: true, resetTimer: true });
+      });
+    }
+
+    if (els.homeFeaturedDots) {
+      els.homeFeaturedDots.addEventListener('click', (e) => {
+        const dot = e.target.closest('[data-featured-dot]');
+        if (!dot) return;
+        const targetIdx = Number(dot.dataset.featuredDot);
+        if (Number.isFinite(targetIdx)) {
+          goToFeaturedSlide(targetIdx, { animate: true, resetTimer: true });
+        }
+      });
+    }
+
+    if (els.homeFeaturedSection) {
+      els.homeFeaturedSection.addEventListener('mouseenter', () => {
+        featuredCarousel.isHovered = true;
+        stopFeaturedAutoplay();
+      });
+      els.homeFeaturedSection.addEventListener('mouseleave', () => {
+        featuredCarousel.isHovered = false;
+        syncFeaturedAutoplay();
+      });
+      els.homeFeaturedSection.addEventListener(
+        'touchstart',
+        () => {
+          featuredCarousel.isTouching = true;
+          stopFeaturedAutoplay();
+        },
+        { passive: true }
+      );
+      const endSectionTouch = () => {
+        featuredCarousel.isTouching = false;
+        syncFeaturedAutoplay();
+      };
+      els.homeFeaturedSection.addEventListener('touchend', endSectionTouch, { passive: true });
+      els.homeFeaturedSection.addEventListener('touchcancel', endSectionTouch, { passive: true });
+      els.homeFeaturedSection.addEventListener('focusin', (e) => {
+        let isKeyboardFocus = true;
+        try {
+          if (e.target && typeof e.target.matches === 'function') {
+            isKeyboardFocus = e.target.matches(':focus-visible');
+          }
+        } catch {
+          isKeyboardFocus = true;
+        }
+        if (isKeyboardFocus) {
+          featuredCarousel.isFocused = true;
+          stopFeaturedAutoplay();
+        }
+      });
+      els.homeFeaturedSection.addEventListener('focusout', (e) => {
+        if (!els.homeFeaturedSection.contains(e.relatedTarget)) {
+          featuredCarousel.isFocused = false;
+          syncFeaturedAutoplay();
+        }
+      });
+    }
+
+    if (els.homeFeaturedViewport) {
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let swipeLocked = null;
+      let swipeDx = 0;
+
+      els.homeFeaturedViewport.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          const t = e.touches[0];
+          swipeStartX = t.clientX;
+          swipeStartY = t.clientY;
+          swipeLocked = null;
+          swipeDx = 0;
+        },
+        { passive: true }
+      );
+
+      els.homeFeaturedViewport.addEventListener(
+        'touchmove',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          const t = e.touches[0];
+          const dx = t.clientX - swipeStartX;
+          const dy = t.clientY - swipeStartY;
+          if (!swipeLocked && (Math.abs(dx) > 10 || Math.abs(dy) > 10)) {
+            swipeLocked = Math.abs(dx) > Math.abs(dy) * 1.15 ? 'x' : 'y';
+          }
+          if (swipeLocked === 'x') {
+            swipeDx = dx;
+            if (e.cancelable) e.preventDefault();
+          }
+        },
+        { passive: false }
+      );
+
+      const finishSwipe = () => {
+        if (swipeLocked === 'x' && Math.abs(swipeDx) >= 40) {
+          featuredCarousel.suppressClickUntil = Date.now() + 350;
+          stepFeaturedSlide(swipeDx < 0 ? 1 : -1, { animate: true, resetTimer: true });
+        }
+        swipeLocked = null;
+        swipeDx = 0;
+      };
+
+      els.homeFeaturedViewport.addEventListener('touchend', finishSwipe, { passive: true });
+      els.homeFeaturedViewport.addEventListener('touchcancel', () => {
+        swipeLocked = null;
+        swipeDx = 0;
+      }, { passive: true });
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopFeaturedAutoplay();
+        resetCloneToFirstIfNeeded();
+      } else {
+        syncFeaturedAutoplay();
+      }
+    });
+
+    if (window.matchMedia) {
+      try {
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const onMotionChange = () => {
+          resetCloneToFirstIfNeeded();
+          syncFeaturedAutoplay();
+        };
+        if (typeof mq.addEventListener === 'function') {
+          mq.addEventListener('change', onMotionChange);
+        } else if (typeof mq.addListener === 'function') {
+          mq.addListener(onMotionChange);
+        }
+      } catch {
+        // Ignore older media query listeners
+      }
+    }
+  }
+
+  function renderRandomFeatured() {
+    if (!state.data || !els.homeFeaturedSection || !els.homeFeaturedTrack) return;
     const allItems = [...state.allItemsByGlobalIndex.values()];
     const getSafeIcon = (item) => sanitizeImageUrl(resolveIconUrl(item) || '');
 
@@ -3215,71 +3554,72 @@
     );
     if (eligible.length === 0) return;
 
-    const chosen = [];
+    const prevIds = state.lastFeaturedIds || new Set();
     const usedIdx = new Set();
-    const usedMods = new Set();
+    const slides = [];
 
-    if (useCuratedDefault) {
-      const curatedMatchers = [
-        (it) => /^wyvern_pet_tek_character_bp$/i.test(it.assetName || '') || (it.jaName || '').includes('ペット・TEKワイバーン'),
-        (it) => /superspyglassplus/i.test(it.assetName || '') || /super spyglass plus/i.test(it.enName || ''),
-        (it) => /arknav/i.test(it._modName || '') || /arknav/i.test(it.assetName || ''),
-        (it) => /personal_grave/i.test(it.assetName || '') || (it.jaName || '').includes('個人用の墓石'),
-        (it) => /^redpanda_character_bp$/i.test(it.assetName || '') || (it.jaName || '').startsWith('レッサーパンダ'),
-        (it) => /muchstuffpack/i.test(it._modName || '') || /muchstuffpack/i.test(it._modId || '') || /wall'n'floor/i.test(it._modName || ''),
-      ];
-      for (const pred of curatedMatchers) {
-        const hit = eligible.find((it) => !usedIdx.has(it._globalIndex) && pred(it));
-        if (hit) {
-          chosen.push(hit);
-          usedIdx.add(hit._globalIndex);
-          usedMods.add(hit._modId);
-        }
-      }
-    }
+    for (let s = 0; s < FEATURED_SLIDE_COUNT; s++) {
+      const slideChosen = [];
+      const slideMods = new Set();
 
-    if (chosen.length < 6) {
-      const prevIds = state.lastFeaturedIds || new Set();
       const pickFromBucket = (typeKey, quota) => {
         const bucket = shuffleArray(
           eligible.filter((it) => (it._itemType || it._sheetType) === typeKey)
         );
         const passes = [
-          (it) => !usedIdx.has(it._globalIndex) && !usedMods.has(it._modId) && !prevIds.has(it._globalIndex),
-          (it) => !usedIdx.has(it._globalIndex) && !usedMods.has(it._modId),
+          (it) => !usedIdx.has(it._globalIndex) && !slideMods.has(it._modId) && !prevIds.has(it._globalIndex),
+          (it) => !usedIdx.has(it._globalIndex) && !slideMods.has(it._modId),
           (it) => !usedIdx.has(it._globalIndex) && !prevIds.has(it._globalIndex),
           (it) => !usedIdx.has(it._globalIndex),
         ];
         let pickedCount = 0;
         for (const pred of passes) {
-          if (pickedCount >= quota || chosen.length >= 6) break;
+          if (pickedCount >= quota || slideChosen.length >= FEATURED_PER_SLIDE) break;
           for (const it of bucket) {
-            if (pickedCount >= quota || chosen.length >= 6) break;
+            if (pickedCount >= quota || slideChosen.length >= FEATURED_PER_SLIDE) break;
             if (pred(it)) {
-              chosen.push(it);
+              slideChosen.push(it);
               usedIdx.add(it._globalIndex);
-              usedMods.add(it._modId);
+              slideMods.add(it._modId);
               pickedCount++;
             }
           }
         }
       };
+
       pickFromBucket('creature', 3);
       pickFromBucket('item', 2);
       pickFromBucket('cosmetic', 1);
-      if (chosen.length < 6) {
-        for (const it of shuffleArray(eligible)) {
-          if (chosen.length >= 6) break;
-          if (!usedIdx.has(it._globalIndex)) {
-            chosen.push(it);
-            usedIdx.add(it._globalIndex);
+
+      if (slideChosen.length < FEATURED_PER_SLIDE) {
+        const fallbackPool = shuffleArray(eligible);
+        const fallbackPasses = [
+          (it) => !usedIdx.has(it._globalIndex) && !slideMods.has(it._modId) && !prevIds.has(it._globalIndex),
+          (it) => !usedIdx.has(it._globalIndex) && !prevIds.has(it._globalIndex),
+          (it) => !usedIdx.has(it._globalIndex),
+        ];
+        for (const pred of fallbackPasses) {
+          if (slideChosen.length >= FEATURED_PER_SLIDE) break;
+          for (const it of fallbackPool) {
+            if (slideChosen.length >= FEATURED_PER_SLIDE) break;
+            if (pred(it)) {
+              slideChosen.push(it);
+              usedIdx.add(it._globalIndex);
+              slideMods.add(it._modId);
+            }
           }
         }
       }
+
+      if (slideChosen.length > 0) {
+        slides.push(shuffleArray(slideChosen).slice(0, FEATURED_PER_SLIDE));
+      }
     }
 
-    const finalSix = useCuratedDefault ? chosen.slice(0, 6) : shuffleArray(chosen).slice(0, 6);
-    state.lastFeaturedIds = new Set(finalSix.map((it) => it._globalIndex));
+    if (slides.length === 0) return;
+
+    state.lastFeaturedIds = new Set(slides.flat().map((it) => it._globalIndex));
+    featuredCarousel.slideCount = slides.length;
 
     const typeMetaMap = {
       creature: { label: '生物', cls: 'portal-pickup-tag--creature' },
@@ -3287,31 +3627,71 @@
       cosmetic: { label: 'スキン', cls: 'portal-pickup-tag--cosmetic' },
     };
 
-    els.homeFeaturedGrid.innerHTML = finalSix
-      .map((item) => {
-        const iconUrl = getSafeIcon(item);
-        const title = getDisplayJaName(item) || item.enName || '';
-        const tKey = item._itemType || item._sheetType || 'item';
-        const tMeta = typeMetaMap[tKey] || typeMetaMap.item;
-        const point = extractFeaturedPoint(item);
-        return `
-          <button type="button" class="portal-pickup-card" data-home-item-idx="${item._globalIndex}">
-            <span class="portal-pickup-media">
-              <img src="${escapeHtml(iconUrl)}" alt="${escapeHtml(title)}" loading="lazy" />
+    const renderCard = (item, isClone) => {
+      const iconUrl = getSafeIcon(item);
+      const title = getDisplayJaName(item) || item.enName || '';
+      const tKey = item._itemType || item._sheetType || 'item';
+      const tMeta = typeMetaMap[tKey] || typeMetaMap.item;
+      const point = extractFeaturedPoint(item);
+      const tabAttr = isClone ? ' tabindex="-1"' : '';
+      return `
+        <button type="button" class="portal-pickup-card" data-home-item-idx="${item._globalIndex}"${tabAttr}>
+          <span class="portal-pickup-media">
+            <img src="${escapeHtml(iconUrl)}" alt="${escapeHtml(title)}" decoding="async" />
+          </span>
+          <span class="portal-pickup-body">
+            <span class="portal-pickup-title">${escapeHtml(title)}</span>
+            <span class="portal-pickup-meta">
+              <span class="portal-pickup-tag ${tMeta.cls}">${escapeHtml(tMeta.label)}</span>
+              <span class="portal-pickup-tag">${escapeHtml(item._modName || '')}</span>
             </span>
-            <span class="portal-pickup-body">
-              <span class="portal-pickup-title">${escapeHtml(title)}</span>
-              <span class="portal-pickup-meta">
-                <span class="portal-pickup-tag ${tMeta.cls}">${escapeHtml(tMeta.label)}</span>
-                <span class="portal-pickup-tag">${escapeHtml(item._modName || '')}</span>
-              </span>
-              <span class="portal-pickup-desc">${escapeHtml(point)}</span>
-              <span class="portal-pickup-cta">詳細を見る</span>
-            </span>
-          </button>`;
-      })
+            <span class="portal-pickup-desc">${escapeHtml(point)}</span>
+            <span class="portal-pickup-cta">詳細を見る</span>
+          </span>
+        </button>`;
+    };
+
+    const realPagesHtml = slides
+      .map(
+        (slideItems, slideIdx) => `
+          <div class="home-featured-page" data-slide-index="${slideIdx}">
+            <div class="home-featured-grid">
+              ${slideItems.map((item) => renderCard(item, false)).join('')}
+            </div>
+          </div>`
+      )
       .join('');
+
+    const clonePageHtml =
+      slides.length > 1
+        ? `
+          <div class="home-featured-page is-clone" data-slide-index="0" data-slide-clone="true" aria-hidden="true">
+            <div class="home-featured-grid">
+              ${slides[0].map((item) => renderCard(item, true)).join('')}
+            </div>
+          </div>`
+        : '';
+
+    els.homeFeaturedTrack.innerHTML = realPagesHtml + clonePageHtml;
+
+    if (els.homeFeaturedNav) {
+      els.homeFeaturedNav.classList.toggle('hidden', slides.length <= 1);
+    }
+    if (els.homeFeaturedDots) {
+      els.homeFeaturedDots.innerHTML = slides
+        .map(
+          (_, idx) =>
+            `<button type="button" class="home-featured-dot${idx === 0 ? ' is-active' : ''}" data-featured-dot="${idx}" role="tab" aria-selected="${idx === 0 ? 'true' : 'false'}" aria-label="スライド ${idx + 1}"></button>`
+        )
+        .join('');
+    }
+
+    clearFeaturedFallbackReset();
+    featuredCarousel.index = 0;
+    applyFeaturedTrackPosition(0, false);
+    updateFeaturedDots(0);
     els.homeFeaturedSection.classList.remove('hidden');
+    restartFeaturedAutoplay();
   }
 
   function renderServerRules() {
@@ -3423,6 +3803,8 @@
       renderQuickFilters();
       applyFiltersAndRender();
     }
+
+    syncFeaturedAutoplay();
   }
 
   function applyFaqFilter() {
@@ -3518,10 +3900,16 @@
       });
     }
 
+    bindFeaturedCarouselEvents();
+
     if (els.homeSection) {
       els.homeSection.addEventListener('click', (e) => {
         const itemBtn = e.target.closest('[data-home-item-idx]');
         if (itemBtn) {
+          if (Date.now() < featuredCarousel.suppressClickUntil) {
+            e.preventDefault();
+            return;
+          }
           const idx = Number(itemBtn.dataset.homeItemIdx);
           const item = state.allItemsByGlobalIndex.get(idx);
           if (item) {

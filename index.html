@@ -20,7 +20,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261211-4" />
+  <link rel="stylesheet" href="styles.css?v=20261211-5" />
 </head>
 <body>
   <header class="site-header">
@@ -221,7 +221,7 @@
             </div>
           </div>
 
-          <!-- 2. 注目MOD ＆ 追加コンテンツ ピックアップ（6枚グリッド） -->
+          <!-- 2. 注目MOD ＆ 追加コンテンツ ピックアップ（6枚×3スライド カルーセル） -->
           <div id="homeFeaturedSection" class="home-portal-section">
             <div class="home-portal-head">
               <h2 class="home-portal-title">
@@ -229,11 +229,22 @@
                 <span>注目MOD ＆ 追加コンテンツ ピックアップ</span>
               </h2>
               <div class="home-featured-actions">
-                <button type="button" id="shuffleFeaturedBtn" class="home-toc-open-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg><span>別の6件を見る</span></button>
+                <button type="button" id="shuffleFeaturedBtn" class="home-toc-open-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg><span>別のピックアップを見る</span></button>
                 <button type="button" class="home-toc-open-btn" data-jump-tab="ALL">全アイテム一覧へ →</button>
               </div>
             </div>
-            <div id="homeFeaturedGrid" class="home-featured-grid"></div>
+            <div id="homeFeaturedViewport" class="home-featured-viewport" aria-roledescription="carousel" aria-label="注目MOD ＆ 追加コンテンツ ピックアップ">
+              <div id="homeFeaturedTrack" class="home-featured-track"></div>
+            </div>
+            <div id="homeFeaturedNav" class="home-featured-nav" aria-label="ピックアップのスライド切替">
+              <button type="button" id="featuredPrevBtn" class="home-featured-nav-btn" aria-label="前のピックアップへ">&#8249;</button>
+              <div id="homeFeaturedDots" class="home-featured-dots" role="tablist" aria-label="スライド選択">
+                <button type="button" class="home-featured-dot is-active" data-featured-dot="0" role="tab" aria-selected="true" aria-label="スライド 1"></button>
+                <button type="button" class="home-featured-dot" data-featured-dot="1" role="tab" aria-selected="false" aria-label="スライド 2"></button>
+                <button type="button" class="home-featured-dot" data-featured-dot="2" role="tab" aria-selected="false" aria-label="スライド 3"></button>
+              </div>
+              <button type="button" id="featuredNextBtn" class="home-featured-nav-btn" aria-label="次のピックアップへ">&#8250;</button>
+            </div>
           </div>
 
           <!-- 3. 初心者設定・便利技 ＆ 早見表へのショートカット（7枠） -->
@@ -500,7 +511,9 @@
           <button type="button" class="quick-chip" data-device="pad-xb" aria-pressed="false"><img src="icons/icon_pad_xb.png" alt="" class="pad-img-icon pad-img-icon--xb" aria-hidden="true" /> 黒コン</button>
         </div>
 
-        <details class="tips-acc-item tips-pad-guide" id="tips-pad-guide">
+        <div class="pad-legend" aria-label="コントローラー表記の見方"><span class="pad-legend-item"><img src="icons/icon_pad_ps.png" alt="" class="pad-img-icon pad-img-icon--ps" aria-hidden="true" /> 左側</span><span class="pad-legend-sep">／</span><span class="pad-legend-item"><img src="icons/icon_pad_xb.png" alt="" class="pad-img-icon pad-img-icon--xb" aria-hidden="true" /> 右側</span></div>
+
+        <details class="tips-acc-item tips-pad-guide" id="tips-pad-guide" data-device-only="pad">
           <summary class="tips-acc-summary">
             <span class="tips-acc-title">コントローラーのボタン配置・対応図を見る</span>
             <span class="tips-acc-meta">クリックで開閉</span>
@@ -1242,7 +1255,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <p class="tips-step-head"><strong>2. インベントリのよくある罠＆便利技</strong></p>
                     <ul class="tips-list">
                       <li><strong>「収納箱の中身が消えた！」と思ったとき</strong>：下部の表示フィルタが切り替わったり「製作」タブのまま開いたりしているだけのケースが多発します。「すべて表示／インベントリタブ」に戻すと元通り表示されます。</li>
-                      <li><strong>肩乗せペットの中身確認</strong>：ASAでは地面に降ろさなくても、肩に乗せたままペットのインベントリを確認できます（コントローラーは <span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span> 長押し）。</li>
+                      <li><strong>肩乗せペットの中身確認</strong>：ASAでは地面に降ろさなくても、肩に乗せたままペットのインベントリを確認できます<span data-device-only="pad">（コントローラーは <span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span> 長押し）</span>。</li>
                       <li><strong>既知バグ注意</strong>：肩乗せペットを連れた状態で製作検索欄に <kbd>F</kbd> を入力するとインベントリが閉じてしまう現象が報告されています。</li>
                     </ul>
                   </li>
@@ -2155,6 +2168,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261211-3"></script>
+  <script src="app.js?v=20261211-4"></script>
 </body>
 </html>
