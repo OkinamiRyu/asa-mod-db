@@ -2,7 +2,7 @@
   'use strict';
 
   const PAGE_SIZE = 80;
-  const THEME_STORAGE_KEY = 'asa_mod_db_theme_v2';
+  const THEME_STORAGE_KEY = 'asa_mod_db_theme_v3';
   const PIN_STORAGE_KEY = 'asa_mod_db_pins';
   const RECENT_STORAGE_KEY = 'asa_mod_db_recent';
   const TIPS_DEVICE_STORAGE_KEY = 'asa_mod_db_tips_device';
@@ -296,7 +296,7 @@
   }
 
   function getCurrentTheme() {
-    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   }
 
   function updateThemeButton() {
@@ -3630,8 +3630,6 @@
     const renderCard = (item, isClone) => {
       const iconUrl = getSafeIcon(item);
       const title = getDisplayJaName(item) || item.enName || '';
-      const tKey = item._itemType || item._sheetType || 'item';
-      const tMeta = typeMetaMap[tKey] || typeMetaMap.item;
       const point = extractFeaturedPoint(item);
       const tabAttr = isClone ? ' tabindex="-1"' : '';
       return `
@@ -3641,12 +3639,8 @@
           </span>
           <span class="portal-pickup-body">
             <span class="portal-pickup-title">${escapeHtml(title)}</span>
-            <span class="portal-pickup-meta">
-              <span class="portal-pickup-tag ${tMeta.cls}">${escapeHtml(tMeta.label)}</span>
-              <span class="portal-pickup-tag">${escapeHtml(item._modName || '')}</span>
-            </span>
+            <span class="portal-pickup-mod">${escapeHtml(item._modName || '')}</span>
             <span class="portal-pickup-desc">${escapeHtml(point)}</span>
-            <span class="portal-pickup-cta">詳細を見る</span>
           </span>
         </button>`;
     };
