@@ -7136,3 +7136,343 @@ input[type="search"]::-webkit-search-cancel-button {
     scroll-margin-top: 96px;
   }
 }
+
+/* ============================================================
+   Mobile Typography, Natural Line-Breaks & Layout Polish
+   Strictly scoped to max-width: 720px / 640px; PC (721px+) untouched.
+   ============================================================ */
+@media (max-width: 720px) {
+  /* 1. Disable WebKit text-wrap: balance mid-word breaks on Japanese headings */
+  h1,
+  h2,
+  h3 {
+    text-wrap: normal;
+  }
+
+  .m-ib {
+    display: inline-block;
+  }
+
+  .m-sub-paren {
+    display: block;
+    font-size: 0.84em;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  /* 2. Align leading icons / Q-badges to the 1st line on multi-line wraps */
+  .home-portal-title,
+  .portal-step-link,
+  .faq-question,
+  .tips-acc-summary {
+    align-items: flex-start;
+  }
+
+  .home-portal-title > .ui-icon {
+    margin-top: 3px;
+  }
+
+  .portal-step-link > .ui-icon {
+    margin-top: 4px;
+  }
+
+  .faq-q-badge {
+    margin-top: 2px;
+  }
+
+  /* 3. Readable mobile font sizes (eliminating 10-11px double-shrinking) */
+  body,
+  .tips-acc-body,
+  .faq-answer,
+  .tips-step-desc,
+  .tips-item-text,
+  .detail-value,
+  .detail-desc-box,
+  .mod-card-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .tips-acc-summary,
+  .faq-question,
+  .guide-summary,
+  .detail-ability-summary {
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .home-portal-title,
+  .rules-heading,
+  .tips-section-title,
+  .faq-group-title {
+    font-size: 1.04rem;
+    line-height: 1.35;
+  }
+
+  #homeSection .home-hero-title {
+    font-size: 1.12rem;
+    line-height: 1.35;
+  }
+
+  #homeSection .home-hero-desc {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .portal-step-heading {
+    font-size: 0.9rem;
+    white-space: normal;
+  }
+
+  .portal-step-link {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  /* 7 Shortcuts: readable text + row layout for full-width 7th item */
+  .portal-shortcut-num {
+    font-size: 0.87rem;
+  }
+
+  .portal-shortcut-sub {
+    font-size: 0.78rem;
+  }
+
+  .portal-shortcuts-grid .portal-shortcut-btn:last-child {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+  }
+
+  /* Pickup 6-card grid: keep compact 76px media & hidden CTA, boost text legibility */
+  .portal-pickup-title {
+    font-size: 0.84rem;
+    line-height: 1.3;
+  }
+
+  .portal-pickup-desc {
+    font-size: 0.77rem;
+    line-height: 1.35;
+  }
+
+  .portal-pickup-tag {
+    font-size: 0.71rem;
+  }
+
+  /* Sidebar (stacked below main): readable text + compact 6-col MOD icon grid */
+  .sidebar-card-title {
+    font-size: 0.9rem;
+  }
+
+  .sidebar-pin-item,
+  .sidebar-recent-item,
+  .sidebar-link-btn,
+  .sidebar-empty {
+    font-size: 0.84rem;
+  }
+
+  .sidebar-mods-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  /* Item search cards: natural wrapping + readable size */
+  .item-ja {
+    font-size: 0.96rem;
+  }
+
+  .item-desc {
+    font-size: 0.84rem;
+    white-space: normal;
+    line-height: 1.5;
+  }
+
+  .tag {
+    font-size: 0.74rem;
+  }
+
+  /* Tips Device Bar: clean single-row horizontal scroll */
+  #tipsDeviceBar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+
+  #tipsDeviceBar::-webkit-scrollbar {
+    display: none;
+  }
+
+  #tipsDeviceBar .tips-device-label,
+  #tipsDeviceBar .quick-chip {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Chapter 2 Command accordion header: tidy 2-row layout */
+  .tips-acc-cmd-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+  }
+
+  .tips-acc-cmd-summary .tips-cmd-priority {
+    order: 1;
+  }
+
+  .tips-acc-cmd-summary .tips-cmd-code {
+    order: 2;
+    font-size: 0.82rem;
+    word-break: break-all;
+  }
+
+  .tips-acc-cmd-summary .tips-acc-copy {
+    order: 3;
+    margin-left: auto;
+    min-height: 30px;
+    padding: 3px 9px;
+    font-size: 0.76rem;
+  }
+
+  .tips-acc-cmd-summary .tips-acc-cmd-label {
+    order: 4;
+    flex: 1 0 100%;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  /* Keep tables in Chapters 4/5/6 clean without 2-char vertical breaks */
+  .tips-table th,
+  .tips-table td {
+    padding: 7px 8px;
+    font-size: 0.82rem;
+  }
+
+  /* Maintain iOS 16px anti-zoom rule strictly */
+  input,
+  select,
+  textarea,
+  .search-input,
+  #homeSection .home-hero-search-form .search-input {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Restore base root font-size to 15.5px while keeping compact padding/gaps */
+  html {
+    font-size: 15.5px;
+  }
+
+  /* Re-calibrated scroll-margin-top for compact mobile header */
+  .tips-section-card,
+  .tips-acc-item,
+  #tips-mod-creatures,
+  .faq-item {
+    scroll-margin-top: 102px;
+  }
+
+  /* STEP 1-3 cards: hide tiny right thumbnail so 3 links stretch full-width cleanly */
+  .portal-step-preview {
+    display: none;
+  }
+
+  .portal-step-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Chapter 7 Recommend Table (#tips-mod-creatures): stacked cards on mobile */
+  #tips-mod-creatures .tips-table-wrap {
+    overflow-x: visible;
+    border: none;
+    background: transparent;
+  }
+
+  #tips-mod-creatures .tips-table,
+  #tips-mod-creatures .tips-table tbody,
+  #tips-mod-creatures .tips-table tr,
+  #tips-mod-creatures .tips-table td {
+    display: block;
+    width: 100%;
+  }
+
+  #tips-mod-creatures .tips-table thead {
+    display: none;
+  }
+
+  #tips-mod-creatures .tips-table tr {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+
+  #tips-mod-creatures .tips-table td {
+    border: none;
+    padding: 8px 11px;
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  #tips-mod-creatures .tips-table td:first-child {
+    background: var(--surface-subtle);
+    border-bottom: 1px solid var(--border);
+    font-weight: 700;
+    color: var(--text);
+    padding: 8px 11px;
+  }
+
+  #tips-mod-creatures .tips-table td:nth-child(2) {
+    border-bottom: 1px dashed var(--border);
+  }
+
+  /* Detail modal sticky header compaction to prevent multi-row button bloat */
+  .modal-header {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .modal-title-wrap {
+    gap: 9px;
+    align-items: flex-start;
+  }
+
+  .modal-icon-wrap {
+    width: 48px;
+    height: 48px;
+  }
+
+  .modal-title {
+    font-size: 1.02rem;
+    line-height: 1.3;
+  }
+
+  .modal-en-name {
+    font-size: 0.78rem;
+  }
+
+  .modal-en-row {
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .modal-en-row .copy-btn,
+  .modal-en-row .share-btn,
+  .modal-en-row .pin-btn {
+    min-height: 32px;
+    padding: 3px 8px;
+    font-size: 0.76rem;
+  }
+
+  .modal-close {
+    min-width: 38px;
+    min-height: 38px;
+  }
+}
