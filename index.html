@@ -20,7 +20,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261206-11" />
+  <link rel="stylesheet" href="styles.css?v=20261211-1" />
 </head>
 <body>
   <header class="site-header">
@@ -46,27 +46,19 @@
   </header>
 
   <main class="container main-content">
-    <!-- トップ（ポータル）ビュー：4層構成 -->
+    <!-- トップ（ポータル）ビュー：パノラマヒーロー ＋ 2カラムポータル（メイン75% / 右サイドバー25%） -->
     <section id="homeSection" class="view-section" aria-label="トップ・スタートガイド">
-      <!-- 第1層：公式キーアート ＆ 公式ロゴ ヒーローバナー ＋ クイック検索バー統合 -->
+      <!-- パノラマ・ヒーローエリア -->
       <div class="home-hero">
-        <div class="home-hero-inner">
-          <div class="home-hero-left">
-            <img src="assets/asa-official-logo.png" alt="ARK 公式ロゴ" class="home-hero-official-logo" />
-            <div class="home-hero-copy">
-              <p class="home-hero-eyebrow">ARK: Survival Ascended</p>
-              <h2 class="home-hero-title">導入MOD 日本語図鑑 ＆ 初参加スタートガイド</h2>
-              <p class="home-hero-desc">起動前の必須設定から導入MODの日本語検索・テイム手順・便利技・Q&amp;Aまでひとまとめ。</p>
-            </div>
-          </div>
-          <div class="home-hero-meta">
+        <div class="home-hero-center">
+          <h2 class="home-hero-title">ARK: Survival Ascended 導入MOD 日本語検索データベース</h2>
+          <p class="home-hero-desc">配信者サーバー向け 導入MOD・テイム手順・起動前設定・初心者ガイド総合ポータル</p>
+          <div class="home-hero-meta-pills">
             <span id="homeHeroStats" class="home-hero-stat">読み込み中…</span>
             <span id="homeHeroUpdated" class="home-hero-updated"></span>
           </div>
-        </div>
 
-        <div class="home-hero-search-band">
-          <form id="homeSearchForm" class="home-search-form" role="search" aria-label="MOD図鑑クイック検索">
+          <form id="homeSearchForm" class="home-hero-search-form" role="search" aria-label="MOD図鑑クイック検索">
             <div class="search-input-wrap">
               <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
@@ -76,299 +68,295 @@
                 type="search"
                 id="homeSearchInput"
                 class="search-input"
-                placeholder="日本語名・英語名・作る場所・素材で検索（例：カワウソ / 墓石 / Spyglass / サドル）"
+                placeholder="MOD名、生物、アイテム、素材、コマンドを検索..."
                 autocomplete="off"
               />
+              <span class="home-search-kbd" aria-hidden="true">/</span>
             </div>
-            <button type="submit" class="btn btn-primary home-search-submit">図鑑を検索</button>
+            <button type="submit" class="btn btn-primary home-search-submit">検索</button>
           </form>
-          <!-- ピン留め・最近見たアイテム（1件以上あるときのみ表示） -->
-          <div id="homeUserBar" class="home-user-bar hidden" aria-label="ピン留め・最近見たアイテム"></div>
-        </div>
-      </div>
 
-      <!-- 第2層：初参加スタートガイド（外箱なし・フラット3ステップ） -->
-      <div class="home-section">
-        <div class="home-section-head">
-          <h2 class="home-block-title">初参加スタートガイド</h2>
-          <p class="home-block-sub">初めて参加する方は、上から順番にチェックするとトラブルを防げます（各項目クリックで手順へ移動し自動展開します）。</p>
-        </div>
-
-        <div class="home-steps-grid">
-          <!-- STEP 1 -->
-          <div class="home-step-card home-step-card--1">
-            <div class="home-step-head">
-              <span class="home-step-num">STEP 1</span>
-              <span class="home-step-badge home-step-badge--amber">事前確認</span>
-            </div>
-            <h3 class="home-step-title">参加・起動前の確認</h3>
-            <ul class="home-step-links">
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-dlc">
-                  <span class="home-step-thumb home-step-thumb--amber" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"></circle><path d="M2.8 12h18.4"></path><path d="M12 2.8a14.5 14.5 0 0 1 0 18.4 14.5 14.5 0 0 1 0-18.4z"></path></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">有料DLC・MODの購入およびダウンロードは不要</span>
-                    <span class="home-step-btn-desc">本体のみで参加OK・接続時に自動DL</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-server-join">
-                  <span class="home-step-thumb home-step-thumb--amber" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">非公式サーバーの検索・接続手順</span>
-                    <span class="home-step-btn-desc">「プレイヤーサーバー」「パスワード保護」にチェック</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-mod-dl">
-                  <span class="home-step-thumb home-step-thumb--amber" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">MOD自動DLエラー・更新不整合時の対処</span>
-                    <span class="home-step-btn-desc">接続前の事前Update・破損時の再DL手順</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <!-- STEP 2 -->
-          <div class="home-step-card home-step-card--2">
-            <div class="home-step-head">
-              <span class="home-step-num">STEP 2</span>
-              <span class="home-step-badge home-step-badge--accent">プレイ前設定</span>
-            </div>
-            <h3 class="home-step-title">初回起動後（サーバー接続前の初期設定）</h3>
-            <ul class="home-step-links">
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-video">
-                  <span class="home-step-thumb home-step-thumb--accent" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="3.5" width="19" height="13" rx="2"></rect><path d="M8 20.5h8M12 16.5v4"></path></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">【ビデオ・グラフィックス】負荷・クラッシュ・まぶしさ対策</span>
-                    <span class="home-step-btn-desc">疑似フルスクリーン・FPS60・フレーム生成OFF・ブラーOFF</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-camera">
-                  <span class="home-step-thumb home-step-thumb--accent" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">【カメラ】画面酔い・視野角・振動幅設定</span>
-                    <span class="home-step-btn-desc">カメラモードOFF・視野角90前後・振動幅0〜15</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-ui">
-                  <span class="home-step-thumb home-step-thumb--accent" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">【UI】酔い対策・拡張HUD・快適操作設定</span>
-                    <span class="home-step-btn-desc">近接カメラOFF・拡張HUD・メニュー移行無効化をまとめて設定</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-streamer">
-                  <span class="home-step-thumb home-step-thumb--accent" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">【詳細・オーディオ】ゲーム内VC・探検家の記録・ロードBGM</span>
-                    <span class="home-step-btn-desc">近接VC・記録音声停止・音量バランス設定</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-acc-keybind">
-                  <span class="home-step-thumb home-step-thumb--accent" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M18 13h.01M9 13h6"></path></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">「全員追従・全員攻撃・ここへ移動」キーの解除（キーマウ必須）</span>
-                    <span class="home-step-btn-desc">拠点ペット総崩れの大事故を予防</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-engine-ini">
-                  <span class="home-step-thumb home-step-thumb--img" aria-hidden="true">
-                    <img src="icons/guide_steam_local_files.png" alt="" loading="lazy" />
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">裏画面でもゲーム音を鳴らす（Engine.ini 書き換え）</span>
-                    <span class="home-step-btn-desc">※初回起動後、一度ARKを閉じた状態で設定</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          <!-- STEP 3 -->
-          <div class="home-step-card home-step-card--3">
-            <div class="home-step-head">
-              <span class="home-step-num">STEP 3</span>
-              <span class="home-step-badge home-step-badge--blue">参加したら</span>
-            </div>
-            <h3 class="home-step-title">キャラ作成〜ワールド参加直後</h3>
-            <ul class="home-step-links">
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-char-skin">
-                  <span class="home-step-thumb home-step-thumb--img" aria-hidden="true">
-                    <img src="icons/guide_char_create_skin.png" alt="" loading="lazy" />
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">着ぐるみ・MODスキンの着方（キャラ作成時）</span>
-                    <span class="home-step-btn-desc">「装飾品」タブから選んでスタート</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-ingame-skin">
-                  <span class="home-step-thumb home-step-thumb--img" aria-hidden="true">
-                    <img src="icons/guide_ingame_skin.png" alt="" loading="lazy" />
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">着ぐるみ・MODスキンの変更・着脱（作成後）</span>
-                    <span class="home-step-btn-desc">参加後にインベントリからいつでも着替えOK</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-lilys-auto">
-                  <span class="home-step-thumb home-step-thumb--blue" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a4.5 4.5 0 0 1-.8-8.9A6 6 0 0 1 18 9.5a4.8 4.8 0 0 1-.5 9.5z"></path></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">雲・霧消しの自動実行登録（Lily's Tweaker）</span>
-                    <span class="home-step-btn-desc">ログイン時の毎回の手入力を自動化</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="TIPS" data-jump-target="tips-death-recovery">
-                  <span class="home-step-thumb home-step-thumb--blue" id="homeGraveThumb" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><path d="M3.3 7L12 12l8.7-5"></path><path d="M12 22V12"></path></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">個人用の墓石（A Personal Grave）を拠点に設置</span>
-                    <span class="home-step-btn-desc">死ぬ前に1個置いて荷物ロストを防止</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-              <li>
-                <button type="button" class="home-step-btn" data-jump-tab="FAQ" data-jump-target="faq-tribe-ownership,faq-new-survivor">
-                  <span class="home-step-thumb home-step-thumb--blue" aria-hidden="true">
-                    <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18.2A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0z"></path><path d="M12 9v4.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>
-                  </span>
-                  <span class="home-step-btn-body">
-                    <span class="home-step-btn-title">トライブ所有権＆新規サバイバー誤作成の注意</span>
-                    <span class="home-step-btn-desc">拠点・恐竜ロストや既存キャラ上書きを防止</span>
-                  </span>
-                  <span class="home-step-chevron" aria-hidden="true">›</span>
-                </button>
-              </li>
-            </ul>
+          <div class="home-hero-tags" aria-label="カテゴリクイック移動">
+            <button type="button" class="home-hero-tag-btn home-hero-tag-btn--creature" data-home-quick="GROUP:creature">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="4.5" r="1.5"></circle><circle cx="16.5" cy="6.5" r="1.5"></circle><circle cx="6.5" cy="7.5" r="1.5"></circle><path d="M12 10.5c-3.2 0-5.5 2.5-5.5 5.2 0 1.8 1.2 3.3 3 3.3 1.2 0 1.8-.6 2.5-.6s1.3.6 2.5.6c1.8 0 3-1.5 3-3.3 0-2.7-2.3-5.2-5.5-5.2z"></path></svg>
+              <span>生物追加MOD</span>
+            </button>
+            <button type="button" class="home-hero-tag-btn home-hero-tag-btn--item" data-home-quick="GROUP:item">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><path d="M3.3 7L12 12l8.7-5"></path><path d="M12 22V12"></path></svg>
+              <span>アイテム・設備</span>
+            </button>
+            <button type="button" class="home-hero-tag-btn home-hero-tag-btn--cosmetic" data-home-quick="GROUP:cosmetic">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"></path></svg>
+              <span>スキン・外見</span>
+            </button>
+            <button type="button" class="home-hero-tag-btn home-hero-tag-btn--guide" data-jump-tab="TIPS" data-jump-target="tips-mod-creatures">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              <span>目的別おすすめ早見表</span>
+            </button>
+            <button type="button" class="home-hero-tag-btn home-hero-tag-btn--pin" data-home-quick="PINNED">
+              <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8"></polygon></svg>
+              <span>ピン留め</span>
+            </button>
           </div>
         </div>
       </div>
 
-      <!-- 第3層：MOD図鑑ビジュアルギャラリー（3大カテゴリ ＋ 注目ピックアップ6選 ＋ フッター早見表リンク） -->
-      <div class="home-section">
-        <div class="home-section-head home-block-head--row">
-          <div>
-            <h2 class="home-block-title">導入MOD 図鑑ギャラリー</h2>
-            <p class="home-block-sub">3大カテゴリや注目のランダムピックアップから、追加生物・便利アイテム・スキンの詳細を確認できます。</p>
+      <!-- 既存ID互換用の非表示フック（サイドバー側で表示） -->
+      <div id="homeUserBar" class="hidden" aria-hidden="true"></div>
+      <div id="homeCategoryCards" class="hidden" aria-hidden="true"></div>
+
+      <!-- 2カラム・ポータル本体 -->
+      <div class="home-portal-layout">
+        <!-- 左メインカラム（約75%） -->
+        <div class="home-portal-main">
+          <!-- 1. 初参加スタートガイド（起動前〜参加直後の3ステップ） -->
+          <div class="home-portal-section">
+            <div class="home-portal-head">
+              <h2 class="home-portal-title">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <span>初参加スタートガイド（起動前〜参加直後の3ステップ）</span>
+              </h2>
+            </div>
+
+            <div class="portal-steps-grid">
+              <!-- STEP 1 -->
+              <div class="portal-step-card">
+                <div class="portal-step-head">
+                  <span class="portal-step-badge portal-step-badge--1">STEP 1</span>
+                  <h3 class="portal-step-heading">ゲーム起動前 | 必須設定</h3>
+                </div>
+                <div class="portal-step-content">
+                  <ul class="portal-step-list">
+                    <li>
+                      <button type="button" class="portal-step-link" data-jump-tab="TIPS" data-jump-target="tips-engine-ini">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path></svg>
+                        <span>裏画面でもゲーム音を鳴らす（Engine.ini）</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="portal-step-link" data-jump-tab="FAQ" data-jump-target="faq-dlc">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9 12l2 2 4-4"></path></svg>
+                        <span>有料DLC・事前DL不要（本体のみで参加OK）</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="portal-step-link" data-jump-tab="FAQ" data-jump-target="faq-server-join,faq-mod-dl">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7.5"></circle><path d="M20.5 20.5l-4.2-4.2"></path></svg>
+                        <span>非公式サーバー検索・MOD自動DL対処</span>
+                      </button>
+                    </li>
+                  </ul>
+                  <button type="button" class="portal-step-preview" data-jump-tab="TIPS" data-jump-target="tips-engine-ini" title="Engine.ini設定手順を見る">
+                    <img src="icons/guide_engine_ini_folder.png" alt="Engine.ini設定手順プレビュー" loading="lazy" />
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 2 -->
+              <div class="portal-step-card">
+                <div class="portal-step-head">
+                  <span class="portal-step-badge portal-step-badge--2">STEP 2</span>
+                  <h3 class="portal-step-heading">初回起動後 | 負荷・画面設定</h3>
+                </div>
+                <div class="portal-step-content">
+                  <ul class="portal-step-list">
+                    <li>
+                      <button type="button" class="portal-step-link" data-jump-tab="TIPS" data-jump-target="tips-acc-video">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2"></rect><path d="M8 20.5h8M12 16.5v4"></path></svg>
+                        <span>負荷・クラッシュ対策（疑似フル・FPS60）</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="portal-step-link" data-jump-tab="TIPS" data-jump-target="tips-acc-camera">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        <span>画面酔い・カメラ振動幅0〜15設定</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="portal-step-link" data-jump-tab="TIPS" data-jump-target="tips-acc-ui">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"></path></svg>
+                        <span>UI拡張HUD・詳細VC・口笛キー解除</span>
+                      </button>
+                    </li>
+                  </ul>
+                  <button type="button" class="portal-step-preview" data-jump-tab="TIPS" data-jump-target="tips-acc-video" title="ビデオ設定画面を見る">
+                    <img src="icons/guide_video_settings.webp" alt="ビデオ設定プレビュー" loading="lazy" />
+                  </button>
+                </div>
+              </div>
+
+              <!-- STEP 3 -->
+              <div class="portal-step-card">
+                <div class="portal-step-head">
+                  <span class="portal-step-badge portal-step-badge--3">STEP 3</span>
+                  <h3 class="portal-step-heading">参加直後 | 最初に行うこと</h3>
+                </div>
+                <div class="portal-step-content">
+                  <ul class="portal-step-list">
+                    <li>
+                      <button type="button" class="portal-step-link" data-jump-tab="FAQ" data-jump-target="faq-char-skin,faq-ingame-skin">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path></svg>
+                        <span>MODスキン・着ぐるみの着方（作成時/後）</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="portal-step-link" data-jump-tab="TIPS" data-jump-target="tips-lilys-auto">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17.5 19H7a4.5 4.5 0 0 1-.8-8.9A6 6 0 0 1 18 9.5a4.8 4.8 0 0 1-.5 9.5z"></path></svg>
+                        <span>雲・霧消しの自動実行（Lily's Tweaker）</span>
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" class="portal-step-link" data-jump-tab="TIPS" data-jump-target="tips-death-recovery">
+                        <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        <span>個人用の墓石（A Personal Grave）設置</span>
+                      </button>
+                    </li>
+                  </ul>
+                  <button type="button" class="portal-step-preview" data-jump-tab="FAQ" data-jump-target="faq-char-skin" title="MODスキン着方を見る">
+                    <img src="icons/guide_char_create_skin.png" alt="キャラ作成時スキン着方プレビュー" loading="lazy" />
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
-          <div class="home-featured-actions">
-            <button type="button" id="shuffleFeaturedBtn" class="home-toc-open-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg><span>別の6件を見る</span></button>
-            <button type="button" class="home-toc-open-btn" data-jump-tab="ALL">全アイテム一覧へ →</button>
+
+          <!-- 2. 注目MOD ＆ 追加コンテンツ ピックアップ（6枚グリッド） -->
+          <div id="homeFeaturedSection" class="home-portal-section">
+            <div class="home-portal-head">
+              <h2 class="home-portal-title">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span>注目MOD ＆ 追加コンテンツ ピックアップ</span>
+              </h2>
+              <div class="home-featured-actions">
+                <button type="button" id="shuffleFeaturedBtn" class="home-toc-open-btn"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5"></path><path d="M4 20L21 3"></path><path d="M21 16v5h-5"></path><path d="M15 15l6 6"></path><path d="M4 4l5 5"></path></svg><span>別の6件を見る</span></button>
+                <button type="button" class="home-toc-open-btn" data-jump-tab="ALL">全アイテム一覧へ →</button>
+              </div>
+            </div>
+            <div id="homeFeaturedGrid" class="home-featured-grid"></div>
           </div>
+
+          <!-- 3. 初心者設定・便利技 ＆ 早見表へのショートカット（7枠） -->
+          <div class="home-portal-section">
+            <div class="home-portal-head">
+              <h2 class="home-portal-title">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                <span>初心者設定・便利技 ＆ 早見表へのショートカット</span>
+              </h2>
+            </div>
+            <div class="portal-shortcuts-grid">
+              <button type="button" class="portal-shortcut-btn" data-jump-tab="TIPS" data-jump-target="tips-pc">
+                <span class="portal-shortcut-num">① 初期設定</span>
+                <span class="portal-shortcut-sub">負荷・酔い・VC</span>
+              </button>
+              <button type="button" class="portal-shortcut-btn" data-jump-tab="TIPS" data-jump-target="tips-commands">
+                <span class="portal-shortcut-num">② 軽量化・視界</span>
+                <span class="portal-shortcut-sub">Lily's Tweaker</span>
+              </button>
+              <button type="button" class="portal-shortcut-btn" data-jump-tab="TIPS" data-jump-target="tips-map">
+                <span class="portal-shortcut-num">③ マップ・ピン</span>
+                <span class="portal-shortcut-sub">死体・迷子追跡</span>
+              </button>
+              <button type="button" class="portal-shortcut-btn" data-jump-tab="TIPS" data-jump-target="tips-build">
+                <span class="portal-shortcut-num">④ 建築・回収</span>
+                <span class="portal-shortcut-sub">ベッド・FT注意</span>
+              </button>
+              <button type="button" class="portal-shortcut-btn" data-jump-tab="TIPS" data-jump-target="tips-controls">
+                <span class="portal-shortcut-num">⑤ 基本・ペット</span>
+                <span class="portal-shortcut-sub">必須6操作・採取</span>
+              </button>
+              <button type="button" class="portal-shortcut-btn" data-jump-tab="TIPS" data-jump-target="tips-dino">
+                <span class="portal-shortcut-num">⑥ 恐竜・放浪</span>
+                <span class="portal-shortcut-sub">口笛・脱走対策</span>
+              </button>
+              <button type="button" class="portal-shortcut-btn" data-jump-tab="TIPS" data-jump-target="tips-mod-creatures">
+                <span class="portal-shortcut-num">⑦ おすすめ早見表</span>
+                <span class="portal-shortcut-sub">目的別1クリック</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4. サイトの使い方ガイド（初期閉じ） -->
+          <details class="guide-card" id="beginnerGuide">
+            <summary class="guide-summary">
+              <span class="guide-summary-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.5" r="0.6" fill="currentColor"></circle></svg><span>はじめての方へ：このサイトの使い方・見方</span></span>
+              <span class="guide-toggle-hint">クリックで開閉</span>
+            </summary>
+            <div class="guide-grid">
+              <div class="guide-step">
+                <div class="guide-step-title">① 英語名・日本語どちらでも検索OK</div>
+                <p class="guide-step-text">ゲーム内で見かけた英語名や「望遠鏡」「カワウソ」「収納」などの日本語で検索できます。<br />詳細画面の <strong>英語名コピー</strong> でコピーし、ゲーム内のエングラム検索に貼るとすぐ見つかります。</p>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-title">② 緑ボタン・青ボタンの見方</div>
+                <p class="guide-step-text">素材や作る場所の <span class="guide-chip-mod">MOD詳細</span> を押すと、今の画面を閉じずに<strong>最大2枚まで横にサブ画面</strong>が開きます。<br /><span class="guide-chip-wiki">Wiki ↗</span> を押すと ARK 公式日本語 Wiki が開きます。</p>
+              </div>
+              <div class="guide-step">
+                <div class="guide-step-title">③ 絞り込み・ピン留め・表示切替</div>
+                <p class="guide-step-text">「<strong>対象MOD</strong>」や <strong>実用のみ</strong> / <strong>生物系</strong> / <strong>スキン系</strong> で素早く絞り込めます。<br />よく使う項目は <strong>ピン留め</strong> や <strong>最近見た</strong> からすぐ呼び出せ、右上のボタンで <strong>ライト / ダーク表示</strong> を切替できます。</p>
+              </div>
+            </div>
+          </details>
         </div>
 
-        <!-- 3大カテゴリビジュアルカード（JSで実物アイコン4連＆件数を自動描画） -->
-        <div id="homeCategoryCards" class="home-cat-grid" aria-label="MODカテゴリ一覧"></div>
-
-        <!-- 注目の追加生物・便利アイテム ピックアップ（ランダム6枚ミニ図鑑） -->
-        <div id="homeFeaturedSection" class="home-featured-wrap hidden">
-          <div class="home-featured-subhead">
-            <h3 class="home-featured-heading">注目の追加生物・便利アイテム ピックアップ</h3>
-            <span class="home-featured-hint">クリックで詳細・テイム手順・レシピを表示</span>
-          </div>
-          <div id="homeFeaturedGrid" class="home-featured-grid"></div>
-        </div>
-
-        <!-- 第3層フッターアクション：目的別おすすめ早見表への直行ボタン -->
-        <div class="home-recommend-bar">
-          <button type="button" class="home-quick-btn home-quick-btn--accent" data-jump-tab="TIPS" data-jump-target="tips-mod-creatures">目的別おすすめ生物＆アイテム早見表を見る →</button>
-        </div>
-      </div>
-
-      <!-- 第4層：公式プレスキット案内 ＆ サイトの使い方ガイド（初期閉じ） -->
-      <div class="home-bottom-stack">
-        <div class="home-presskit-card">
-          <div class="home-presskit-left">
-            <div class="home-presskit-preview" aria-hidden="true">
-              <img src="assets/asa-official-logo.png" alt="" loading="lazy" />
+        <!-- 右サイドバー（約25%） -->
+        <aside class="home-sidebar" aria-label="クイックツール・導入MOD">
+          <!-- ピン留め -->
+          <div class="sidebar-card">
+            <div class="sidebar-card-head">
+              <h3 class="sidebar-card-title sidebar-card-title--pin">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><polygon points="12 2.8 14.9 8.7 21.4 9.6 16.7 14.2 17.8 20.7 12 17.6 6.2 20.7 7.3 14.2 2.6 9.6 9.1 8.7 12 2.8"></polygon></svg>
+                <span>ピン留め</span>
+              </h3>
+              <span id="homeSidebarPinCount" class="sidebar-count-pill">0件</span>
             </div>
-            <div class="home-presskit-body">
-              <h2 class="home-presskit-title">配信サムネイル・待機画面用のARK公式ロゴ・画像素材</h2>
-              <p class="home-presskit-desc">配信サムネイルや告知画像には、公式が公開しているプレスキット（透過ロゴ・キーアート・高画質スクリーンショット等）をダウンロードして利用できます。</p>
+            <div id="homeSidebarPins" class="sidebar-pins-grid">
+              <p class="sidebar-empty">詳細画面の「ピン留め」でよく見る生物やレシピを固定できます。</p>
             </div>
           </div>
-          <a
-            href="https://drive.google.com/drive/folders/1M5qxArhAqPXXl1DmiR5qdvKG-ncRNQ_k"
-            class="btn btn-primary home-presskit-btn"
-            target="_blank"
-            rel="noopener noreferrer"
-          >公式プレスキット（Googleドライブ）を開く ↗</a>
-        </div>
 
-        <details class="guide-card" id="beginnerGuide">
-          <summary class="guide-summary">
-            <span class="guide-summary-title"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.5" r="0.6" fill="currentColor"></circle></svg><span>はじめての方へ：このサイトの使い方・見方</span></span>
-            <span class="guide-toggle-hint">クリックで開閉</span>
-          </summary>
-          <div class="guide-grid">
-            <div class="guide-step">
-              <div class="guide-step-title">① 英語名・日本語どちらでも検索OK</div>
-              <p class="guide-step-text">ゲーム内で見かけた英語名や「望遠鏡」「カワウソ」「収納」などの日本語で検索できます。<br />詳細画面の <strong>英語名コピー</strong> でコピーし、ゲーム内のエングラム検索に貼るとすぐ見つかります。</p>
+          <!-- 最近見たアイテム -->
+          <div class="sidebar-card">
+            <div class="sidebar-card-head">
+              <h3 class="sidebar-card-title sidebar-card-title--recent">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15.5 14"></polyline></svg>
+                <span>最近見たアイテム</span>
+              </h3>
             </div>
-            <div class="guide-step">
-              <div class="guide-step-title">② 緑ボタン・青ボタンの見方</div>
-              <p class="guide-step-text">素材や作る場所の <span class="guide-chip-mod">MOD詳細</span> を押すと、今の画面を閉じずに<strong>最大2枚まで横にサブ画面</strong>が開きます。<br /><span class="guide-chip-wiki">Wiki ↗</span> を押すと ARK 公式日本語 Wiki が開きます。</p>
-            </div>
-            <div class="guide-step">
-              <div class="guide-step-title">③ 絞り込み・ピン留め・表示切替</div>
-              <p class="guide-step-text">「<strong>対象MOD</strong>」や <strong>実用のみ</strong> / <strong>生物系</strong> / <strong>スキン系</strong> で素早く絞り込めます。<br />よく使う項目は <strong>ピン留め</strong> や <strong>最近見た</strong> からすぐ呼び出せ、右上のボタンで <strong>ライト / ダーク表示</strong> を切替できます。</p>
+            <div id="homeSidebarRecents" class="sidebar-recents-list">
+              <p class="sidebar-empty">アイテム詳細を開くと履歴がここに並びます。</p>
             </div>
           </div>
-        </details>
+
+          <!-- サーバー導入中MOD -->
+          <div class="sidebar-card">
+            <div class="sidebar-card-head">
+              <h3 class="sidebar-card-title sidebar-card-title--mods">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <span>サーバー導入中MOD</span>
+              </h3>
+              <span id="homeSidebarModCount" class="sidebar-count-pill"></span>
+            </div>
+            <div id="homeSidebarMods" class="sidebar-mods-grid" aria-label="導入中MODアイコン一覧"></div>
+            <button type="button" class="sidebar-link-btn" data-jump-tab="MODS">導入中MOD一覧を見る →</button>
+          </div>
+
+          <!-- サーバー参加者向け案内（公式プレスキット） -->
+          <div class="sidebar-card">
+            <div class="sidebar-card-head">
+              <h3 class="sidebar-card-title sidebar-card-title--info">
+                <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>サーバー参加者向け案内</span>
+              </h3>
+            </div>
+            <p class="sidebar-empty">配信サムネ・待機画面に使えるARK公式の透過ロゴ・キーアート素材を配布しています。</p>
+            <a
+              href="https://drive.google.com/drive/folders/1M5qxArhAqPXXl1DmiR5qdvKG-ncRNQ_k"
+              class="sidebar-link-btn"
+              target="_blank"
+              rel="noopener noreferrer"
+            >公式プレスキット配布（ロゴ・素材DL） ↗</a>
+          </div>
+        </aside>
       </div>
     </section>
 
@@ -2162,6 +2150,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261206-11"></script>
+  <script src="app.js?v=20261211-1"></script>
 </body>
 </html>

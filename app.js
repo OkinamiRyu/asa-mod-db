@@ -120,6 +120,11 @@
     homeSearchInput: document.getElementById('homeSearchInput'),
     homeCategoryCards: document.getElementById('homeCategoryCards'),
     homeUserBar: document.getElementById('homeUserBar'),
+    homeSidebarPins: document.getElementById('homeSidebarPins'),
+    homeSidebarPinCount: document.getElementById('homeSidebarPinCount'),
+    homeSidebarRecents: document.getElementById('homeSidebarRecents'),
+    homeSidebarMods: document.getElementById('homeSidebarMods'),
+    homeSidebarModCount: document.getElementById('homeSidebarModCount'),
     homeFeaturedSection: document.getElementById('homeFeaturedSection'),
     homeFeaturedGrid: document.getElementById('homeFeaturedGrid'),
     shuffleFeaturedBtn: document.getElementById('shuffleFeaturedBtn'),
@@ -2918,49 +2923,88 @@
   }
 
   function renderHomeUserBar() {
-    if (!els.homeUserBar || !state.data) return;
-    const pinnedItems = [...state.pinnedKeys]
+    if (!state.data) return;
+    const allPinned = [...state.pinnedKeys]
       .map((k) => state.itemByKey.get(k))
-      .filter(Boolean)
-      .slice(0, 6);
+      .filter(Boolean);
+    const pinnedItems = allPinned.slice(0, 6);
     const recentItems = (state.recentKeys || [])
       .map((k) => state.itemByKey.get(k))
       .filter(Boolean)
-      .slice(0, 6);
+      .slice(0, 5);
 
-    if (pinnedItems.length === 0 && recentItems.length === 0) {
-      els.homeUserBar.innerHTML = '';
-      els.homeUserBar.classList.add('hidden');
-      return;
+    if (els.homeSidebarPinCount) {
+      els.homeSidebarPinCount.textContent = `${allPinned.length}件`;
+    }
+    if (els.homeSidebarPins) {
+      if (pinnedItems.length === 0) {
+        els.homeSidebarPins.className = 'sidebar-recents-list';
+        els.homeSidebarPins.innerHTML = '<p class="sidebar-empty">詳細画面の「ピン留め」でよく見る生物やレシピを固定できます。</p>';
+      } else {
+        els.homeSidebarPins.className = 'sidebar-pins-grid';
+        els.homeSidebarPins.innerHTML = pinnedItems
+          .map((item) => {
+            const iconUrl = sanitizeImageUrl(resolveIconUrl(item) || '');
+            const name = getDisplayJaName(item) || item.enName || '';
+            return `
+              <button type="button" class="sidebar-pin-item" data-home-item-idx="${item._globalIndex}" title="${escapeHtml(name)}">
+                ${iconUrl ? `<img src="${escapeHtml(iconUrl)}" alt="" loading="lazy" />` : ''}
+                <span class="sidebar-pin-name">${escapeHtml(name)}</span>
+              </button>`;
+          })
+          .join('');
+      }
     }
 
-    const renderChip = (item) => {
-      const iconUrl = sanitizeImageUrl(resolveIconUrl(item) || '');
-      const name = getDisplayJaName(item) || item.enName || '';
-      return `
-        <button type="button" class="home-user-chip" data-home-item-idx="${item._globalIndex}" title="${escapeHtml(name)}">
-          ${iconUrl ? `<img src="${escapeHtml(iconUrl)}" alt="" class="home-user-chip-icon" loading="lazy" />` : ''}
-          <span class="home-user-chip-name">${escapeHtml(name)}</span>
-        </button>`;
-    };
+    if (els.homeSidebarRecents) {
+      if (recentItems.length === 0) {
+        els.homeSidebarRecents.innerHTML = '<p class="sidebar-empty">アイテム詳細を開くと履歴がここに並びます。</p>';
+      } else {
+        els.homeSidebarRecents.innerHTML = recentItems
+          .map((item) => {
+            const iconUrl = sanitizeImageUrl(resolveIconUrl(item) || '');
+            const name = getDisplayJaName(item) || item.enName || '';
+            return `
+              <button type="button" class="sidebar-recent-item" data-home-item-idx="${item._globalIndex}" title="${escapeHtml(name)}">
+                ${iconUrl ? `<img src="${escapeHtml(iconUrl)}" alt="" loading="lazy" />` : ''}
+                <span class="sidebar-pin-name">${escapeHtml(name)}</span>
+              </button>`;
+          })
+          .join('');
+      }
+    }
+  }
 
-    const rows = [];
-    if (pinnedItems.length > 0) {
-      rows.push(`
-        <div class="home-user-row">
-          <span class="home-user-label">${uiIcon('starFilled')}<span>ピン留め</span></span>
-          ${pinnedItems.map(renderChip).join('')}
-        </div>`);
+  function renderHomeSidebarMods() {
+    if (!state.data || !els.homeSidebarMods) return;
+    const installed = state.data.installedMods || [];
+    const sheets = state.data.modSheets || [];
+    if (els.homeSidebarModCount) {
+      els.homeSidebarModCount.textContent = `${installed.length}件`;
     }
-    if (recentItems.length > 0) {
-      rows.push(`
-        <div class="home-user-row">
-          <span class="home-user-label">${uiIcon('clock')}<span>最近見た</span></span>
-          ${recentItems.map(renderChip).join('')}
-        </div>`);
+    const tiles = [];
+    const usedUrls = new Set();
+    for (const sheet of sheets) {
+      const items = sheet.items || [];
+      let repUrl = '';
+      for (const it of items) {
+        const u = sanitizeImageUrl(resolveIconUrl(it) || '');
+        if (u && !usedUrls.has(u)) {
+          repUrl = u;
+          break;
+        }
+      }
+      if (!repUrl && state.icons && state.icons[sheet.name] && state.icons[sheet.name]._default) {
+        repUrl = sanitizeImageUrl(state.icons[sheet.name]._default);
+      }
+      if (!repUrl) continue;
+      usedUrls.add(repUrl);
+      tiles.push(`
+        <button type="button" class="sidebar-mod-tile" data-jump-tab="${escapeHtml(sheet.id)}" title="${escapeHtml(sheet.name)}（${items.length}件）">
+          <img src="${escapeHtml(repUrl)}" alt="${escapeHtml(sheet.name)}" loading="lazy" />
+        </button>`);
     }
-    els.homeUserBar.innerHTML = rows.join('');
-    els.homeUserBar.classList.remove('hidden');
+    els.homeSidebarMods.innerHTML = tiles.join('');
   }
 
   function extractFeaturedPoint(item) {
@@ -3136,11 +3180,12 @@
         .join('');
     }
 
-    // 3. Random Featured 6 Mini Encyclopedia Cards
-    renderRandomFeatured();
+    // 3. Curated 6 Showcase Cards (initial load)
+    renderRandomFeatured(true);
 
-    // 4. Pinned & Recent User Bar
+    // 4. Right Sidebar: Pinned, Recent, and Installed MODs grid
     renderHomeUserBar();
+    renderHomeSidebarMods();
   }
 
   function shuffleArray(list) {
@@ -3152,7 +3197,7 @@
     return arr;
   }
 
-  function renderRandomFeatured() {
+  function renderRandomFeatured(useCuratedDefault = false) {
     if (!state.data || !els.homeFeaturedSection || !els.homeFeaturedGrid) return;
     const allItems = [...state.allItemsByGlobalIndex.values()];
     const getSafeIcon = (item) => sanitizeImageUrl(resolveIconUrl(item) || '');
@@ -3165,59 +3210,76 @@
     );
     if (eligible.length === 0) return;
 
-    const prevIds = state.lastFeaturedIds || new Set();
     const chosen = [];
     const usedIdx = new Set();
     const usedMods = new Set();
 
-    const pickFromBucket = (typeKey, quota) => {
-      const bucket = shuffleArray(
-        eligible.filter((it) => (it._itemType || it._sheetType) === typeKey)
-      );
-      const passes = [
-        (it) => !usedIdx.has(it._globalIndex) && !usedMods.has(it._modId) && !prevIds.has(it._globalIndex),
-        (it) => !usedIdx.has(it._globalIndex) && !usedMods.has(it._modId),
-        (it) => !usedIdx.has(it._globalIndex) && !prevIds.has(it._globalIndex),
-        (it) => !usedIdx.has(it._globalIndex),
+    if (useCuratedDefault) {
+      const curatedMatchers = [
+        (it) => /wyvern_pet_tek/i.test(it.assetName || '') || (it.jaName || '').includes('TEKワイバーン'),
+        (it) => /superspyglassplus/i.test(it.assetName || '') || /super spyglass plus/i.test(it.enName || ''),
+        (it) => /arknav/i.test(it._modName || '') || /arknav/i.test(it.assetName || ''),
+        (it) => /personal_grave/i.test(it.assetName || '') || (it.jaName || '').includes('個人用の墓石'),
+        (it) => /^redpanda_character_bp$/i.test(it.assetName || '') || (it.jaName || '').startsWith('レッサーパンダ'),
+        (it) => /muchstuffpack/i.test(it._modName || ''),
       ];
-      let pickedCount = 0;
-      for (const pred of passes) {
-        if (pickedCount >= quota) break;
-        for (const it of bucket) {
-          if (pickedCount >= quota) break;
-          if (pred(it)) {
-            chosen.push(it);
-            usedIdx.add(it._globalIndex);
-            usedMods.add(it._modId);
-            pickedCount++;
-          }
-        }
-      }
-    };
-
-    // 生物 3枠 + アイテム・設備・サドル 2枠 + スキン 1枠
-    pickFromBucket('creature', 3);
-    pickFromBucket('item', 2);
-    pickFromBucket('cosmetic', 1);
-
-    // 万一6件未満の場合は全体から補完
-    if (chosen.length < 6) {
-      for (const it of shuffleArray(eligible)) {
-        if (chosen.length >= 6) break;
-        if (!usedIdx.has(it._globalIndex)) {
-          chosen.push(it);
-          usedIdx.add(it._globalIndex);
+      for (const pred of curatedMatchers) {
+        const hit = eligible.find((it) => !usedIdx.has(it._globalIndex) && pred(it));
+        if (hit) {
+          chosen.push(hit);
+          usedIdx.add(hit._globalIndex);
+          usedMods.add(hit._modId);
         }
       }
     }
 
-    const finalSix = shuffleArray(chosen);
+    if (chosen.length < 6) {
+      const prevIds = state.lastFeaturedIds || new Set();
+      const pickFromBucket = (typeKey, quota) => {
+        const bucket = shuffleArray(
+          eligible.filter((it) => (it._itemType || it._sheetType) === typeKey)
+        );
+        const passes = [
+          (it) => !usedIdx.has(it._globalIndex) && !usedMods.has(it._modId) && !prevIds.has(it._globalIndex),
+          (it) => !usedIdx.has(it._globalIndex) && !usedMods.has(it._modId),
+          (it) => !usedIdx.has(it._globalIndex) && !prevIds.has(it._globalIndex),
+          (it) => !usedIdx.has(it._globalIndex),
+        ];
+        let pickedCount = 0;
+        for (const pred of passes) {
+          if (pickedCount >= quota || chosen.length >= 6) break;
+          for (const it of bucket) {
+            if (pickedCount >= quota || chosen.length >= 6) break;
+            if (pred(it)) {
+              chosen.push(it);
+              usedIdx.add(it._globalIndex);
+              usedMods.add(it._modId);
+              pickedCount++;
+            }
+          }
+        }
+      };
+      pickFromBucket('creature', 3);
+      pickFromBucket('item', 2);
+      pickFromBucket('cosmetic', 1);
+      if (chosen.length < 6) {
+        for (const it of shuffleArray(eligible)) {
+          if (chosen.length >= 6) break;
+          if (!usedIdx.has(it._globalIndex)) {
+            chosen.push(it);
+            usedIdx.add(it._globalIndex);
+          }
+        }
+      }
+    }
+
+    const finalSix = useCuratedDefault ? chosen.slice(0, 6) : shuffleArray(chosen).slice(0, 6);
     state.lastFeaturedIds = new Set(finalSix.map((it) => it._globalIndex));
 
     const typeMetaMap = {
-      creature: { label: '生物', cls: 'home-featured-type--creature' },
-      item: { label: 'アイテム', cls: 'home-featured-type--item' },
-      cosmetic: { label: 'スキン', cls: 'home-featured-type--cosmetic' },
+      creature: { label: '生物', cls: 'portal-pickup-tag--creature' },
+      item: { label: 'アイテム', cls: 'portal-pickup-tag--item' },
+      cosmetic: { label: 'スキン', cls: 'portal-pickup-tag--cosmetic' },
     };
 
     els.homeFeaturedGrid.innerHTML = finalSix
@@ -3228,17 +3290,18 @@
         const tMeta = typeMetaMap[tKey] || typeMetaMap.item;
         const point = extractFeaturedPoint(item);
         return `
-          <button type="button" class="home-featured-card" data-home-item-idx="${item._globalIndex}">
-            <span class="home-featured-thumb">
+          <button type="button" class="portal-pickup-card" data-home-item-idx="${item._globalIndex}">
+            <span class="portal-pickup-media">
               <img src="${escapeHtml(iconUrl)}" alt="${escapeHtml(title)}" loading="lazy" />
             </span>
-            <span class="home-featured-body">
-              <span class="home-featured-name">${escapeHtml(title)}</span>
-              <span class="home-featured-badges">
-                <span class="home-featured-type ${tMeta.cls}">${escapeHtml(tMeta.label)}</span>
-                <span class="home-featured-mod">${escapeHtml(item._modName || '')}</span>
+            <span class="portal-pickup-body">
+              <span class="portal-pickup-title">${escapeHtml(title)}</span>
+              <span class="portal-pickup-meta">
+                <span class="portal-pickup-tag ${tMeta.cls}">${escapeHtml(tMeta.label)}</span>
+                <span class="portal-pickup-tag">${escapeHtml(item._modName || '')}</span>
               </span>
-              <span class="home-featured-point">${escapeHtml(point)}</span>
+              <span class="portal-pickup-desc">${escapeHtml(point)}</span>
+              <span class="portal-pickup-cta">詳細を見る</span>
             </span>
           </button>`;
       })
