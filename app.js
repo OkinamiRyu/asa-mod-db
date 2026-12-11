@@ -3216,12 +3216,12 @@
 
     if (useCuratedDefault) {
       const curatedMatchers = [
-        (it) => /wyvern_pet_tek/i.test(it.assetName || '') || (it.jaName || '').includes('TEKワイバーン'),
+        (it) => /^wyvern_pet_tek_character_bp$/i.test(it.assetName || '') || (it.jaName || '').includes('ペット・TEKワイバーン'),
         (it) => /superspyglassplus/i.test(it.assetName || '') || /super spyglass plus/i.test(it.enName || ''),
         (it) => /arknav/i.test(it._modName || '') || /arknav/i.test(it.assetName || ''),
         (it) => /personal_grave/i.test(it.assetName || '') || (it.jaName || '').includes('個人用の墓石'),
         (it) => /^redpanda_character_bp$/i.test(it.assetName || '') || (it.jaName || '').startsWith('レッサーパンダ'),
-        (it) => /muchstuffpack/i.test(it._modName || ''),
+        (it) => /muchstuffpack/i.test(it._modName || '') || /muchstuffpack/i.test(it._modId || '') || /wall'n'floor/i.test(it._modName || ''),
       ];
       for (const pred of curatedMatchers) {
         const hit = eligible.find((it) => !usedIdx.has(it._globalIndex) && pred(it));
