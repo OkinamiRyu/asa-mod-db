@@ -2,7 +2,7 @@
   'use strict';
 
   const PAGE_SIZE = 80;
-  const THEME_STORAGE_KEY = 'asa_mod_db_theme_v3';
+  const THEME_STORAGE_KEY = 'asa_mod_db_theme_v4';
   const PIN_STORAGE_KEY = 'asa_mod_db_pins';
   const RECENT_STORAGE_KEY = 'asa_mod_db_recent';
   const TIPS_DEVICE_STORAGE_KEY = 'asa_mod_db_tips_device';
@@ -296,7 +296,7 @@
   }
 
   function getCurrentTheme() {
-    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
   }
 
   function updateThemeButton() {

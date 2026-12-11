@@ -42,15 +42,15 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #1c2127;
-  --surface: #242a32;
-  --surface-subtle: #2d353f;
-  --card-hover: #29303a;
-  --border: #37414d;
-  --border-strong: #4a5666;
-  --text: #f3f5f7;
-  --text-secondary: #c7cfd8;
-  --text-muted: #8e99a6;
+  --bg: #151921;
+  --surface: #1e2430;
+  --surface-subtle: #272f3d;
+  --card-hover: #242c3a;
+  --border: #333e4f;
+  --border-strong: #46546b;
+  --text: #f4f7fb;
+  --text-secondary: #d5dde7;
+  --text-muted: #97a4b6;
   --accent: #3cc089;
   --accent-hover: #50cf9a;
   --accent-soft: rgba(60, 192, 137, 0.14);
@@ -137,8 +137,8 @@ h3 {
 }
 
 :root[data-theme="dark"] .site-header {
-  background: #161a1f;
-  border-bottom-color: #2b333d;
+  background: #10141b;
+  border-bottom-color: #283241;
 }
 
 .header-inner {
@@ -7622,20 +7622,20 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 
 :root[data-theme="dark"] #homeSection .home-hero-search-form .search-input {
-  background: #242a32;
-  color: #f3f5f7;
-  border-color: #4a5666;
+  background: #1e2430;
+  color: #f4f7fb;
+  border-color: #46546b;
 }
 
 :root[data-theme="dark"] #homeSection .home-hero-search-form .search-input::placeholder,
 :root[data-theme="dark"] #homeSection .home-hero-search-form .search-icon {
-  color: #8e99a6;
+  color: #97a4b6;
 }
 
 :root[data-theme="dark"] #homeSection .home-search-kbd {
-  border-color: #4a5666;
-  background: #2d353f;
-  color: #c7cfd8;
+  border-color: #46546b;
+  background: #272f3d;
+  color: #d5dde7;
 }
 
 /* Monochrome Flat Quick Chips (No 5-Color Rainbow Pills) */
@@ -7878,5 +7878,303 @@ input[type="search"]::-webkit-search-cancel-button {
 
   .portal-step-content {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ============================================================
+   Mobile Font-Size Floor & Legibility Boost (720px / 640px ONLY)
+   PC (721px+) completely untouched; compact padding/gaps preserved.
+   ============================================================ */
+@media (max-width: 720px) {
+  html {
+    font-size: 16px;
+  }
+
+  /* 1. Header & Tab Bar */
+  .brand,
+  .brand > div {
+    min-width: 0;
+  }
+
+  .brand-title {
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .theme-toggle-btn {
+    font-size: 13.5px;
+    min-height: 34px;
+    padding: 4px 10px;
+  }
+
+  .tab-btn {
+    font-size: 14.5px;
+    min-height: 40px;
+    padding: 7px 11px;
+  }
+
+  .tab-count {
+    font-size: 12.5px;
+  }
+
+  /* 2. Top Page (Hero, Start Guide, Pickup, 7 Shortcuts, Guide, Sidebar) */
+  #homeSection .home-hero-title {
+    font-size: 18.5px;
+    line-height: 1.32;
+  }
+
+  #homeSection .home-hero-desc {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  #homeSection .home-hero-stat,
+  #homeSection .home-hero-updated {
+    font-size: 12.5px;
+  }
+
+  #homeSection .home-hero-search-form .home-search-submit {
+    font-size: 14.5px;
+  }
+
+  #homeSection .home-hero-tag-btn {
+    font-size: 13.5px;
+    padding: 6px 11px;
+  }
+
+  .home-portal-title {
+    font-size: 18px;
+  }
+
+  .m-sub-paren {
+    font-size: 14px;
+  }
+
+  .portal-step-num {
+    font-size: 14px;
+  }
+
+  .portal-step-heading {
+    font-size: 16px;
+  }
+
+  .portal-step-link {
+    font-size: 15px;
+    line-height: 1.45;
+    padding: 8px 6px;
+  }
+
+  .portal-step-chevron {
+    font-size: 18px;
+  }
+
+  .home-toc-open-btn {
+    font-size: 13.5px;
+    min-height: 34px;
+    padding: 5px 10px;
+  }
+
+  .portal-pickup-media {
+    height: 80px;
+    aspect-ratio: auto;
+  }
+
+  .portal-pickup-title {
+    font-size: 14.5px;
+    line-height: 1.32;
+    -webkit-line-clamp: 2;
+  }
+
+  .portal-pickup-mod {
+    font-size: 12.5px;
+  }
+
+  .portal-pickup-desc {
+    font-size: 13px;
+    line-height: 1.38;
+    -webkit-line-clamp: 2;
+  }
+
+  .portal-idx-no {
+    font-size: 13.5px;
+  }
+
+  .portal-shortcut-num {
+    font-size: 15px;
+  }
+
+  .portal-shortcut-sub {
+    font-size: 13px;
+  }
+
+  .guide-summary,
+  .guide-step-title {
+    font-size: 15px;
+  }
+
+  .guide-step-text {
+    font-size: 14px;
+  }
+
+  .sidebar-card-title {
+    font-size: 15.5px;
+  }
+
+  .sidebar-pin-item,
+  .sidebar-recent-item,
+  .sidebar-link-btn,
+  .sidebar-empty {
+    font-size: 14px;
+  }
+
+  /* 3. Items, Installed MODs, Tips, FAQ, Rules, Detail Modal */
+  .rules-heading,
+  .tips-section-title,
+  .faq-group-title {
+    font-size: 18px;
+  }
+
+  .rules-subtext {
+    font-size: 14px;
+  }
+
+  .tips-acc-summary,
+  .faq-question,
+  .detail-ability-summary {
+    font-size: 15.5px;
+  }
+
+  .tips-acc-meta {
+    font-size: 12.5px;
+  }
+
+  body,
+  .tips-acc-body,
+  .faq-answer,
+  .tips-step-desc,
+  .tips-item-text,
+  .tips-list,
+  .tips-steps,
+  .rule-val,
+  .mod-card-desc {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .tips-toc-link,
+  .quick-chip {
+    font-size: 13.5px;
+  }
+
+  .tips-table th,
+  .tips-table td {
+    font-size: 14px;
+  }
+
+  #tips-mod-creatures .tips-table td {
+    font-size: 14.5px;
+  }
+
+  .tips-cmd-code {
+    font-size: 13.5px;
+  }
+
+  .mod-select-btn {
+    font-size: 15px;
+  }
+
+  .result-bar {
+    font-size: 13.5px;
+  }
+
+  .item-ja {
+    font-size: 16px;
+  }
+
+  .item-en {
+    font-size: 13px;
+  }
+
+  .mini-copy-btn {
+    font-size: 12.5px;
+  }
+
+  .item-desc {
+    font-size: 14.5px;
+  }
+
+  .tag {
+    font-size: 12.5px;
+  }
+
+  .mod-card-title {
+    font-size: 16.5px;
+  }
+
+  .mod-type-badge,
+  .cf-badge {
+    font-size: 12.5px;
+  }
+
+  .jump-mod-btn,
+  .cf-link {
+    font-size: 14px;
+  }
+
+  .modal-title {
+    font-size: 17px;
+  }
+
+  .modal-mod-tag,
+  .modal-en-name,
+  .modal-en-row .copy-btn,
+  .modal-en-row .share-btn,
+  .modal-en-row .pin-btn,
+  .detail-label {
+    font-size: 13px;
+  }
+
+  .detail-desc-box,
+  .detail-value,
+  .detail-ability-content,
+  .taming-step-text {
+    font-size: 15px;
+  }
+
+  .ref-chip,
+  .mat-row {
+    font-size: 14px;
+  }
+
+  .scroll-top-btn {
+    font-size: 13.5px;
+  }
+
+  /* Strictly preserve iOS 16px anti-zoom on all inputs */
+  input,
+  select,
+  textarea,
+  .search-input,
+  #homeSection .home-hero-search-form .search-input {
+    font-size: 16px !important;
+  }
+}
+
+@media (max-width: 640px) {
+  html {
+    font-size: 16px;
+  }
+
+  .brand-title {
+    font-size: 16px;
+  }
+
+  .tips-section-card,
+  .tips-acc-item,
+  #tips-mod-creatures,
+  .faq-item {
+    scroll-margin-top: 100px;
   }
 }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-theme="light">
+<html lang="ja" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -13,14 +13,14 @@
   <script>
     (function () {
       try {
-        var saved = localStorage.getItem('asa_mod_db_theme_v3');
-        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+        var saved = localStorage.getItem('asa_mod_db_theme_v4');
+        document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark';
       } catch (e) {
-        document.documentElement.dataset.theme = 'light';
+        document.documentElement.dataset.theme = 'dark';
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261211-8" />
+  <link rel="stylesheet" href="styles.css?v=20261211-9" />
 </head>
 <body>
   <header class="site-header">
@@ -37,7 +37,7 @@
       <div class="header-meta">
         <span id="statBadge" class="meta-pill">読み込み中...</span>
         <span id="updatedBadge" class="meta-date"></span>
-        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="ダークモードに切替" aria-pressed="false" title="ライトモード / ダークモード切替"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span>ダーク</span></button>
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="ライトモードに切替" aria-pressed="true" title="ライトモード / ダークモード切替"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg><span>ライト</span></button>
       </div>
     </div>
     <nav class="tab-bar" aria-label="表示切替">
@@ -2142,6 +2142,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261211-8"></script>
+  <script src="app.js?v=20261211-9"></script>
 </body>
 </html>
