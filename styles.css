@@ -5720,6 +5720,11 @@ a.apply-target-chip:hover {
   background: rgba(18, 22, 32, 0.86);
   color: #f8fafc;
   font-size: 0.86rem;
+  transition: border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+
+#homeSection .home-hero-search-form .search-input:hover {
+  border-color: var(--accent-border);
 }
 
 #homeSection .home-hero-search-form .search-input::placeholder {
@@ -5772,13 +5777,17 @@ a.apply-target-chip:hover {
   font-size: 0.76rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out);
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
 #homeSection .home-hero-tag-btn:hover {
   border-color: var(--accent);
   background: rgba(35, 44, 63, 0.96);
   color: #ffffff;
+}
+
+#homeSection .home-hero-tag-btn:active {
+  transform: scale(0.985);
 }
 
 #homeSection .home-hero-tag-btn--creature .ui-icon { color: #3fb984; }
@@ -5979,13 +5988,17 @@ a.apply-target-chip:hover {
   text-align: left;
   padding: 0;
   cursor: pointer;
-  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
 #homeSection .portal-pickup-card:hover {
   border-color: var(--accent);
   background: var(--card-hover);
-  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--accent-border);
+}
+
+#homeSection .portal-pickup-card:active {
+  transform: scale(0.985);
 }
 
 .portal-pickup-media {
@@ -6093,6 +6106,10 @@ a.apply-target-chip:hover {
 .portal-pickup-card:hover .portal-pickup-cta {
   border-color: var(--accent);
   background: var(--accent);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .portal-pickup-card:hover .portal-pickup-cta {
   color: #0b121c;
 }
 
@@ -6114,12 +6131,16 @@ a.apply-target-chip:hover {
   color: var(--text);
   text-align: left;
   cursor: pointer;
-  transition: border-color 130ms var(--ease-out), background-color 130ms var(--ease-out);
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
 .portal-shortcut-btn:hover {
   border-color: var(--accent);
   background: var(--card-hover);
+}
+
+.portal-shortcut-btn:active {
+  transform: scale(0.985);
 }
 
 .portal-shortcut-num {
@@ -6316,12 +6337,16 @@ a.apply-target-chip:hover {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
-  transition: border-color 120ms var(--ease-out), background-color 120ms var(--ease-out);
+  transition: border-color 140ms var(--ease-out), background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
 }
 
 .sidebar-link-btn:hover {
   border-color: var(--accent);
   background: var(--card-hover);
+}
+
+.sidebar-link-btn:active {
+  transform: scale(0.985);
 }
 
 /* Responsive Portal Breakpoints */
