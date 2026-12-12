@@ -8178,3 +8178,29 @@ input[type="search"]::-webkit-search-cancel-button {
     scroll-margin-top: 100px;
   }
 }
+
+/* ============================================================
+   PC Portal Top Spacing & Start Guide / Sidebar Top Alignment
+   ============================================================ */
+#homeSection {
+  gap: 0;
+}
+
+#homeSection .home-hero {
+  margin-bottom: 16px;
+}
+
+@media (min-width: 1025px) {
+  .home-portal-main > .home-portal-section:first-child {
+    gap: 10px;
+  }
+
+  .home-portal-main > .home-portal-section:first-child > .home-portal-head {
+    height: 32px;
+    align-items: center;
+  }
+
+  .home-sidebar {
+    margin-top: 42px;
+  }
+}
