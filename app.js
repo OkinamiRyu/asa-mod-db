@@ -2696,7 +2696,7 @@
     syncFeaturedAutoplay();
   }
 
-  function openDetailModal(item) {
+  function openDetailModal(item, opts = {}) {
     state.mainItem = item;
     state.sub1Item = null;
     state.sub2Stack = [];
@@ -2714,6 +2714,16 @@
 
     els.detailModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    if (!opts.skipHistory && !isRestoringHistory && historyInitialized) {
+      const itemHash = buildItemHash(item);
+      if (window.location.hash !== itemHash) {
+        history.pushState(
+          { page: state.activeTab || 'HOME', itemHash },
+          '',
+          buildRouteUrl(itemHash)
+        );
+      }
+    }
     syncFeaturedAutoplay();
   }
 
@@ -2826,18 +2836,44 @@
     els.detailModal.classList.add('hidden');
     document.body.style.overflow = '';
     if (!isRestoringHistory && window.location.hash.startsWith('#item=')) {
+      const tabHash = buildTabHash(state.activeTab || 'HOME');
       history.replaceState(
-        { page: state.activeTab || 'ALL' },
+        { page: state.activeTab || 'HOME', hash: tabHash },
         '',
-        window.location.pathname + window.location.search
+        buildRouteUrl(tabHash)
       );
     }
     syncFeaturedAutoplay();
   }
 
-  function buildShareUrl(item) {
+  function buildTabHash(tabId) {
+    if (!tabId || tabId === 'HOME') return '';
+    if (tabId === 'ALL') return '#items';
+    if (tabId === 'INSTALLED') return '#mods';
+    if (tabId === 'TIPS') return '#guide';
+    if (tabId === 'FAQ') return '#faq';
+    if (tabId === 'RULES') return '#rules';
+    if (isGroupTab(tabId)) {
+      return `#group/${encodeURIComponent(getGroupTypeFromTab(tabId))}`;
+    }
+    const modTypeParsed = parseModTypeTab(tabId);
+    if (modTypeParsed) {
+      return `#mod/${encodeURIComponent(modTypeParsed.type)}/${encodeURIComponent(modTypeParsed.sheetId)}`;
+    }
+    return `#mod/${encodeURIComponent(tabId)}`;
+  }
+
+  function buildRouteUrl(hash) {
+    return `${window.location.pathname}${window.location.search}${hash || ''}`;
+  }
+
+  function buildItemHash(item) {
     const key = item.assetName || String(item.index);
-    const hash = `#item=${encodeURIComponent(item._modId)}/${encodeURIComponent(key)}`;
+    return `#item=${encodeURIComponent(item._modId)}/${encodeURIComponent(key)}`;
+  }
+
+  function buildShareUrl(item) {
+    const hash = buildItemHash(item);
     return `${window.location.origin}${window.location.pathname}${hash}`;
   }
 
@@ -2896,45 +2932,145 @@
     }
   }
 
+  function safeDecodeHashPart(str) {
+    try {
+      return decodeURIComponent(str);
+    } catch {
+      return '';
+    }
+  }
+
+  function fallbackToHomeOnInvalidRoute(message) {
+    if (!els.detailModal.classList.contains('hidden')) {
+      closeDetailModal();
+    }
+    switchTab('HOME', { skipHistory: true });
+    history.replaceState({ page: 'HOME', hash: '' }, '', buildRouteUrl(''));
+    if (message) {
+      showToast(message);
+    }
+  }
+
   function openItemFromHash() {
     const hash = window.location.hash || '';
+    if (!hash || hash === '#' || hash === '#home') {
+      if (!els.detailModal.classList.contains('hidden')) closeDetailModal();
+      switchTab('HOME', { skipHistory: true });
+      history.replaceState({ page: 'HOME', hash: '' }, '', buildRouteUrl(''));
+      return;
+    }
+    if (hash === '#items') {
+      if (!els.detailModal.classList.contains('hidden')) closeDetailModal();
+      switchTab('ALL', { skipHistory: true });
+      history.replaceState({ page: 'ALL', hash: '#items' }, '', buildRouteUrl('#items'));
+      return;
+    }
+    if (hash === '#mods') {
+      if (!els.detailModal.classList.contains('hidden')) closeDetailModal();
+      switchTab('INSTALLED', { skipHistory: true });
+      history.replaceState({ page: 'INSTALLED', hash: '#mods' }, '', buildRouteUrl('#mods'));
+      return;
+    }
+    if (hash === '#rules') {
+      if ((state.data.serverRules || []).length === 0) {
+        fallbackToHomeOnInvalidRoute('現在このページは公開されていません');
+        return;
+      }
+      if (!els.detailModal.classList.contains('hidden')) closeDetailModal();
+      switchTab('RULES', { skipHistory: true });
+      history.replaceState({ page: 'RULES', hash: '#rules' }, '', buildRouteUrl('#rules'));
+      return;
+    }
     if (hash === '#guide' || hash === '#tips') {
+      if (!els.detailModal.classList.contains('hidden')) closeDetailModal();
       switchTab('TIPS', { skipHistory: true });
-      history.replaceState({ page: state.activeTab }, '', window.location.href);
+      history.replaceState({ page: 'TIPS', hash }, '', buildRouteUrl(hash));
       return;
     }
     if (hash.startsWith('#tips-')) {
+      if (!els.detailModal.classList.contains('hidden')) closeDetailModal();
       switchTab('TIPS', { skipHistory: true });
-      history.replaceState({ page: state.activeTab }, '', window.location.href);
+      history.replaceState({ page: 'TIPS', hash }, '', buildRouteUrl(hash));
       scrollToTipsTarget(hash.slice(1));
       return;
     }
     if (hash === '#faq') {
+      if (!els.detailModal.classList.contains('hidden')) closeDetailModal();
       switchTab('FAQ', { skipHistory: true });
-      history.replaceState({ page: state.activeTab }, '', window.location.href);
+      history.replaceState({ page: 'FAQ', hash: '#faq' }, '', buildRouteUrl('#faq'));
       return;
     }
     if (hash.startsWith('#faq-')) {
+      if (!els.detailModal.classList.contains('hidden')) closeDetailModal();
       switchTab('FAQ', { skipHistory: true });
-      history.replaceState({ page: state.activeTab }, '', window.location.href);
+      history.replaceState({ page: 'FAQ', hash }, '', buildRouteUrl(hash));
       scrollToFaqTarget(hash.slice(1));
       return;
     }
-    if (!hash.startsWith('#item=')) return;
-    const raw = hash.slice(6);
-    const slashIdx = raw.indexOf('/');
-    if (slashIdx === -1) return;
-    const modId = decodeURIComponent(raw.slice(0, slashIdx));
-    const key = decodeURIComponent(raw.slice(slashIdx + 1));
-    const sheet = (state.data.modSheets || []).find((s) => s.id === modId);
-    if (!sheet) return;
-    const item = sheet.items.find(
-      (i) => (i.assetName && i.assetName.toLowerCase() === key.toLowerCase()) || String(i.index) === key
-    );
-    if (!item) return;
-    switchTab(sheet.id, { skipHistory: true });
-    history.replaceState({ page: state.activeTab }, '', window.location.href);
-    openDetailModal(item);
+    if (hash.startsWith('#group/')) {
+      const groupType = safeDecodeHashPart(hash.slice(7));
+      if (!groupType || !MOD_GROUPS[groupType]) {
+        fallbackToHomeOnInvalidRoute('指定されたカテゴリが見つかりませんでした');
+        return;
+      }
+      if (!els.detailModal.classList.contains('hidden')) closeDetailModal();
+      const targetTab = `${MOD_GROUP_PREFIX}${groupType}`;
+      switchTab(targetTab, { skipHistory: true });
+      history.replaceState({ page: targetTab, hash }, '', buildRouteUrl(hash));
+      return;
+    }
+    if (hash.startsWith('#mod/')) {
+      const rest = hash.slice(5);
+      const slashIdx = rest.indexOf('/');
+      let targetTab = '';
+      if (slashIdx !== -1) {
+        const type = safeDecodeHashPart(rest.slice(0, slashIdx));
+        const sheetId = safeDecodeHashPart(rest.slice(slashIdx + 1));
+        if (MOD_GROUPS[type] && (state.data.modSheets || []).some((s) => s.id === sheetId)) {
+          targetTab = `${MODTYPE_PREFIX}${type}:${sheetId}`;
+        }
+      } else {
+        const sheetId = safeDecodeHashPart(rest);
+        if ((state.data.modSheets || []).some((s) => s.id === sheetId)) {
+          targetTab = sheetId;
+        }
+      }
+      if (!targetTab) {
+        fallbackToHomeOnInvalidRoute('指定されたMODページが見つかりませんでした');
+        return;
+      }
+      if (!els.detailModal.classList.contains('hidden')) closeDetailModal();
+      switchTab(targetTab, { skipHistory: true });
+      history.replaceState({ page: targetTab, hash }, '', buildRouteUrl(hash));
+      return;
+    }
+    if (hash.startsWith('#item=')) {
+      const raw = hash.slice(6);
+      const slashIdx = raw.indexOf('/');
+      if (slashIdx === -1) {
+        fallbackToHomeOnInvalidRoute('指定されたアイテムが見つかりませんでした');
+        return;
+      }
+      const modId = safeDecodeHashPart(raw.slice(0, slashIdx));
+      const key = safeDecodeHashPart(raw.slice(slashIdx + 1));
+      const sheet = (state.data.modSheets || []).find((s) => s.id === modId);
+      if (!sheet) {
+        fallbackToHomeOnInvalidRoute('指定されたアイテムが見つかりませんでした（非公開または存在しないページです）');
+        return;
+      }
+      const item = sheet.items.find(
+        (i) => (i.assetName && i.assetName.toLowerCase() === key.toLowerCase()) || String(i.index) === key
+      );
+      if (!item) {
+        fallbackToHomeOnInvalidRoute('指定されたアイテムが見つかりませんでした（非公開または存在しないページです）');
+        return;
+      }
+      switchTab(sheet.id, { skipHistory: true });
+      history.replaceState({ page: state.activeTab, itemHash: hash }, '', buildRouteUrl(hash));
+      openDetailModal(item, { skipHistory: true });
+      return;
+    }
+    fallbackToHomeOnInvalidRoute('指定されたページが見つかりませんでした');
   }
 
   function renderHomeUserBar() {
@@ -3750,9 +3886,11 @@
     state.visibleLimit = PAGE_SIZE;
     state.quickFilter = '';
 
-    if (!opts.skipHistory && !isRestoringHistory && historyInitialized && prevTab !== target) {
-      const baseUrl = window.location.pathname + window.location.search;
-      history.pushState({ page: target }, '', baseUrl);
+    if (!opts.skipHistory && !isRestoringHistory && historyInitialized) {
+      const targetHash = opts.hashOverride !== undefined ? opts.hashOverride : buildTabHash(target);
+      if (prevTab !== target || window.location.hash !== targetHash) {
+        history.pushState({ page: target, hash: targetHash }, '', buildRouteUrl(targetHash));
+      }
     }
 
     buildTabs();
@@ -3941,7 +4079,9 @@
             els.itemSearchInput.value = '';
             els.clearSearchBtn.classList.add('hidden');
           }
-          switchTab(jumpTab);
+          const jumpHash =
+            (jumpTab === 'TIPS' || jumpTab === 'FAQ') && targetId ? `#${targetId}` : undefined;
+          switchTab(jumpTab, jumpHash ? { hashOverride: jumpHash } : {});
           if (jumpTab === 'TIPS' && targetId) {
             scrollToTipsTarget(targetId);
           } else if (jumpTab === 'FAQ' && targetId) {
@@ -4341,7 +4481,9 @@
             els.itemSearchInput.value = '';
             els.clearSearchBtn.classList.add('hidden');
           }
-          switchTab(jumpTab);
+          const jumpHash =
+            (jumpTab === 'TIPS' || jumpTab === 'FAQ') && targetId ? `#${targetId}` : undefined;
+          switchTab(jumpTab, jumpHash ? { hashOverride: jumpHash } : {});
           if (jumpTab === 'TIPS' && targetId) {
             scrollToTipsTarget(targetId);
           } else if (jumpTab === 'FAQ' && targetId) {
@@ -4360,6 +4502,10 @@
           const targetId = tocLink.getAttribute('href').slice(1);
           if (targetId && document.getElementById(targetId)) {
             e.preventDefault();
+            const targetHash = `#${targetId}`;
+            if (window.location.hash !== targetHash) {
+              history.pushState({ page: 'TIPS', hash: targetHash }, '', buildRouteUrl(targetHash));
+            }
             scrollToTipsTarget(targetId);
           }
           return;
@@ -4394,7 +4540,9 @@
         if (jumpBtn) {
           const jumpTab = jumpBtn.dataset.jumpTab;
           const targetId = jumpBtn.dataset.jumpTarget;
-          switchTab(jumpTab);
+          const jumpHash =
+            (jumpTab === 'TIPS' || jumpTab === 'FAQ') && targetId ? `#${targetId}` : undefined;
+          switchTab(jumpTab, jumpHash ? { hashOverride: jumpHash } : {});
           if (jumpTab === 'TIPS' && targetId) {
             scrollToTipsTarget(targetId);
           } else if (targetId) {
@@ -4425,7 +4573,7 @@
       if (state.data && !isRestoringHistory) openItemFromHash();
     });
 
-    window.addEventListener('popstate', (e) => {
+    window.addEventListener('popstate', () => {
       if (!state.data) return;
       isRestoringHistory = true;
       try {
@@ -4444,23 +4592,7 @@
             return;
           }
         }
-        if (!els.detailModal.classList.contains('hidden')) {
-          closeDetailModal();
-        }
-        const hash = window.location.hash || '';
-        if (
-          hash === '#guide' ||
-          hash === '#tips' ||
-          hash.startsWith('#tips-') ||
-          hash === '#faq' ||
-          hash.startsWith('#faq-') ||
-          hash.startsWith('#item=')
-        ) {
-          openItemFromHash();
-        } else {
-          const targetPage = e.state && e.state.page ? e.state.page : 'HOME';
-          switchTab(targetPage, { skipHistory: true });
-        }
+        openItemFromHash();
       } finally {
         isRestoringHistory = false;
       }
