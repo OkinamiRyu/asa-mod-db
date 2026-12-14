@@ -1995,19 +1995,27 @@
   }
 
   function formatInlinePcInputsHtml(html) {
-    return replaceOutsideHtmlTags(html, (txt) => {
-      let s = txt;
-      s = s.replace(/Ctrl\s*[＋+]\s*右クリック/g, () => `${ctrlKeyHtml('Ctrl')}<span class="ctrl-plus">+</span>${ctrlMouseHtml('right')}`);
-      s = s.replace(/Ctrl\s*[＋+]\s*左クリック/g, () => `${ctrlKeyHtml('Ctrl')}<span class="ctrl-plus">+</span>${ctrlMouseHtml('left')}`);
-      s = s.replace(/左クリック/g, () => ctrlMouseHtml('left'));
-      s = s.replace(/右クリック/g, () => ctrlMouseHtml('right'));
-      s = s.replace(/ホイールクリック/g, () => ctrlMouseHtml('wheel'));
-      s = s.replace(/Spaceキー/g, () => ctrlKeyHtml('Space'));
-      s = s.replace(/Ctrlキー等?/g, () => ctrlKeyHtml('Ctrl'));
-      s = s.replace(/Shiftキー/g, () => ctrlKeyHtml('Shift'));
-      s = s.replace(/(?<![A-Za-z0-9])([A-Z0-9])キー/g, (_, k) => ctrlKeyHtml(k));
-      return s;
-    });
+    return replaceOutsideHtmlTags(html, (txt) =>
+      txt.replace(
+        /Ctrl\s*[＋+]\s*右クリック|Ctrl\s*[＋+]\s*左クリック|左クリック|右クリック|ホイールクリック|Spaceキー|Ctrlキー等?|Shiftキー|(?<![A-Za-z0-9])([A-Z0-9])キー/g,
+        (match, singleKey) => {
+          if (/^Ctrl\s*[＋+]\s*右クリック$/.test(match)) {
+            return `${ctrlKeyHtml('Ctrl')}<span class="ctrl-plus">+</span>${ctrlMouseHtml('right')}`;
+          }
+          if (/^Ctrl\s*[＋+]\s*左クリック$/.test(match)) {
+            return `${ctrlKeyHtml('Ctrl')}<span class="ctrl-plus">+</span>${ctrlMouseHtml('left')}`;
+          }
+          if (match === '左クリック') return ctrlMouseHtml('left');
+          if (match === '右クリック') return ctrlMouseHtml('right');
+          if (match === 'ホイールクリック') return ctrlMouseHtml('wheel');
+          if (match === 'Spaceキー') return ctrlKeyHtml('Space');
+          if (match.startsWith('Ctrlキー')) return ctrlKeyHtml('Ctrl');
+          if (match === 'Shiftキー') return ctrlKeyHtml('Shift');
+          if (singleKey) return ctrlKeyHtml(singleKey);
+          return match;
+        }
+      )
+    );
   }
 
   function buildPadPairHtml(psInnerHtml, xbInnerHtml) {
@@ -2076,7 +2084,7 @@
 
   function parseSingleControlSegment(segText) {
     const clean = String(segText || '').replace(/^[・•\-]\s*/, '').trim();
-    const m = clean.match(/^(.+?)（コントローラー：([^）]+)）：(.+)$/);
+    const m = clean.match(/^(.+?)（コントローラー：((?:[^（）]|（[^）]*）)+)）：(.+)$/);
     if (!m) return null;
     let pcPart = m[1].trim();
     const padRaw = m[2].trim();
