@@ -8204,3 +8204,482 @@ input[type="search"]::-webkit-search-cancel-button {
     margin-top: 42px;
   }
 }
+
+/* ============================================================
+   Hardware-Shaped Input Icons & Wiki-Style 2-Column Control Tables
+   (Inline SVG + CSS, Zero External Requests, Dark & Light High-Contrast)
+   ============================================================ */
+
+/* 1. Keyboard 3D Charcoal Keycaps */
+kbd,
+.ctrl-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  margin: 0 1px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #252a34 0%, #16191f 100%);
+  border: 1px solid #526075;
+  border-bottom: 2.5px solid #090c10;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.28);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ctrl-key--wide {
+  padding: 0 9px;
+  font-size: 11.5px;
+}
+
+/* 2. Mouse Inline SVG Icons (Left / Right / Wheel Highlight) */
+.ctrl-mouse {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 26px;
+  vertical-align: middle;
+  margin: 0 2px;
+  flex-shrink: 0;
+}
+
+.ctrl-mouse svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.32));
+}
+
+/* 3. Inline Input Modifiers (長押し / 2回押し / +) */
+.ctrl-plus {
+  display: inline-block;
+  margin: 0 2px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  vertical-align: middle;
+}
+
+.ctrl-mod-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  margin-left: 3px;
+  border-radius: 3px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ctrl-dev-sep {
+  display: inline-block;
+  margin: 0 4px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.ctrl-pc-group,
+.ctrl-pad-wrap,
+.pad-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.pad-sep {
+  margin: 0 3px;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+/* 4. White Controller (PS-style) Hardware-Shaped Buttons */
+.ps-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 1px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.ps-btn.ps-triangle,
+.ps-btn.ps-circle,
+.ps-btn.ps-square,
+.ps-btn.ps-cross {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #384050 0%, #232833 78%);
+  border: 1px solid #5e6d84;
+  font-size: 13px;
+}
+
+.ps-btn svg.pad-shape-svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.ps-btn.ps-triangle { color: #22c55e; }
+.ps-btn.ps-circle   { color: #f43f5e; }
+.ps-btn.ps-square   { color: #ec4899; }
+.ps-btn.ps-cross    { color: #3b82f6; }
+
+/* PS Bumper (L1 / R1): rounded top, flatter bottom */
+.ps-btn.ps-bumper,
+.ps-btn.ps-shoulder {
+  min-width: 32px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 10px 10px 4px 4px;
+  background: linear-gradient(180deg, #353d4c 0%, #222732 100%);
+  border: 1px solid #5e6d84;
+  color: #f8fafc;
+  font-size: 11.5px;
+}
+
+/* PS Trigger (L2 / R2): tapered shield silhouette */
+.ps-btn.ps-trigger {
+  min-width: 30px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 5px 5px 12px 12px;
+  background: linear-gradient(180deg, #3a4252 0%, #1e232d 100%);
+  border: 1px solid #63738b;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* PS Stick Click (L3 / R3): concentric double-circle SVG */
+.ps-btn.ps-stick {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.ps-btn.ps-stick svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.32));
+}
+
+/* PS Touchpad / D-pad */
+.ps-btn.ps-pad {
+  min-width: 30px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #323947 0%, #20252f 100%);
+  border: 1px solid #5e6d84;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 5. Black Controller (Xbox-style) Hardware-Shaped Buttons */
+.xb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: 0 1px;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  line-height: 1;
+  user-select: none;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.xb-btn.xb-a,
+.xb-btn.xb-b,
+.xb-btn.xb-x,
+.xb-btn.xb-y {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #292f3b 0%, #12151a 78%);
+  border: 1px solid #56657c;
+  font-size: 13px;
+}
+
+.xb-btn.xb-a { color: #22c55e; }
+.xb-btn.xb-b { color: #ef4444; }
+.xb-btn.xb-x { color: #38bdf8; }
+.xb-btn.xb-y { color: #facc15; }
+
+/* Xbox Bumper (LB / RB) */
+.xb-btn.xb-bumper,
+.xb-btn.xb-shoulder {
+  min-width: 32px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 8px 8px 3px 3px;
+  background: linear-gradient(180deg, #252b35 0%, #13171d 100%);
+  border: 1px solid #56657c;
+  color: #ffffff;
+  font-size: 11.5px;
+}
+
+/* Xbox Trigger (LT / RT) */
+.xb-btn.xb-trigger {
+  min-width: 30px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: 4px 4px 12px 12px;
+  background: linear-gradient(180deg, #282f3b 0%, #101319 100%);
+  border: 1px solid #5d6d85;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* Xbox Stick Click (LS / RS) */
+.xb-btn.xb-stick {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.xb-btn.xb-stick svg {
+  width: 26px;
+  height: 26px;
+  display: block;
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.36));
+}
+
+/* Xbox View / D-pad */
+.xb-btn.xb-pad {
+  min-width: 30px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #252b35 0%, #12151a 100%);
+  border: 1px solid #56657c;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 6. Wiki-Style 2-Column Control Table (.wiki-ctrl-table) */
+.wiki-ctrl-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 8px 0 10px;
+  background: var(--surface);
+}
+
+.wiki-ctrl-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.wiki-ctrl-table thead th {
+  padding: 8px 10px;
+  background: #e5f0ec;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+:root[data-theme="dark"] .wiki-ctrl-table thead th {
+  background: #273140;
+  color: #f4f7fb;
+}
+
+.wiki-ctrl-table thead th.wiki-ctrl-col-inputs {
+  width: 34%;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.wiki-ctrl-table thead th.wiki-ctrl-col-desc {
+  width: 66%;
+  text-align: left;
+}
+
+.wiki-ctrl-th-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.wiki-ctrl-table tbody tr + tr td {
+  border-top: 1px solid var(--border);
+}
+
+.wiki-ctrl-table tbody td.wiki-ctrl-inputs {
+  padding: 9px 8px;
+  background: #eff6f3;
+  border-right: 1px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+:root[data-theme="dark"] .wiki-ctrl-table tbody td.wiki-ctrl-inputs {
+  background: #232b38;
+}
+
+.wiki-ctrl-inputs-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 3px;
+}
+
+.wiki-ctrl-table tbody td.wiki-ctrl-desc {
+  padding: 9px 12px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  vertical-align: middle;
+  word-break: break-word;
+}
+
+:root[data-theme="dark"] .wiki-ctrl-table tbody td.wiki-ctrl-desc {
+  background: #1b212c;
+}
+
+.wiki-ctrl-cond {
+  display: inline-block;
+  margin-bottom: 3px;
+  margin-right: 5px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+/* Ability section headings & prose inside .detail-ability-content */
+.ability-block-heading {
+  font-weight: 700;
+  color: var(--text);
+  margin: 10px 0 4px;
+  font-size: 0.88rem;
+}
+
+.ability-block-heading:first-child {
+  margin-top: 0;
+}
+
+.ability-block-line {
+  margin: 3px 0;
+  line-height: 1.62;
+}
+
+/* Mobile Responsive Tuning for Wiki Control Table (375px-430px) */
+@media (max-width: 720px) {
+  .wiki-ctrl-table {
+    font-size: 14px;
+  }
+
+  .wiki-ctrl-table thead th {
+    padding: 7px 6px;
+    font-size: 12.5px;
+  }
+
+  .wiki-ctrl-table thead th.wiki-ctrl-col-inputs {
+    width: 40%;
+  }
+
+  .wiki-ctrl-table thead th.wiki-ctrl-col-desc {
+    width: 60%;
+  }
+
+  .wiki-ctrl-table tbody td.wiki-ctrl-inputs {
+    padding: 8px 5px;
+  }
+
+  .wiki-ctrl-table tbody td.wiki-ctrl-desc {
+    padding: 8px 9px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  kbd,
+  .ctrl-key {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .ps-btn.ps-triangle,
+  .ps-btn.ps-circle,
+  .ps-btn.ps-square,
+  .ps-btn.ps-cross,
+  .xb-btn.xb-a,
+  .xb-btn.xb-b,
+  .xb-btn.xb-x,
+  .xb-btn.xb-y {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    font-size: 12px;
+  }
+
+  .ps-btn.ps-stick,
+  .ps-btn.ps-stick svg,
+  .xb-btn.xb-stick,
+  .xb-btn.xb-stick svg {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+  }
+}

@@ -20,7 +20,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261211-10" />
+  <link rel="stylesheet" href="styles.css?v=20261214-1" />
 </head>
 <body>
   <header class="site-header">
@@ -956,7 +956,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                     <p class="tips-step-head"><strong>2. 仲間へ一時ピンを共有する</strong></p>
                     <p class="tips-step-desc">
                       視線の先に一時マーカーを刺す場合は、
-                      <span data-device-only="pc"><kbd>ホイールクリック</kbd>（長押しで種類選択）</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L1</span> 長押し + <span class="ps-btn ps-shoulder">R2</span>（または <span class="ps-btn ps-shoulder">L1</span> + <span class="ps-btn ps-shoulder">R1</span>）</span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LB</span> 長押し + <span class="xb-btn xb-shoulder">RT</span>（または <span class="xb-btn xb-shoulder">LB</span> + <span class="xb-btn xb-shoulder">RB</span>）</span></span>
+                      <span data-device-only="pc"><span data-mouse="wheel">ホイールクリック</span>（長押しで種類選択）</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L1</span> 長押し + <span class="ps-btn ps-shoulder">R2</span>（または <span class="ps-btn ps-shoulder">L1</span> + <span class="ps-btn ps-shoulder">R1</span>）</span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LB</span> 長押し + <span class="xb-btn xb-shoulder">RT</span>（または <span class="xb-btn xb-shoulder">LB</span> + <span class="xb-btn xb-shoulder">RB</span>）</span></span>
                       でトライブメンバーに共有できます。
                     </p>
                   </li>
@@ -1023,36 +1023,50 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                 <span class="tips-acc-title">配置前の切替操作＆設置後メニュー一覧</span>
               </summary>
               <div class="tips-acc-body">
-                <div class="pad-legend" aria-label="コントローラー表記の見方"><span class="pad-legend-item"><img src="icons/icon_pad_ps.png" alt="" class="pad-img-icon pad-img-icon--ps" aria-hidden="true" /> 左側</span><span class="pad-legend-sep">／</span><span class="pad-legend-item"><img src="icons/icon_pad_xb.png" alt="" class="pad-img-icon pad-img-icon--xb" aria-hidden="true" /> 右側</span></div>
-                <div class="tips-table-wrap">
-                  <table class="tips-table">
+                <div class="wiki-ctrl-table-wrap">
+                  <table class="wiki-ctrl-table">
                     <thead>
                       <tr>
-                        <th>操作・できること</th>
-                        <th class="col-pc">キーマウ</th>
-                        <th class="col-pad">コントローラー</th>
+                        <th class="wiki-ctrl-col-inputs">
+                          <span class="wiki-ctrl-th-inner">
+                            <span data-device-only="pc">キーマウ</span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><img src="icons/icon_pad_ps.png" alt="白コントローラー" class="pad-img-icon pad-img-icon--ps" /></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><img src="icons/icon_pad_xb.png" alt="黒コントローラー" class="pad-img-icon pad-img-icon--xb" /></span></span>
+                          </span>
+                        </th>
+                        <th class="wiki-ctrl-col-desc">操作内容</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td><strong>スナップ位置の切替</strong>（配置前）</td>
-                        <td class="col-pc"><kbd>Q</kbd></td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">R1</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">RB</span></span></td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>Q</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-bumper">R1</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-bumper">RB</span></span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>スナップ位置の切替</strong>（配置前）</td>
                       </tr>
                       <tr>
-                        <td><strong>表裏・向きの反転</strong>（配置前）</td>
-                        <td class="col-pc"><kbd>E</kbd></td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span></td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>E</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>表裏・向きの反転</strong>（配置前）</td>
                       </tr>
                       <tr>
-                        <td><strong>建材の形状バリエーション切替</strong>（壁 ↔ ドア枠 ↔ 窓枠など）</td>
-                        <td class="col-pc"><kbd>R</kbd></td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span></td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>R</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>建材の形状バリエーション切替</strong>（壁 ↔ ドア枠 ↔ 窓枠など）</td>
                       </tr>
                       <tr>
-                        <td><strong>設置後のメニュー</strong>（回収・解体・ロック）</td>
-                        <td class="col-pc"><kbd>E</kbd> 長押し</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> 長押し</td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>E</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span></span><span class="ctrl-mod-tag">長押し</span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>設置後のメニュー</strong>（回収・解体・ロック）</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1117,46 +1131,66 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                 <span class="tips-acc-meta">必須</span>
               </summary>
               <div class="tips-acc-body">
-                <div class="pad-legend" aria-label="コントローラー表記の見方"><span class="pad-legend-item"><img src="icons/icon_pad_ps.png" alt="" class="pad-img-icon pad-img-icon--ps" aria-hidden="true" /> 左側</span><span class="pad-legend-sep">／</span><span class="pad-legend-item"><img src="icons/icon_pad_xb.png" alt="" class="pad-img-icon pad-img-icon--xb" aria-hidden="true" /> 右側</span></div>
-                <div class="tips-table-wrap">
-                  <table class="tips-table">
+                <div class="wiki-ctrl-table-wrap">
+                  <table class="wiki-ctrl-table">
                     <thead>
                       <tr>
-                        <th>操作・用途</th>
-                        <th class="col-pc">キーマウ</th>
-                        <th class="col-pad">コントローラー</th>
+                        <th class="wiki-ctrl-col-inputs">
+                          <span class="wiki-ctrl-th-inner">
+                            <span data-device-only="pc">キーマウ</span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><img src="icons/icon_pad_ps.png" alt="白コントローラー" class="pad-img-icon pad-img-icon--ps" /></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><img src="icons/icon_pad_xb.png" alt="黒コントローラー" class="pad-img-icon pad-img-icon--xb" /></span></span>
+                          </span>
+                        </th>
+                        <th class="wiki-ctrl-col-desc">操作内容</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td><strong>自分のインベントリ・製作画面を開く</strong></td>
-                        <td class="col-pc">インベントリ <kbd>I</kbd> ／ 製作タブ直開き <kbd>V</kbd></td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-circle">○</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-b">B</span></span>（<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">R1</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">RB</span></span>・<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L1</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LB</span></span> でタブ切替）</td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>I</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-circle">○</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-b">B</span></span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>自分のインベントリ・製作画面を開く</strong><br /><span class="tips-guide-note"><span data-device-only="pc">製作タブ直開き：<kbd>V</kbd></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad">タブ切替：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-bumper">L1</span><span class="ps-btn ps-bumper">R1</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-bumper">LB</span><span class="xb-btn xb-bumper">RB</span></span></span></span></td>
                       </tr>
                       <tr>
-                        <td><strong>設備・恐竜・ドロップ荷物袋を開く ／ 単体拾い</strong></td>
-                        <td class="col-pc">対象・荷物袋を開く：<kbd>F</kbd>（開いて全回収） ／ 地面の単体アイテム・石・卵を拾う：<kbd>E</kbd></td>
-                        <td class="col-pad">対象・荷物袋を開く：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span> ／ 単体拾い：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span></td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>F</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>設備・恐竜・ドロップ荷物袋を開く</strong>（開いて全回収）<br /><span class="tips-guide-note">地面の単体アイテム・石・卵を拾う：<span data-device-only="pc"><kbd>E</kbd></span><span data-device-only="both-sep"> / </span><span data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span></span></span></td>
                       </tr>
                       <tr>
-                        <td><strong>アイテムを高速移動</strong>（スタック ／ 1個）</td>
-                        <td class="col-pc">スタック：<kbd>T</kbd> ／ 1個：<kbd>Ctrl</kbd> + <kbd>T</kbd>（またはダブルクリック）</td>
-                        <td class="col-pad">スタック：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-cross">×</span> + <span class="ps-btn ps-shoulder">R2</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-a">A</span> + <span class="xb-btn xb-shoulder">RT</span></span>（全移動：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L1</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LB</span></span>） ／ 1個：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-cross">×</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-a">A</span></span> 2回押し</td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>T</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-cross">×</span><span class="ctrl-plus">+</span><span class="ps-btn ps-trigger">R2</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-a">A</span><span class="ctrl-plus">+</span><span class="xb-btn xb-trigger">RT</span></span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>アイテムをスタック単位で高速移動</strong><br /><span class="tips-guide-note">1個移動：<span data-device-only="pc"><kbd>Ctrl</kbd><span class="ctrl-plus">+</span><kbd>T</kbd>（またはダブルクリック）</span><span data-device-only="both-sep"> / </span><span data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-cross">×</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-a">A</span></span> 2回押し（全移動：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-bumper">L1</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-bumper">LB</span></span>）</span></span></td>
                       </tr>
                       <tr>
-                        <td><strong>アイテムを分割する</strong>（半分 ／ 1個）</td>
-                        <td class="col-pc">半分：<kbd>Shift</kbd> + ドラッグ（移動は <kbd>Shift</kbd> + <kbd>T</kbd>） ／ 1個：<kbd>Ctrl</kbd> + ドラッグ</td>
-                        <td class="col-pad">半分：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> ／ 1個：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span></td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>Shift</kbd><span class="ctrl-plus">+</span><kbd>T</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>アイテムを半分に分割する</strong><br /><span class="tips-guide-note"><span data-device-only="pc">ドラッグ分割：<kbd>Shift</kbd>+ドラッグ（半分）／ <kbd>Ctrl</kbd>+ドラッグ（1個）</span><span data-device-only="both-sep"> / </span><span data-device-only="pad">1個分割：<span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-square">□</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-x">X</span></span></span></span></td>
                       </tr>
                       <tr>
-                        <td><strong>アイテムをその場に捨てる</strong>（インベントリ内）</td>
-                        <td class="col-pc"><kbd>O</kbd>（オー：スタック単位 ※1個捨てる時は先に分割）</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L2</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LT</span></span></td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>O</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-trigger">L2</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-trigger">LT</span></span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>アイテムをその場に捨てる</strong>（インベントリ内・スタック単位 ※1個捨てる時は先に分割）</td>
                       </tr>
                       <tr>
-                        <td><strong>詳細ステータス表示</strong>（日時・気温・数値詳細）</td>
-                        <td class="col-pc"><kbd>H</kbd>（長押し ／ 設定で <code>Toggle Extended HUD Info</code> をONにすると <kbd>H</kbd> 1回押しで常時ON/OFF切替）</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-pad">タッチパッド</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-pad">ビュー</span></span> 長押し</td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>H</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-pad">タッチパッド</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-pad">ビュー</span></span></span><span class="ctrl-mod-tag">長押し</span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>詳細ステータス表示</strong>（日時・気温・数値詳細）<br /><span class="tips-guide-note" data-device-only="pc">※UI設定「拡張HUD情報切替」ONなら <kbd>H</kbd> 1回押しで常時ON/OFF切替</span></td>
                       </tr>
                     </tbody>
                   </table>
@@ -1169,41 +1203,58 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                 <span class="tips-acc-title">慣れてから便利な小技（カメラ・肩乗せペット・騎乗・UI非表示）</span>
               </summary>
               <div class="tips-acc-body">
-                <div class="pad-legend" aria-label="コントローラー表記の見方"><span class="pad-legend-item"><img src="icons/icon_pad_ps.png" alt="" class="pad-img-icon pad-img-icon--ps" aria-hidden="true" /> 左側</span><span class="pad-legend-sep">／</span><span class="pad-legend-item"><img src="icons/icon_pad_xb.png" alt="" class="pad-img-icon pad-img-icon--xb" aria-hidden="true" /> 右側</span></div>
-                <div class="tips-table-wrap">
-                  <table class="tips-table">
+                <div class="wiki-ctrl-table-wrap">
+                  <table class="wiki-ctrl-table">
                     <thead>
                       <tr>
-                        <th>操作・用途</th>
-                        <th class="col-pc">キーマウ</th>
-                        <th class="col-pad">コントローラー</th>
+                        <th class="wiki-ctrl-col-inputs">
+                          <span class="wiki-ctrl-th-inner">
+                            <span data-device-only="pc">キーマウ</span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><img src="icons/icon_pad_ps.png" alt="白コントローラー" class="pad-img-icon pad-img-icon--ps" /></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><img src="icons/icon_pad_xb.png" alt="黒コントローラー" class="pad-img-icon pad-img-icon--xb" /></span></span>
+                          </span>
+                        </th>
+                        <th class="wiki-ctrl-col-desc">操作内容</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
-                        <td><strong>しゃがみ ／ 騎乗中の特殊行動</strong></td>
-                        <td class="col-pc"><kbd>C</kbd>（徒歩：しゃがみ ／ 騎乗中：第3スキル・特殊行動）</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">R3</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">RS</span></span>（押し込み）</td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>C</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-stick">R3</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-stick">RS</span></span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>しゃがみ ／ 騎乗中の特殊行動</strong>（徒歩：しゃがみ ／ 騎乗中：第3スキル・特殊行動）</td>
                       </tr>
                       <tr>
-                        <td><strong>伏せ ／ 飛行生物の空中減速</strong></td>
-                        <td class="col-pc"><kbd>X</kbd>（徒歩：伏せ ／ 飛行騎乗中：空中ブレーキ）</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">R3</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">RS</span></span> 長押し</td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>X</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-stick">R3</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-stick">RS</span></span><span class="ctrl-mod-tag">長押し</span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>伏せ ／ 飛行生物の空中減速</strong>（徒歩：伏せ ／ 飛行騎乗中：空中ブレーキ）</td>
                       </tr>
                       <tr>
-                        <td><strong>自由視点・一人称／三人称切替</strong></td>
-                        <td class="col-pc"><kbd>K</kbd>（自由視点・もう一度 <kbd>K</kbd> で解除） ／ <kbd>ホイール上下</kbd>（FPS・TPSズーム）<br /><span class="tips-guide-note">※走りながら周囲確認したい場合はキー設定で自由カメラを <kbd>左Alt</kbd> 等へ割り当てると便利です。</span></td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-pad">タッチパッド</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-pad">ビュー</span></span> 長押しメニューから切替</td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>K</kbd><span class="ctrl-plus">/</span><span data-mouse="wheel">ホイール上下</span></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-pad">タッチパッド</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-pad">ビュー</span></span><span class="ctrl-mod-tag">長押し</span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>自由視点・一人称／三人称切替</strong><br /><span class="tips-guide-note"><span data-device-only="pc">※<kbd>K</kbd>（もう一度で解除）・ホイールでFPS/TPSズーム。走りながら確認したい場合は自由カメラを <kbd>左Alt</kbd> 等へ割当推奨</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad">コントローラーは長押しメニューから切替</span></span></td>
                       </tr>
                       <tr>
-                        <td><strong>肩乗せペットを降ろす</strong></td>
-                        <td class="col-pc">徒歩：<kbd>F</kbd> <strong>2回押し</strong> ／ 騎乗中：<kbd>R</kbd> <strong>2回押し</strong>（※キー設定で単体キー割当も可）</td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span> <strong>2回押し</strong><br /><span class="tips-guide-note">※Lily's Tweaker 起動と重複するため、ペットを連れている時は拠点で降ろしてから開いてください。</span></td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>F</kbd><span class="ctrl-plus">/</span><kbd>R</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-triangle">△</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-y">Y</span></span></span><span class="ctrl-mod-tag">2回押し</span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>肩乗せペットを降ろす</strong>（<span data-device-only="pc">徒歩：<kbd>F</kbd> 2回押し ／ 騎乗中：<kbd>R</kbd> 2回押し ※単体キー割当可</span><span data-device-only="both-sep">・</span><span data-device-only="pad">Lily's Tweaker 起動と重複するため拠点で降ろしてから起動推奨</span>）</td>
                       </tr>
                       <tr>
-                        <td><strong>UI（HUD）全非表示</strong>（スクショ撮影用）</td>
-                        <td class="col-pc"><kbd>BackSpace</kbd></td>
-                        <td class="col-pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-pad">タッチパッド</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-pad">ビュー</span></span> 長押しメニューから「HUD切替」</td>
+                        <td class="wiki-ctrl-inputs">
+                          <div class="wiki-ctrl-inputs-inner">
+                            <span class="ctrl-pc-group" data-device-only="pc"><kbd>BackSpace</kbd></span><span class="ctrl-dev-sep" data-device-only="both-sep">/</span><span class="ctrl-pad-wrap" data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-pad">タッチパッド</span></span><span class="pad-sep" data-pad-sep>/</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-pad">ビュー</span></span><span class="ctrl-mod-tag">長押し</span></span>
+                          </div>
+                        </td>
+                        <td class="wiki-ctrl-desc"><strong>UI（HUD）全非表示</strong>（スクショ撮影用<span data-device-only="pad">・コントローラーは長押しメニューから「HUD切替」</span>）</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1605,7 +1656,7 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
                         <td>
                           ・当鯖では <strong>Randis Ichthyornis Mod</strong> により、野生のイクチオルニス（カモメ）は<strong>攻撃しない限り襲ってこない中立</strong>になり、武器ドロップ＆ヘルメット剥がしも無効化されています（※攻撃して怒らせた場合の盗みは注意）。<br />
                           ・<strong>ネコ</strong>は大トロを手渡しするだけでテイムでき（機嫌システムなし）、肩に乗せるとペゴマスタクスや敵対したカモメを威嚇して追い払います。<br />
-                          ・<strong>グレーターキツネ</strong>（4種の肉をランダム要求手渡し・サドルなし騎乗可）も <span data-device-only="pc">右クリック</span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L2</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LT</span></span></span> の吠えるで小型害獣を撃退！<br />
+                          ・<strong>グレーターキツネ</strong>（4種の肉をランダム要求手渡し・サドルなし騎乗可）も <span data-device-only="pc"><span data-mouse="right">右クリック</span></span><span data-device-only="both-sep"> ／ </span><span data-device-only="pad"><span class="pad-group" data-pad-type="ps"><span class="ps-btn ps-shoulder">L2</span></span><span class="pad-sep" data-pad-sep>／</span><span class="pad-group" data-pad-type="xb"><span class="xb-btn xb-shoulder">LT</span></span></span> の吠えるで小型害獣を撃退！<br />
                           ・<strong>ポイズンワイバーン</strong>は肩乗せで毒・昏睡攻撃を常時無効化します。
                         </td>
                       </tr>
@@ -2142,6 +2193,6 @@ UnfocusedVolumeMultiplier=1.0</code></pre>
     </div>
   </footer>
 
-  <script src="app.js?v=20261211-10"></script>
+  <script src="app.js?v=20261214-1"></script>
 </body>
 </html>

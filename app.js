@@ -1886,10 +1886,134 @@
     );
   }
 
+  function ctrlMouseHtml(kind) {
+    const labelMap = {
+      left: '左クリック',
+      right: '右クリック',
+      wheel: 'マウスホイール',
+    };
+    const label = labelMap[kind] || 'マウス操作';
+    const leftFill = kind === 'left' ? '#ffffff' : '#2c3442';
+    const rightFill = kind === 'right' ? '#ffffff' : '#2c3442';
+    const wheelFill = kind === 'wheel' ? '#ffffff' : '#94a3b8';
+    return (
+      `<span class="ctrl-mouse ctrl-mouse--${kind}" role="img" aria-label="${label}" title="${label}">` +
+      '<svg viewBox="0 0 20 28" fill="none" aria-hidden="true">' +
+      '<rect x="1.5" y="1.5" width="17" height="25" rx="8.5" fill="#181c24" stroke="#64748b" stroke-width="1.4"/>' +
+      `<path d="M2.2 10.5V9.5C2.2 5.4 5.5 2.2 9.4 2.2V10.5H2.2Z" fill="${leftFill}"/>` +
+      `<path d="M10.6 2.2C14.5 2.2 17.8 5.4 17.8 9.5V10.5H10.6V2.2Z" fill="${rightFill}"/>` +
+      '<line x1="2.2" y1="11.2" x2="17.8" y2="11.2" stroke="#64748b" stroke-width="1.1"/>' +
+      '<line x1="10" y1="2.2" x2="10" y2="11.2" stroke="#64748b" stroke-width="1.1"/>' +
+      `<rect x="8.6" y="4.6" width="2.8" height="5.4" rx="1.4" fill="${wheelFill}" stroke="#181c24" stroke-width="0.7"/>` +
+      '</svg></span>'
+    );
+  }
+
+  function ctrlKeyHtml(label) {
+    const text = String(label || '').trim();
+    const wide = text.length > 2 ? ' ctrl-key--wide' : '';
+    return `<kbd class="ctrl-key${wide}">${escapeHtml(text)}</kbd>`;
+  }
+
+  function ctrlPsBtnHtml(kind) {
+    switch (kind) {
+      case 'triangle':
+        return '<span class="ps-btn ps-triangle" role="img" aria-label="△ボタン" title="△"><svg class="pad-shape-svg" viewBox="0 0 18 18" fill="none" aria-hidden="true"><polygon points="9,3.2 15,14 3,14" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/></svg></span>';
+      case 'circle':
+        return '<span class="ps-btn ps-circle" role="img" aria-label="○ボタン" title="○"><svg class="pad-shape-svg" viewBox="0 0 18 18" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.3" stroke="currentColor" stroke-width="2.1"/></svg></span>';
+      case 'square':
+        return '<span class="ps-btn ps-square" role="img" aria-label="□ボタン" title="□"><svg class="pad-shape-svg" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="4" y="4" width="10" height="10" rx="1" stroke="currentColor" stroke-width="2.1"/></svg></span>';
+      case 'cross':
+        return '<span class="ps-btn ps-cross" role="img" aria-label="×ボタン" title="×"><svg class="pad-shape-svg" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 4.5L13.5 13.5M13.5 4.5L4.5 13.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>';
+      case 'L1':
+      case 'R1':
+        return `<span class="ps-btn ps-bumper" title="${kind}">${kind}</span>`;
+      case 'L2':
+      case 'R2':
+        return `<span class="ps-btn ps-trigger" title="${kind}">${kind}</span>`;
+      case 'L3':
+      case 'R3': {
+        const side = kind === 'L3' ? 'L' : 'R';
+        const title = kind === 'L3' ? '左スティック押し込み (L3)' : '右スティック押し込み (R3)';
+        return (
+          `<span class="ps-btn ps-stick" role="img" aria-label="${title}" title="${title}">` +
+          '<svg viewBox="0 0 26 26" fill="none" aria-hidden="true">' +
+          '<circle cx="13" cy="13" r="11.5" fill="#232833" stroke="#64748b" stroke-width="1.5"/>' +
+          '<circle cx="13" cy="13" r="8.2" fill="#323a49" stroke="#94a3b8" stroke-width="1.3"/>' +
+          `<text x="13" y="16.8" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="800" font-family="system-ui, sans-serif">${side}</text>` +
+          '</svg></span>'
+        );
+      }
+      case 'touchpad':
+        return '<span class="ps-btn ps-pad">タッチパッド</span>';
+      default:
+        return `<span class="ps-btn ps-pad">${escapeHtml(kind)}</span>`;
+    }
+  }
+
+  function ctrlXbBtnHtml(kind) {
+    switch (kind) {
+      case 'A':
+        return '<span class="xb-btn xb-a" title="A">A</span>';
+      case 'B':
+        return '<span class="xb-btn xb-b" title="B">B</span>';
+      case 'X':
+        return '<span class="xb-btn xb-x" title="X">X</span>';
+      case 'Y':
+        return '<span class="xb-btn xb-y" title="Y">Y</span>';
+      case 'LB':
+      case 'RB':
+        return `<span class="xb-btn xb-bumper" title="${kind}">${kind}</span>`;
+      case 'LT':
+      case 'RT':
+        return `<span class="xb-btn xb-trigger" title="${kind}">${kind}</span>`;
+      case 'LS':
+      case 'RS': {
+        const side = kind === 'LS' ? 'L' : 'R';
+        const title = kind === 'LS' ? '左スティック押し込み (LS)' : '右スティック押し込み (RS)';
+        return (
+          `<span class="xb-btn xb-stick" role="img" aria-label="${title}" title="${title}">` +
+          '<svg viewBox="0 0 26 26" fill="none" aria-hidden="true">' +
+          '<circle cx="13" cy="13" r="11.5" fill="#12151a" stroke="#5d6d85" stroke-width="1.5"/>' +
+          '<circle cx="13" cy="13" r="8.2" fill="#1e232c" stroke="#e2e8f0" stroke-width="1.4"/>' +
+          `<text x="13" y="16.8" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800" font-family="system-ui, sans-serif">${side}</text>` +
+          '</svg></span>'
+        );
+      }
+      case 'view':
+        return '<span class="xb-btn xb-pad">ビュー</span>';
+      default:
+        return `<span class="xb-btn xb-pad">${escapeHtml(kind)}</span>`;
+    }
+  }
+
+  function replaceOutsideHtmlTags(html, transformText) {
+    return String(html || '')
+      .split(/(<[^>]+>)/g)
+      .map((part, idx) => (idx % 2 === 1 ? part : transformText(part)))
+      .join('');
+  }
+
+  function formatInlinePcInputsHtml(html) {
+    return replaceOutsideHtmlTags(html, (txt) => {
+      let s = txt;
+      s = s.replace(/Ctrl\s*[＋+]\s*右クリック/g, () => `${ctrlKeyHtml('Ctrl')}<span class="ctrl-plus">+</span>${ctrlMouseHtml('right')}`);
+      s = s.replace(/Ctrl\s*[＋+]\s*左クリック/g, () => `${ctrlKeyHtml('Ctrl')}<span class="ctrl-plus">+</span>${ctrlMouseHtml('left')}`);
+      s = s.replace(/左クリック/g, () => ctrlMouseHtml('left'));
+      s = s.replace(/右クリック/g, () => ctrlMouseHtml('right'));
+      s = s.replace(/ホイールクリック/g, () => ctrlMouseHtml('wheel'));
+      s = s.replace(/Spaceキー/g, () => ctrlKeyHtml('Space'));
+      s = s.replace(/Ctrlキー等?/g, () => ctrlKeyHtml('Ctrl'));
+      s = s.replace(/Shiftキー/g, () => ctrlKeyHtml('Shift'));
+      s = s.replace(/(?<![A-Za-z0-9])([A-Z0-9])キー/g, (_, k) => ctrlKeyHtml(k));
+      return s;
+    });
+  }
+
   function buildPadPairHtml(psInnerHtml, xbInnerHtml) {
     return (
       `<span class="pad-group" data-pad-type="ps">${psInnerHtml}</span>` +
-      `<span class="pad-sep" data-pad-sep>／</span>` +
+      `<span class="pad-sep" data-pad-sep>/</span>` +
       `<span class="pad-group" data-pad-type="xb">${xbInnerHtml}</span>`
     );
   }
@@ -1909,8 +2033,8 @@
       () =>
         track(
           buildPadPairHtml(
-            '<span class="ps-btn ps-shoulder">L1</span>+<span class="ps-btn ps-shoulder">L2</span>',
-            '<span class="xb-btn xb-shoulder">LB</span>+<span class="xb-btn xb-shoulder">LT</span>'
+            `${ctrlPsBtnHtml('L1')}<span class="ctrl-plus">+</span>${ctrlPsBtnHtml('L2')}`,
+            `${ctrlXbBtnHtml('LB')}<span class="ctrl-plus">+</span>${ctrlXbBtnHtml('LT')}`
           )
         )
     );
@@ -1919,32 +2043,187 @@
       () =>
         track(
           buildPadPairHtml(
-            '<span class="ps-btn ps-shoulder">L1</span>+<span class="ps-btn ps-shoulder">R3</span>',
-            '<span class="xb-btn xb-shoulder">LB</span>+<span class="xb-btn xb-shoulder">RS</span>'
+            `${ctrlPsBtnHtml('L1')}<span class="ctrl-plus">+</span>${ctrlPsBtnHtml('R3')}`,
+            `${ctrlXbBtnHtml('LB')}<span class="ctrl-plus">+</span>${ctrlXbBtnHtml('RS')}`
           )
         )
     );
 
     // Simple button pairs (supports both PS/XB and XB/PS order)
     const pairs = [
-      [/△\s*\/\s*Y/g, '<span class="ps-btn ps-triangle">△</span>', '<span class="xb-btn xb-y">Y</span>'],
-      [/○\s*\/\s*B/g, '<span class="ps-btn ps-circle">○</span>', '<span class="xb-btn xb-b">B</span>'],
-      [/×\s*\/\s*A/g, '<span class="ps-btn ps-cross">×</span>', '<span class="xb-btn xb-a">A</span>'],
-      [/□\s*\/\s*X/g, '<span class="ps-btn ps-square">□</span>', '<span class="xb-btn xb-x">X</span>'],
-      [/(?:L1\s*\/\s*LB|LB\s*\/\s*L1)/g, '<span class="ps-btn ps-shoulder">L1</span>', '<span class="xb-btn xb-shoulder">LB</span>'],
-      [/(?:R1\s*\/\s*RB|RB\s*\/\s*R1)/g, '<span class="ps-btn ps-shoulder">R1</span>', '<span class="xb-btn xb-shoulder">RB</span>'],
-      [/(?:L2\s*\/\s*LT|LT\s*\/\s*L2)/g, '<span class="ps-btn ps-shoulder">L2</span>', '<span class="xb-btn xb-shoulder">LT</span>'],
-      [/(?:R2\s*\/\s*RT|RT\s*\/\s*R2)/g, '<span class="ps-btn ps-shoulder">R2</span>', '<span class="xb-btn xb-shoulder">RT</span>'],
-      [/(?:R3\s*\/\s*RS|RS\s*\/\s*R3)/g, '<span class="ps-btn ps-shoulder">R3</span>', '<span class="xb-btn xb-shoulder">RS</span>'],
-      [/(?:L3\s*\/\s*LS|LS\s*\/\s*L3)/g, '<span class="ps-btn ps-shoulder">L3</span>', '<span class="xb-btn xb-shoulder">LS</span>'],
+      [/△\s*\/\s*Y/g, ctrlPsBtnHtml('triangle'), ctrlXbBtnHtml('Y')],
+      [/○\s*\/\s*B/g, ctrlPsBtnHtml('circle'), ctrlXbBtnHtml('B')],
+      [/×\s*\/\s*A/g, ctrlPsBtnHtml('cross'), ctrlXbBtnHtml('A')],
+      [/□\s*\/\s*X/g, ctrlPsBtnHtml('square'), ctrlXbBtnHtml('X')],
+      [/(?:L1\s*\/\s*LB|LB\s*\/\s*L1)/g, ctrlPsBtnHtml('L1'), ctrlXbBtnHtml('LB')],
+      [/(?:R1\s*\/\s*RB|RB\s*\/\s*R1)/g, ctrlPsBtnHtml('R1'), ctrlXbBtnHtml('RB')],
+      [/(?:L2\s*\/\s*LT|LT\s*\/\s*L2)/g, ctrlPsBtnHtml('L2'), ctrlXbBtnHtml('LT')],
+      [/(?:R2\s*\/\s*RT|RT\s*\/\s*R2)/g, ctrlPsBtnHtml('R2'), ctrlXbBtnHtml('RT')],
+      [/(?:R3\s*\/\s*RS|RS\s*\/\s*R3)/g, ctrlPsBtnHtml('R3'), ctrlXbBtnHtml('RS')],
+      [/(?:L3\s*\/\s*LS|LS\s*\/\s*L3)/g, ctrlPsBtnHtml('L3'), ctrlXbBtnHtml('LS')],
     ];
     for (const [re, psBtn, xbBtn] of pairs) {
       out = out.replace(re, () => track(buildPadPairHtml(psBtn, xbBtn)));
+    }
+    if (!opts.skipPcIcons) {
+      out = formatInlinePcInputsHtml(out);
     }
     if (opts.withLegend && converted > 0) {
       return `${buildPadLegendHtml()}<div>${out}</div>`;
     }
     return out;
+  }
+
+  function parseSingleControlSegment(segText) {
+    const clean = String(segText || '').replace(/^[・•\-]\s*/, '').trim();
+    const m = clean.match(/^(.+?)（コントローラー：([^）]+)）：(.+)$/);
+    if (!m) return null;
+    let pcPart = m[1].trim();
+    const padRaw = m[2].trim();
+    const descPart = m[3].trim();
+    let cond = '';
+
+    // Extract optional condition prefix like "掴み中に左クリック"
+    const condMatch = pcPart.match(/^(.+?に)(左クリック|右クリック|Ctrl[＋+]右クリック|Ctrl[＋+]左クリック|Spaceキー|[A-Z0-9]キー.*)$/);
+    if (condMatch) {
+      cond = condMatch[1].replace(/に$/, '');
+      pcPart = condMatch[2].trim();
+    }
+
+    // Build PC input icon(s)
+    const pcHold = /長押し/.test(pcPart);
+    const pcDouble = /2回押し/.test(pcPart);
+    const pcCore = pcPart.replace(/長押し|2回押し/g, '').trim();
+    const pcIconHtml = formatInlinePcInputsHtml(escapeHtml(pcCore));
+
+    // Build PS / XB input icon(s) from padRaw
+    let psHtml = '';
+    let xbHtml = '';
+    if (/L1\s*[＋+]\s*L2\s*\/\s*LB\s*[＋+]\s*LT/.test(padRaw)) {
+      psHtml = `${ctrlPsBtnHtml('L1')}<span class="ctrl-plus">+</span>${ctrlPsBtnHtml('L2')}`;
+      xbHtml = `${ctrlXbBtnHtml('LB')}<span class="ctrl-plus">+</span>${ctrlXbBtnHtml('LT')}`;
+    } else if (/L1\s*\/\s*LB\s*[＋+]\s*R3\s*\/\s*RS/.test(padRaw)) {
+      psHtml = `${ctrlPsBtnHtml('L1')}<span class="ctrl-plus">+</span>${ctrlPsBtnHtml('R3')}`;
+      xbHtml = `${ctrlXbBtnHtml('LB')}<span class="ctrl-plus">+</span>${ctrlXbBtnHtml('RS')}`;
+    } else {
+      const padLookup = [
+        [/△\s*\/\s*Y/, 'triangle', 'Y'],
+        [/○\s*\/\s*B/, 'circle', 'B'],
+        [/×\s*\/\s*A/, 'cross', 'A'],
+        [/□\s*\/\s*X/, 'square', 'X'],
+        [/(?:L1\s*\/\s*LB|LB\s*\/\s*L1)/, 'L1', 'LB'],
+        [/(?:R1\s*\/\s*RB|RB\s*\/\s*R1)/, 'R1', 'RB'],
+        [/(?:L2\s*\/\s*LT|LT\s*\/\s*L2)/, 'L2', 'LT'],
+        [/(?:R2\s*\/\s*RT|RT\s*\/\s*R2)/, 'R2', 'RT'],
+        [/(?:R3\s*\/\s*RS|RS\s*\/\s*R3)/, 'R3', 'RS'],
+        [/(?:L3\s*\/\s*LS|LS\s*\/\s*L3)/, 'L3', 'LS'],
+      ];
+      for (const [re, psKey, xbKey] of padLookup) {
+        if (re.test(padRaw)) {
+          psHtml = ctrlPsBtnHtml(psKey);
+          xbHtml = ctrlXbBtnHtml(xbKey);
+          break;
+        }
+      }
+    }
+    if (!psHtml && !xbHtml) return null;
+
+    let modBadge = '';
+    if (pcHold || /長押し対応/.test(padRaw)) {
+      modBadge = /長押し対応/.test(padRaw) ? '長押し可' : '長押し';
+    } else if (pcDouble || /2回押し/.test(padRaw)) {
+      modBadge = '2回押し';
+    }
+
+    return { pcIconHtml, psHtml, xbHtml, modBadge, cond, descPart };
+  }
+
+  function buildWikiCtrlTableHtml(rows) {
+    const psIcon = sanitizeImageUrl('icons/icon_pad_ps.png');
+    const xbIcon = sanitizeImageUrl('icons/icon_pad_xb.png');
+    const headerInputs =
+      '<span class="wiki-ctrl-th-inner">' +
+      '<span data-device-only="pc">キーマウ</span>' +
+      '<span class="ctrl-dev-sep" data-device-only="both-sep">/</span>' +
+      '<span class="ctrl-pad-wrap" data-device-only="pad">' +
+      `<span class="pad-group" data-pad-type="ps"><img src="${escapeHtml(psIcon)}" alt="白コントローラー" class="pad-img-icon pad-img-icon--ps" /></span>` +
+      '<span class="pad-sep" data-pad-sep>/</span>' +
+      `<span class="pad-group" data-pad-type="xb"><img src="${escapeHtml(xbIcon)}" alt="黒コントローラー" class="pad-img-icon pad-img-icon--xb" /></span>` +
+      '</span></span>';
+    const bodyRows = rows
+      .map((r) => {
+        const modHtml = r.modBadge ? `<span class="ctrl-mod-tag">${escapeHtml(r.modBadge)}</span>` : '';
+        const inputsCell =
+          '<div class="wiki-ctrl-inputs-inner">' +
+          `<span class="ctrl-pc-group" data-device-only="pc">${r.pcIconHtml}</span>` +
+          '<span class="ctrl-dev-sep" data-device-only="both-sep">/</span>' +
+          '<span class="ctrl-pad-wrap" data-device-only="pad">' +
+          `<span class="pad-group" data-pad-type="ps">${r.psHtml}</span>` +
+          '<span class="pad-sep" data-pad-sep>/</span>' +
+          `<span class="pad-group" data-pad-type="xb">${r.xbHtml}</span>` +
+          '</span>' +
+          modHtml +
+          '</div>';
+        const condHtml = r.cond ? `<span class="wiki-ctrl-cond">${escapeHtml(r.cond)}</span>` : '';
+        const descHtml = formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(r.descPart)));
+        return `<tr><td class="wiki-ctrl-inputs">${inputsCell}</td><td class="wiki-ctrl-desc">${condHtml}${descHtml}</td></tr>`;
+      })
+      .join('');
+    return (
+      '<div class="wiki-ctrl-table-wrap">' +
+      '<table class="wiki-ctrl-table">' +
+      `<thead><tr><th class="wiki-ctrl-col-inputs">${headerInputs}</th><th class="wiki-ctrl-col-desc">操作内容</th></tr></thead>` +
+      `<tbody>${bodyRows}</tbody>` +
+      '</table></div>'
+    );
+  }
+
+  function renderSpecialAbilityHtml(rawText) {
+    const text = String(rawText || '').replace(/\r\n/g, '\n').trim();
+    if (!text) return '';
+    const rawLines = text.split('\n');
+    const blocks = [];
+    let currentRows = [];
+    let hasTable = false;
+    let hasNonTablePad = false;
+
+    const flushTable = () => {
+      if (currentRows.length > 0) {
+        hasTable = true;
+        blocks.push(buildWikiCtrlTableHtml(currentRows));
+        currentRows = [];
+      }
+    };
+
+    for (const rawLine of rawLines) {
+      const line = rawLine.trim();
+      if (!line) continue;
+
+      // Support dual controls on a single line separated by " ／ "
+      const candidateParts = line.includes(' ／ ') && (line.match(/（コントローラー：/g) || []).length >= 2
+        ? line.split(/\s*／\s*/)
+        : [line];
+      const parsedParts = candidateParts.map(parseSingleControlSegment);
+      if (parsedParts.every(Boolean)) {
+        currentRows.push(...parsedParts);
+        continue;
+      }
+
+      flushTable();
+      if (/コントローラー：|[△○×□]\s*\/\s*[YBAX]|(?:L[123]|R[123])\s*\/\s*(?:LB|RB|LT|RT|LS|RS)/.test(line)) {
+        hasNonTablePad = true;
+      }
+      const formatted = formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(line)));
+      if (/^【[^】]+】$/.test(line)) {
+        blocks.push(`<div class="ability-block-heading">${formatted}</div>`);
+      } else {
+        blocks.push(`<div class="ability-block-line">${formatted}</div>`);
+      }
+    }
+    flushTable();
+
+    const legend = !hasTable && hasNonTablePad ? buildPadLegendHtml() : '';
+    return `${legend}${blocks.join('')}`;
   }
 
   function renderTextWithParenNoteHtml(rawText, opts = {}) {
@@ -2516,7 +2795,7 @@
           <summary class="detail-ability-summary">
             <span class="detail-ability-title">${escapeHtml(abilityTitle)}</span>
           </summary>
-          <div class="detail-ability-content">${formatPadButtonsHtml(escapeHtml(formatSentenceBreaks(item.specialAbility)), { withLegend: true })}</div>
+          <div class="detail-ability-content">${renderSpecialAbilityHtml(item.specialAbility)}</div>
         </details>`;
     }
     if (item.description) {
@@ -4642,7 +4921,41 @@
     if (!arr.includes(item)) arr.push(item);
   }
 
+  function enhanceStaticControlIcons() {
+    const roots = [els.tipsSection, els.faqSection].filter(Boolean);
+    for (const root of roots) {
+      root.querySelectorAll('[data-mouse]').forEach((el) => {
+        const kind = el.dataset.mouse;
+        if (kind === 'left' || kind === 'right' || kind === 'wheel') {
+          el.outerHTML = ctrlMouseHtml(kind);
+        }
+      });
+      root.querySelectorAll('.ps-btn').forEach((el) => {
+        const txt = (el.textContent || '').trim();
+        let html = '';
+        if (txt === '△') html = ctrlPsBtnHtml('triangle');
+        else if (txt === '○') html = ctrlPsBtnHtml('circle');
+        else if (txt === '□') html = ctrlPsBtnHtml('square');
+        else if (txt === '×') html = ctrlPsBtnHtml('cross');
+        else if (txt === 'L1' || txt === 'R1') html = ctrlPsBtnHtml(txt);
+        else if (txt === 'L2' || txt === 'R2') html = ctrlPsBtnHtml(txt);
+        else if (txt === 'L3' || txt === 'R3') html = ctrlPsBtnHtml(txt);
+        if (html) el.outerHTML = html;
+      });
+      root.querySelectorAll('.xb-btn').forEach((el) => {
+        const txt = (el.textContent || '').trim();
+        let html = '';
+        if (txt === 'A' || txt === 'B' || txt === 'X' || txt === 'Y') html = ctrlXbBtnHtml(txt);
+        else if (txt === 'LB' || txt === 'RB') html = ctrlXbBtnHtml(txt);
+        else if (txt === 'LT' || txt === 'RT') html = ctrlXbBtnHtml(txt);
+        else if (txt === 'LS' || txt === 'RS') html = ctrlXbBtnHtml(txt);
+        if (html) el.outerHTML = html;
+      });
+    }
+  }
+
   async function init() {
+    enhanceStaticControlIcons();
     updateThemeButton();
     loadUserCollections();
     loadUserPreferences();
